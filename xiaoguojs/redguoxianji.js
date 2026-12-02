@@ -6,7 +6,7 @@ var meta = {
   author: "Aharou",
   type: "video",
   icon: "",
-  features: ["search", "seriesSeasons"]
+  features: ["search", "seriesSeasons", "danmaku", "person"]
 };
 
 var SITE = "https://hongguoduanju.com";
@@ -30,6 +30,10 @@ var deviceCache = null;
 var modelCache = {};
 var detailCache = {};
 var seasonCache = {};
+// 分集编号 → 所属 series_id：play() 只拿到 vid，弹幕接口还需要 book_id。
+var vidSeries = {};
+var danmakuCache = {};
+var celebrityCache = {};
 
 function utf8Bytes(text) {
   var out = [];
@@ -947,6 +951,21 @@ function baseName(name) {
   return base.length >= min ? base : "";
 }
 
+// 有些第一季标题干脆不带「第一季」（如「一年之约：北城心动时」），
+// 对比剧名时把季号、标点和空白都抹掉，否则它会被当成季号 0 丢掉。
+function normalizeSeriesName(name) {
+  return String(name == null ? "" : name)
+    .replace(/第\s*([0-9]{1,3}|[一二三四五六七八九十]{1,3})\s*[季部]/g, "")
+    .replace(/[：:·\-—_ 　，,、.]/g, "")
+    .toLowerCase();
+}
+
+function sameSeriesName(left, right) {
+  var a = normalizeSeriesName(left);
+  var b = normalizeSeriesName(right);
+  return a.length > 0 && a === b;
+}
+
 function fetchText(url, headers, timeoutMs) {
   return fetch(url, {
     method: "GET",
@@ -1282,7 +1301,7 @@ function discoverSeasons(sid, sd) {
       if (!/^\d{5,}$/.test(cid) || seen[cid]) continue;
       seen[cid] = true;
       var no = seasonNo(cname);
-      if (!no && cname === base) no = 1;
+      if (!no && sameSeriesName(cname, base)) no = 1;
       candidates.push({ id: cid, name: cname, no: no });
       if (candidates.length >= 12) break;
     }
@@ -1314,15 +1333,28 @@ function discoverSeasons(sid, sd) {
       var probe = Promise.resolve(map);
       missing.forEach(function (no) {
         probe = probe.then(function (current) {
-          return searchRows(base + "第" + cnNumber(no) + "季", 1).then(function (result) {
-            var pickId = "";
-            for (var i = 0; i < result.rows.length && !pickId; i++) {
-              var row = result.rows[i];
-              var vd = row.video_data && typeof row.video_data === "object" ? row.video_data : row;
-              var cid = String(pick(vd.series_id, row.series_id, ""));
-              var cname = String(pick(row.name, vd.series_title, vd.series_name, ""));
-              if (/^\d{5,}$/.test(cid) && seasonNo(cname) === no) pickId = cid;
-            }
+          // 第一季常常就叫剧名本身，先按原名找，再试「第一季」。
+          var keywords = no === 1 ? [base, base + "第一季"] : [base + "第" + cnNumber(no) + "季"];
+          var attempt = Promise.resolve(null);
+          keywords.forEach(function (keyword) {
+            attempt = attempt.then(function (found) {
+              if (found) return found;
+              return searchRows(keyword, 1).then(function (result) {
+                var pickId = "";
+                for (var i = 0; i < result.rows.length && !pickId; i++) {
+                  var row = result.rows[i];
+                  var vd = row.video_data && typeof row.video_data === "object" ? row.video_data : row;
+                  var cid = String(pick(vd.series_id, row.series_id, ""));
+                  var cname = String(pick(row.name, vd.series_title, vd.series_name, ""));
+                  var foundNo = seasonNo(cname);
+                  if (!foundNo && no === 1 && sameSeriesName(cname, base)) foundNo = 1;
+                  if (/^\d{5,}$/.test(cid) && foundNo === no) pickId = cid;
+                }
+                return pickId || null;
+              });
+            });
+          });
+          return attempt.then(function (pickId) {
             if (!pickId) return current;
             return fetchDetail(pickId).then(function (other) {
               if (other && String((other.season_info || {}).series_group_id || "") === group) current[no] = { no: no, sd: other };
@@ -1456,6 +1488,7 @@ async function detail(id) {
   }
   var appDetail = await fetchAppDetail(sid);
   var vids = (appDetail.vid_list && appDetail.vid_list.length ? appDetail.vid_list : (sd.vid_list || [])).map(function (value) { return String(value); }).filter(function (value) { return /^\d+$/.test(value); });
+  for (var vi = 0; vi < vids.length; vi++) vidSeries[vids[vi]] = sid;
   var seasons = await discoverSeasons(sid, sd);
   var lines = [];
   var segments = [];
@@ -1471,6 +1504,7 @@ async function detail(id) {
       var other = one.sd || {};
       var seasonApp = seasonDetails[k] || { vid_list: [] };
       var evids = (seasonApp.vid_list && seasonApp.vid_list.length ? seasonApp.vid_list : (other.vid_list || [])).map(function (value) { return String(value); }).filter(function (value) { return /^\d+$/.test(value); });
+      for (var si = 0; si < evids.length; si++) vidSeries[evids[si]] = String(other.series_id || sid);
       if (!evids.length) continue;
       var token = evids.join(",");
       if (used[token]) continue;
@@ -1491,7 +1525,22 @@ async function detail(id) {
   }
   var actors = [];
   var celebs = sd.celebrities || [];
-  for (var c = 0; c < celebs.length; c++) if (celebs[c] && celebs[c].nickname) actors.push(String(celebs[c].nickname));
+  var cast = [];
+  for (var c = 0; c < celebs.length; c++) {
+    var celeb = celebs[c] || {};
+    var cname = String(pick(celeb.nickname, celeb.name, ""));
+    if (!cname) continue;
+    actors.push(cname);
+    var cid = String(pick(celeb.celebrity_id, celeb.actor_id, ""));
+    if (!cid || celeb.is_label === true) continue;
+    cast.push({
+      id: cid,
+      name: cname,
+      avatar: absUrl(pick(celeb.avatar, "")),
+      role: String(pick(celeb.sub_title, celeb.role, "")),
+      intro: ""
+    });
+  }
   return {
     list: [{
       vod_id: sid,
@@ -1504,9 +1553,262 @@ async function detail(id) {
       vod_content: String(sd.series_intro || ""),
       vod_remarks: vids.length ? "全" + vids.length + "集" : String(sd.episode_right_text || ""),
       vod_play_from: lines.join("$$$"),
-      vod_play_url: segments.join("$$$")
+      vod_play_url: segments.join("$$$"),
+      cast: cast
     }]
   };
+}
+
+// 弹幕接口用的设备参数，与 video_detail / video_model 同一套签名。
+function v5Values(device) {
+  return {
+    aid: "8662", app_name: "novelread", version_code: "74532", version_name: "7.4.5.32",
+    update_version_code: "74532", manifest_version_code: "74532", os: "android", ssmix: "a",
+    channel: "update_64", device_platform: "android", device_type: "25053RT47C",
+    device_brand: "Redmi", os_version: "16", os_api: "36", ac: "wifi", language: "zh",
+    host_abi: "arm64-v8a", iid: device.install_id, device_id: device.device_id
+  };
+}
+
+// 沙箱传给 danmaku() 的是 play() 返回的 danmakuId：hongguo:<seriesId>:<videoId>。
+// 兼容旧会话里只有分集编号的情况：从 detail() 记录的映射里补出 seriesId。
+function danmakuIdentity(id) {
+  var text = String(id == null ? "" : id);
+  var packed = /^hongguo:(\d{5,}):(\d{5,})$/.exec(text);
+  if (packed) return { series: packed[1], video: packed[2] };
+  var plain = /^(\d{5,}):(\d{5,})$/.exec(text);
+  if (plain) return { series: plain[1], video: plain[2] };
+  var vid = text.replace(/^hongguo:/, "");
+  if (!/^\d+$/.test(vid)) return null;
+  return vidSeries[vid] ? { series: String(vidSeries[vid]), video: vid } : null;
+}
+
+function cleanDanmakuText(value) {
+  return String(value == null ? "" : value)
+    .replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g, " ")
+    .trim()
+    .slice(0, 180);
+}
+
+function fetchDanmakuRaw(seriesId, videoId, startMs, durationMs) {
+  var body = JSON.stringify({
+    comment_source: 601, server_channel: 1000, group_id: videoId, group_type: 30,
+    comment_type: 20, sort: 1, count: 90, cursor: "", aid: 8662, compliance_status: 0,
+    business_param: {
+      book_id: seriesId, start_offset_time: startMs, playlet_item_duration: durationMs,
+      need_danmaku_guide_type: [1, 3, 4, 2]
+    }
+  });
+  var key = seriesId + ":" + videoId + ":" + startMs + ":" + durationMs;
+  var cached = danmakuCache[key];
+  if (cached && Date.now() - cached.time < 5 * 60 * 1000) return Promise.resolve(cached.data);
+  return registerDevice().then(function (device) {
+    var signed = signPlaybackV5(
+      "https://reading.snssdk.com/novel/commentapi/comment/list/" + videoId + "/v1/",
+      v5Values(device), utf8Bytes(body), Date.now()
+    );
+    var headers = {
+      "User-Agent": V5_UA, "Accept": "application/json",
+      "Content-Type": "application/json; charset=utf-8"
+    };
+    for (var name in signed.headers) {
+      if (Object.prototype.hasOwnProperty.call(signed.headers, name)) headers[name] = signed.headers[name];
+    }
+    return fetch(signed.url, {
+      method: "POST", headers: headers, body: body, timeoutMs: 12000
+    }).then(function (response) {
+      return response.text().then(function (text) {
+        if (response.status !== 200 || !text) throw new Error("EMPTY_DANMAKU");
+        var root = safeJsonParse(text) || {};
+        if (Number(root.code || root.Code || 0) !== 0) throw new Error("DANMAKU_REJECTED");
+        var data = root.data || {};
+        // 接口偶发返回空列表，空结果不缓存，否则五分钟内都取不到弹幕。
+        if (Array.isArray(data.data_list) && data.data_list.length) {
+          danmakuCache[key] = { data: data, time: Date.now() };
+        }
+        return data;
+      });
+    });
+  });
+}
+
+// 沙箱每隔 30 秒取一页；接口一次最多给 90 条，超出窗口的丢掉。
+function danmaku(id, startMs, durationMs) {
+  var identity = danmakuIdentity(id);
+  var start = Math.max(0, Number(startMs) || 0);
+  var duration = Math.max(start, Number(durationMs) || 0);
+  var end = Math.min(start + 30000, duration);
+  var empty = { episodeId: String(id == null ? "" : id), startMs: start, nextMs: end, items: [] };
+  if (!identity || end <= start) return Promise.resolve(empty);
+  var seen = {};
+  function collect(data) {
+    var rows = Array.isArray(data.data_list) ? data.data_list : [];
+    for (var i = 0; i < rows.length; i++) {
+      var comment = (rows[i] && rows[i].comment) || {};
+      var common = comment.common || {};
+      if (String(common.group_id || "") !== identity.video) continue;
+      var status = String(common.status);
+      if (status !== "1" && status !== "undefined") continue;
+      var offset = Number((comment.expand || {}).offset_time);
+      if (!isFinite(offset) || offset < start || offset >= end) continue;
+      var text = cleanDanmakuText((common.content || {}).text);
+      var cid = String(comment.comment_id || "");
+      if (!cid || !text || seen[cid]) continue;
+      seen[cid] = true;
+      empty.items.push({ id: cid, text: text, timeMs: Math.round(offset) });
+      if (empty.items.length >= 90) return;
+    }
+  }
+  function load(retry) {
+    return fetchDanmakuRaw(identity.series, identity.video, start, duration).then(function (data) {
+      collect(data);
+      if (!empty.items.length && retry) return load(false);
+      empty.items.sort(function (a, b) { return a.timeMs - b.timeMs; });
+      return empty;
+    });
+  }
+  return load(true).catch(function () { return empty; });
+}
+
+// 演员主页 / 参演作品：官方接口用设备参数组成的明文 query，不需要签名。
+function celebrityQuery(extra, device) {
+  var values = v5Values(device);
+  var params = {
+    iid: values.iid,
+    device_id: values.device_id,
+    ac: "wifi",
+    channel: "ry_hongguo_offlinestore_04",
+    aid: "8662",
+    app_name: "novelread",
+    version_code: values.version_code,
+    version_name: values.version_name,
+    device_platform: "android",
+    os: "android",
+    ssmix: "a",
+    device_type: values.device_type,
+    device_brand: values.device_brand,
+    language: "zh",
+    os_api: values.os_api,
+    os_version: values.os_version,
+    manifest_version_code: values.manifest_version_code,
+    resolution: "2772x1280",
+    dpi: "520",
+    update_version_code: values.update_version_code,
+    _rticket: String(Date.now()),
+    host_abi: "arm64-v8a",
+    cdid: uuid()
+  };
+  for (var key in extra) {
+    if (Object.prototype.hasOwnProperty.call(extra, key)) params[key] = extra[key];
+  }
+  return encodeV5Query(params);
+}
+
+function fetchCelebrityJson(path, extra) {
+  return registerDevice().then(function (device) {
+    var url = "https://api5-normal-sinfonlineb.fqnovel.com/" + path + "?" + celebrityQuery(extra, device);
+    return fetchText(url, {
+      "User-Agent": V5_UA,
+      "Accept": "application/json"
+    }, 15000).then(function (text) {
+      var root = safeJsonParse(text) || {};
+      if (Number(root.code || 0) !== 0) throw new Error("CELEBRITY_REJECTED");
+      return root.data || {};
+    });
+  });
+}
+
+function actorFrom(row) {
+  var x = row || {};
+  var id = String(pick(x.celebrity_id, x.id, ""));
+  var name = String(pick(x.nickname, x.name, ""));
+  if (!id || !name) return null;
+  return {
+    id: id,
+    name: name,
+    avatar: absUrl(pick(x.avatar, "")),
+    role: String(pick(x.sub_title, x.role, "")),
+    intro: String(pick(x.intro, x.description, ""))
+  };
+}
+
+function personWork(row) {
+  var x = row || {};
+  var detail = x.video_detail || {};
+  var album = x.album_info || {};
+  var sid = String(pick(x.series_id, x.seriesId, x.series_id_str, x.recommend_group_id, album.album_id_str, album.album_id, ""));
+  var title = String(pick(x.raw_book_name, detail.series_title, x.title, album.title, ""));
+  if (!sid || !title) return null;
+  var episodes = Number(pick(x.episode_cnt, detail.episode_cnt, album.episode_cnt, 0)) || 0;
+  if (!episodes) {
+    var match = /(\d+)\s*集/.exec(String(x.sub_title || ""));
+    if (match) episodes = Number(match[1]);
+  }
+  return {
+    vod_id: sid,
+    vod_name: title,
+    vod_pic: absUrl(pick(x.cover, album.cover, "")),
+    vod_content: String(pick(x.video_desc, x.description, "")),
+    vod_episodes: episodes,
+    vod_remarks: String(x.sub_title || "")
+  };
+}
+
+// 演员资料 + 参演作品。App 详情页的「本剧的演员」点进来后调用。
+function person(id) {
+  var cid = String(id == null ? "" : id).replace(/^hongguo:/, "");
+  if (!/^\d{5,}$/.test(cid)) {
+    return Promise.resolve({ person: { id: cid, name: "", avatar: "", role: "", intro: "" }, related: [], works: [], total: 0 });
+  }
+  var cached = celebrityCache[cid];
+  if (cached && Date.now() - cached.time < 15 * 60 * 1000) return Promise.resolve(cached.data);
+  return fetchCelebrityJson("reading/user/celebrity/homepage/v1/", {
+    encrypted_celebrity_id: cid
+  }).then(function (home) {
+    var info = home.celebrity_info || {};
+    var actor = actorFrom({
+      celebrity_id: cid,
+      nickname: pick(info.nickname, info.name, ""),
+      avatar: pick(info.avatar, ""),
+      intro: pick(info.intro, "")
+    });
+    if (!actor) throw new Error("INVALID_CELEBRITY");
+    var related = [];
+    var seen = {};
+    seen[cid] = true;
+    var rows = info.related_celebrities || [];
+    for (var i = 0; i < rows.length && related.length < 40; i++) {
+      var one = actorFrom(rows[i]);
+      if (!one || seen[one.id]) continue;
+      seen[one.id] = true;
+      related.push(one);
+    }
+    return fetchCelebrityJson("reading/user/celebrity/works/v1/", {
+      encrypted_celebrity_ids: cid,
+      offset: "0",
+      count: "200",
+      req_scene: "0"
+    }).then(function (worksData) {
+      var bucket = (worksData.works || {})[cid] || {};
+      var works = [];
+      var seenWorks = {};
+      var list = bucket.video_list || [];
+      for (var j = 0; j < list.length && works.length < 300; j++) {
+        var work = personWork(list[j]);
+        if (!work || seenWorks[work.vod_id]) continue;
+        seenWorks[work.vod_id] = true;
+        works.push(work);
+      }
+      var out = {
+        person: actor,
+        related: related,
+        works: works,
+        total: Math.max(Number(bucket.total_count) || 0, works.length)
+      };
+      celebrityCache[cid] = { data: out, time: Date.now() };
+      return out;
+    });
+  });
 }
 
 async function play(flag, id, flags) {
@@ -1520,12 +1822,17 @@ async function play(flag, id, flags) {
   }
   if (!/^\d+$/.test(vid)) return { parse: 0, url: "", header: {}, error: "MISSING_EPISODE" };
   var quality = qualityOfFlag(flag);
+  var seriesId = "";
   if (Array.isArray(flags)) {
     for (var i = 0; i < flags.length; i++) {
       var value = flags[i];
-      if (value && typeof value === "object" && Number(value.quality) > 0) quality = Math.round(Number(value.quality));
+      if (!value || typeof value !== "object") continue;
+      var flagSeries = String(pick(value.seriesId, value.series_id, value.bookId, value.book_id, ""));
+      if (/^\d{5,}$/.test(flagSeries)) seriesId = flagSeries;
+      if (Number(value.quality) > 0) quality = Math.round(Number(value.quality));
     }
   }
+  if (!seriesId) seriesId = vidSeries[vid] || "";
   var model;
   try {
     model = await fetchV5Model(vid);
@@ -1539,7 +1846,9 @@ async function play(flag, id, flags) {
     parse: 0,
     url: chosen.url,
     header: { "User-Agent": MEDIA_UA, "Referer": MEDIA_REFERER },
-    decryptionKey: chosen.key || ""
+    decryptionKey: chosen.key || "",
+    episodeId: vid,
+    danmakuId: seriesId ? "hongguo:" + seriesId + ":" + vid : ""
   };
 }
 
@@ -1551,6 +1860,8 @@ var spider = {
   search: search,
   detail: detail,
   play: play,
+  danmaku: danmaku,
+  person: person,
   seriesSeasons: seriesSeasons
 };
 
