@@ -1,0 +1,447 @@
+{
+  "name": "多多短剧 @yydsys",
+  "plugins": [
+    {
+      "id": "com.idj.bundled.hongguo",
+      "manifest": "https://xduo.bbroot.com/idj/hongguo-manifest.json",
+      "name": "多多红果",
+      "version": "1.1.16",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n"
+    },
+    {
+      "id": "com.iduanju.huangguo",
+      "name": "黄果短剧",
+      "manifest": "https://xduo.bbroot.com/idj/huangguo-manifest.json",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.1.4",
+      "description": "黄果 AI 短剧：AI 站 + 视频站 + App 源三路子源，含成人内容，请确认已满 18 岁"
+    },
+    {
+      "id": "com.idj.bundled.57duanju",
+      "name": "57短剧",
+      "manifest": "https://xduo.bbroot.com/idj/57duanju-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.11",
+      "description": "57短剧：合集 /dramas/{数字}/，单集 /events/{数字}/。"
+    },
+    {
+      "id": "com.idj.bundled.91duanju",
+      "name": "91短剧",
+      "manifest": "https://xduo.bbroot.com/idj/91duanju-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.15",
+      "description": "91短剧：详情 /{分类}/{数字ID}-{拼音slug}/，集数 详情URL+{集数}/；主站不通自动切官方镜像（222.nrmrpjvcz.cc 等）。"
+    },
+    {
+      "id": "com.idj.bundled.shenye",
+      "name": "深夜短剧",
+      "manifest": "https://xduo.bbroot.com/idj/shenye-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.10",
+      "description": "深夜短剧：详情 /detail/{id}/，集数 /play/{id}-1-{集数}/。"
+    },
+    {
+      "id": "com.idj.bundled.51duanju",
+      "name": "51短剧",
+      "manifest": "https://xduo.bbroot.com/idj/51duanju-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.13",
+      "description": "51短剧：入口 51dj20.com 跳转线路 aa/ab/ac.dtfjefgfr.cc；详情 /video/{id}/，第2集起 /video/{id}/ep-{n}/。"
+    },
+    {
+      "id": "com.idj.ext.aiguo",
+      "name": "爱果短剧",
+      "manifest": "https://xduo.bbroot.com/idj/aiguo-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "爱果短剧(aigo)：最新更新/黄果短剧/爱果原创/魔改短剧 四个分类，关键词搜索与翻页；页面直接解析剧集列表与分集，播放走站点自己的播放会话接口取 HLS 地址。该站除第 1 集外需要登录账号才能播放，第 2 集起需在 App 插件页登录爱果账号后才能播（1.0.4 起 App 插件页有登录入口）。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。",
+      "integrity": {
+        "files": {
+          "aiguo.js": "sha256-MuirsSICJiIMfdYYYiJJ/kCzA00lz6ibhXvtUbJO7Jc="
+        }
+      }
+    },
+    {
+      "id": "com.idj.ext.chengguo",
+      "name": "橙果短剧",
+      "manifest": "https://xduo.bbroot.com/idj/chengguo-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": "橙果短剧(chengguodj)：橙果原创/AI短剧/真人短剧/AI魔改/AI漫剧 5 条线路 + 15 个题材标签，关键词搜索与翻页；站点接口响应是 AES 加密的，插件内解密后直取 m3u8 播放列表。封面走站点自己的图片代理（原图是加密封面，直连显示不出来）。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。；v1.0.2：play() 集号解析兼容 id/episodeId 两种顺序（修每集都播第 1 集），集号去前导 0（接口不认 013），分片/key 白名单补 doudou520、zhixunkeji。"
+    },
+    {
+      "id": "com.idj.ext.dsd",
+      "name": "帝果",
+      "manifest": "https://xduo.bbroot.com/idj/dsd-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.4",
+      "description": "帝果（dsd.com.se）：独家精选 / 中文字幕 / 最新无码 / 无码破解 / 最新中文 / 最新免费，关键词搜索。VIP 专享片自动解析真实片源（已实测 20/20 可播）。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.ext.duanjuhe",
+      "name": "短剧合集",
+      "manifest": "https://xduo.bbroot.com/idj/duanjuhe-manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.3",
+      "description": "四个片库聚合的短剧频道（影视天堂 / 量子片库 / 非凡片库 / 如意片库）。首页按更新时间混排最新短剧，也能按片库分开浏览，一次搜遍四个库。播放直取 m3u8 直链，没有年龄确认、没有会员墙；某个片库挂了，其余照常出片。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.ext.huangju",
+      "name": "剧果",
+      "manifest": "https://xduo.bbroot.com/idj/huangju-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.5",
+      "description": "剧果（huangju.net）：最新 / 热门 / 成人 / 都市 / 青春等分类，关键词搜索。修复播放报「网络连接失败」：每次播放重新取签名、中转发布后回读校验并自动切备用通道、播放前实测片源分片连通性，连不上给出明确提示。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.ext.jinguoduanju",
+      "name": "禁果短剧",
+      "manifest": "https://xduo.bbroot.com/idj/jinguoduanju-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.3.4",
+      "description": "禁果短剧（jinguoduanju.app）：推荐 / 热度 / 原创分类 / 标签筛选，关键词搜索。片源地址由服务端预先整理，播放不需要设备发送登录凭证，换网络也能播。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.ext.yeguo",
+      "name": "野果",
+      "manifest": "https://xduo.bbroot.com/idj/yeguo-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.2.10",
+      "description": "野果短剧(yeguodj 系列):主题/设定/背景/时间/推荐筛选,关键词搜索;接口响应自带加密,插件内解开直取 m3u8。列表与详情封面使用站点明文图源(逐条补全+7天缓存);分集编号改为纯数字传输,兼容宿主截断/改写,播放多路自校准(映射表→剧号/集号→分集重拉→剧名找回),失败直说原因。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.ext.yesheai",
+      "name": "夜社短剧",
+      "manifest": "https://xduo.bbroot.com/idj/yesheai-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": "夜社短剧（yesheai.com）。成人短剧 / 国产短剧 / 海外短剧 / 动漫 / AI漫剧 / 电影 / 网剧 / 综艺，分类浏览带翻页、关键词搜索、详情选集、HLS 播放。播放清单由插件自己整理成绝对地址，自建片源与采集片源都能直接播。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.bundled.huangguaduanju",
+      "name": "黄瓜短剧",
+      "manifest": "https://xduo.bbroot.com/idj/huangguaduanju-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.7",
+      "description": "黄瓜短剧：黄果平台 AI 短剧；接口 POST /api/v1/home、/api/v1/channels/{频道}?page={n}、/api/v1/search、/api/v1/dramas/{slug}、/api/v1/dramas/{slug}/episodes/{n}（AES-128-CBC 加密请求/响应，MD5(SHA256) 签名）；播放取 media.source_url 的 m3u8（hls.ohjzmm.cn，分片/key 在 tx.doudou520.online、ts.zhixunkeji.xyz、mts.hhjd.mobi 三家轮换，无 Referer 门禁，带 auth_key 时间戳；streams 带播放页 Referer，照 51 同款做法）。"
+    },
+    {
+      "id": "com.idj.ext.chaoduan",
+      "name": "超短剧",
+      "manifest": "https://xduo.bbroot.com/idj/chaoduan-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": "超短剧（chaoduan.net）：AI成人短剧站，最新上线 / 热门 / 评分 / 集数最多 / 成人向 / 主流剧情 / 动漫风格 + 都市、校园、逆袭、古风、奇幻、禁忌、人妻、母子 8 个题材，关键词搜索，一次给全站结果。播放全程免登录：插件取到当集片源后直接交给播放器拉 CDN 上的 m3u8，画质原样。三条线路自动切换，片源地址本地缓存 6 小时。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.bundled.noyboiwy",
+      "name": "汽水短剧",
+      "manifest": "https://xduo.bbroot.com/idj/noyboiwy-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n汽水短剧：详情 /drama/{uuid}，集数 /drama/{uuid}/{集数}，分类/搜索/首页均可浏览。\nv1.0.8 根治 HTTP 428：站点播放清单要登录态 Cookie，播放器本身不带；插件取到清单后转存公开地址再播，播放器不再需要凭证，分片仍直连官方 CDN。\nv1.0.9 修好封面：站点封面是加密 .bnc，宿主图片加载器拿到是乱码所以一直占位图。现改为读已解密的公开封面（全站 3759 部已全部收录），列表/分类/搜索/详情都有图。"
+    },
+    {
+      "id": "com.idj.bundled.youzidj",
+      "name": "柚子短剧",
+      "manifest": "https://xduo.bbroot.com/idj/youzidj-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "2.0.1",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n柚子短剧 · 换源播放版 v2.0.1（播放失败修复）。列表/分类/搜索/详情/封面仍走柚子原站，播放自动换到能直接出流的源（黑桃短剧 → AI深夜短剧 → 汽水短剧），播放页会写明当前用的是哪个源、这个源有多少集。\n本版修复：①黑桃播放页要过年龄确认，某些手机上取不到地址（报「换源播放失败」）——现在播放页按多组请求头真试，取不到就绕开播放页，直接用详情页里的 CDN 目录地址拼出清单，照样能播；②主源失败时以前并不会真的换到别的源，现在会去另外两个源找同名剧并试播；③详情页会提示替代源只有几集、哪几集播不了。\n为什么要换源：柚子原站的片源带播放凭证门，清单和分片都要 eden_play 凭证，宿主播放器不带 Cookie，App 内点开就是黑屏或 403；替代源的清单和分片是公开直连的（汽水只卡清单，插件取回后转存公开地址再交给播放器）。"
+    },
+    {
+      "id": "com.idj.bundled.duanju84",
+      "name": "短剧巴士",
+      "manifest": "https://xduo.bbroot.com/idj/duanju84-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "短剧巴士：最新/推荐/男频/女频；详情 /duanju/{id}.html；播放页 player_aaaa 取 m3u8（流 CDN 只认中国 IP，须挂回国梯子）。"
+    },
+    {
+      "id": "com.idj.bundled.lizhi",
+      "name": "荔枝短剧",
+      "manifest": "https://xduo.bbroot.com/idj/lizhi-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "荔枝短剧：33 个分类（18 个站点分类 + 全部/热门/热播周榜 + 热门标签），全站 858 部，50 条一页可翻页，关键词搜索；封面已解密托管，列表和详情正常出图；播放走站点带签名 HLS 清单，现取现用。"
+    },
+    {
+      "id": "com.idj.bundled.xiaotang",
+      "name": "小唐短剧",
+      "manifest": "https://xduo.bbroot.com/idj/xiaotang-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "小唐短剧（bikamanhuaapp.com）：最新/排行榜/全部视频/26 个题材分类，关键词搜索；详情选集直取每集 m3u8。"
+    },
+    {
+      "id": "com.idj.bundled.xiangjiao",
+      "name": "香蕉短剧",
+      "manifest": "https://xduo.bbroot.com/idj/xiangjiao-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.3",
+      "description": "香蕉短剧（xjai1.com）：只收完全免费的剧，会员/金币剧与只免费第 1 集的混合剧不进列表；全站免费约 1%，列表会往后多扫几页凑数。"
+    },
+    {
+      "id": "com.idj.bundled.duodu",
+      "name": "多读短剧",
+      "manifest": "https://xduo.bbroot.com/idj/duodu-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "多读短剧（duodutek 接口）：甜宠/逆袭/热血/现代/古代五个分类，列表与分集走接口，播放取直链 m3u8；站内没有搜索。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.bundled.xigua",
+      "name": "西瓜短剧",
+      "manifest": "https://xduo.bbroot.com/idj/xigua-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "西瓜短剧：短剧/电影/电视剧/AI短剧四个分类，列表与搜索走公开接口，详情与播放走游客登录换直链；主站不通自动切 www 备份域。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.bundled.guoguo",
+      "name": "果果短剧",
+      "manifest": "https://xduo.bbroot.com/idj/guoguo-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "果果短剧：短剧/电影/电视剧/动漫四个分类，关键词搜索与翻页；详情按线路选集，播放走直链 m3u8。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.bundled.hudie",
+      "name": "南瓜影视",
+      "manifest": "https://xduo.bbroot.com/idj/hudie-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "南瓜影视（nangua1.tv）：电影/电视剧/综艺/动漫/短剧/纪录片/体育/华人/音乐/游戏"
+    },
+    {
+      "id": "com.idj.bundled.nuomi",
+      "name": "糯米短剧",
+      "manifest": "https://xduo.bbroot.com/idj/nuomi-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "糯米短剧：热播/新剧/VIP/标签分类，关键词搜索与翻页；详情按集选集，播放走直链 m3u8（国内/国外双线路）。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.bundled.xiaokonglong",
+      "name": "恐龙短剧",
+      "manifest": "https://xduo.bbroot.com/idj/xiaokonglong-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.3",
+      "description": "恐龙短剧：真人短剧在线观看，列表/搜索/选集，播放走明文 mp4 直链。简介首行带频道信息。更多片源与插件更新见 TG 频道〖多多纯净软件分享〗@yydsys。"
+    },
+    {
+      "id": "com.idj.ext.heitaodj",
+      "name": "黑桃短剧",
+      "manifest": "https://xduo.bbroot.com/idj/heitaodj-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.3",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n\n黑桃短剧（heitaodj.com）：成人向短剧站，MacCMS 系统，全站约 1470 部。\n\n播放：全站每一集的真实地址事先整理成片库，点集直接从片库取地址开播，不经过站点的确认页，也不会卡在弹窗上。\n\n内容：首页推荐 / 本周热播 / 最新更新混合首页，23 个题材分类（现代都市、古装传奇、仙侠玄幻、科幻脑洞、灵异悬疑、家庭纠葛、逆袭打脸、群芳后宫、宫廷权谋、武侠江湖、系统逆袭…），全部支持翻页；中文关键词搜索，支持翻页。\n\n播放：详情页按集列出，点哪集播哪集。片源是站点原画 HLS，每集独立地址，不用登录、没有 VIP 墙、没有试看限制。封面两套域名都直连，不带时效签名，不会像签名的图床那样过两个月集体裂图。\n\nv1.0.1：修复真机上点播报「取不到片源」的问题——宿主 App 会拦掉插件发出去的 Cookie 头，导致播放器页只返回 18+ 确认页。现在改成走自建片库（全站 1480 部 / 5061 集的真实播放地址），点哪集播哪集。\n\nv1.0.2：修选集——集号解析不再写死「剧号-线路-集号」三段式，末尾数字优先并按详情页的分集表校验；认不出集号时直接提示，不会再静默串成第 1 集。\n\nv1.0.3：修真机上报「这一集的编号没传过来」——play() 只读 id 拿不到集号，宿主是把集 id 放在 episodeId 里传的；现在先认 episodeId，再认 chapterId，最后认 id；分集表校验与不回落逻辑不变。"
+    },
+    {
+      "id": "com.idj.bundled.huanghuo",
+      "name": "黄火短剧",
+      "manifest": "https://xduo.bbroot.com/idj/huanghuo-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.3",
+      "description": "黄火短剧：AI 成人短剧/漫剧/成人视频，列表/分类/搜索/选集，播放走站内 HLS 直链。"
+    },
+    {
+      "id": "com.idj.bundled.xifan",
+      "manifest": "https://xduo.bbroot.com/idj/xifan-manifest.json",
+      "name": "喜番短剧",
+      "version": "1.0.7",
+      "description": "番喜短剧：快手 tube 接口，精选/新剧/真人/漫剧/完结与题材分类，关键词搜索；详情按 100 集分块取全集，播放走直链 m3u8。"
+    },
+    {
+      "id": "com.idj.ext.duanjuone",
+      "manifest": "https://xduo.bbroot.com/idj/duanjuone-manifest.json",
+      "name": "短剧one",
+      "version": "1.0.1",
+      "description": "短剧one（duanju.one）：AI 短剧站，302 部；免费集播 cdn.duanju.one 直链 MP4（签名现取现用）；付费集服务端拦截不给流，播放时提示要 VIP 或积分解锁。"
+    },
+    {
+      "id": "com.iduanju.music.qq",
+      "name": "QQ 音乐",
+      "manifest": "https://xduo.bbroot.com/idj/music-qq-manifest.json",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析"
+    },
+    {
+      "id": "com.iduanju.music.catalog",
+      "name": "全平台音乐目录（洛雪伴侣）",
+      "manifest": "https://xduo.bbroot.com/idj/music-catalog-manifest.json",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，专为搭配洛雪自定义音源（.js）播放无损直链而设计"
+    },
+    {
+      "id": "com.iduanju.music.qishui",
+      "name": "汽水音乐",
+      "manifest": "https://xduo.bbroot.com/idj/music-qishui-manifest.json",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.2",
+      "description": "汽水音乐外部插件：官方热榜与歌单、原生扫码/网页登录、云歌单同步、歌词与高清音频直连解析"
+    },
+    {
+      "id": "com.iduanju.music.netease",
+      "name": "网易云音乐",
+      "manifest": "https://xduo.bbroot.com/idj/music-netease-manifest.json",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步"
+    },
+    {
+      "id": "com.iduanju.music.kugou",
+      "name": "酷狗音乐",
+      "manifest": "https://xduo.bbroot.com/idj/music-kugou-manifest.json",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析"
+    },
+    {
+      "id": "com.idj.bundled.wowxxx",
+      "name": "WOWXXX",
+      "manifest": "https://xduo.bbroot.com/idj/wowxxx-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.2.0",
+      "description": "WOWXXX：免费高级片聚合站，片商/女优/类别/搜索，点选集直接播最高画质（2160p/720p/480p），播放走站内签名直链。简介首行带频道信息。更多片源与插件更新见 TG 频道多多纯净软件分享 @yydsys。"
+    },
+    {
+      "id": "com.idj.bundled.fenghuang",
+      "name": "凤凰短剧",
+      "manifest": "https://xduo.bbroot.com/idj/fenghuang-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n\n凤凰免费AI：AI成人短剧、AI剧集、AI成人漫剧，另有麻豆与番号内容，全站免费，无登录。"
+    },
+    {
+      "id": "com.iduanju.hp.popkontv-shortvideo",
+      "name": "韩国Pop",
+      "manifest": "https://xduo.bbroot.com/idj/hp-popkontv-shortvideo-manifest.json",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n韩国主播短视频，支持推荐、分页与 MP4 播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.iduanju.hp.soop-shortvideo",
+      "name": "SOOP",
+      "manifest": "https://xduo.bbroot.com/idj/hp-soop-shortvideo-manifest.json",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\nSOOP 短视频（源自 Hentai-Park，含 18+ 内容） ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.iduanju.hp.rouvideo-drama",
+      "name": "肉短剧",
+      "manifest": "https://xduo.bbroot.com/idj/hp-rouvideo-drama-manifest.json",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.3",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\nAI短剧，支持推荐、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.iduanju.hp.huangdou",
+      "name": "黄豆短剧",
+      "manifest": "https://xduo.bbroot.com/idj/hp-huangdou-manifest.json",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.6",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\nAI短剧与漫剧，支持分类、排行、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
+    },
+    {
+      "id": "com.idj.bundled.91porn",
+      "name": "91Porn",
+      "manifest": "https://xduo.bbroot.com/idj/91porn-manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.20",
+      "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n91Porn 视频列表、分类、搜索、详情与播放地址解析。",
+      "integrity": {
+        "files": {
+          "91porn.js": "sha256-TYvCSC9DGDA0tmdvFin+mPATFGaP1knPe+UiuWYSklg="
+        }
+      }
+    },
+    {
+      "id": "com.iduanju.novel.fanqie",
+      "manifest": "https://xduo.bbroot.com/idj/fanqie-manifest.json",
+      "name": "番茄小说",
+      "version": "1.0.1",
+      "description": "番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码"
+    },
+    {
+      "id": "com.idj.bundled.xs99",
+      "manifest": "https://xduo.bbroot.com/idj/xs99-manifest.json",
+      "name": "99小说",
+      "version": "1.0.1",
+      "description": "99小说（99xs.sbs）只读源：最新更新、9 个分类、搜索、详情、目录与正文；一篇文章按页拆成多章"
+    },
+    {
+      "id": "com.idj.bundled.xbookcn",
+      "manifest": "https://xduo.bbroot.com/idj/xbookcn-manifest.json",
+      "name": "xbook小说",
+      "version": "1.0.0",
+      "description": "xbook小说（xbookcn.net）只读源：长篇目录、短篇 8 分类、双站搜索、详情、目录与正文；长篇按 label 目录分章，短篇一帖一篇"
+    },
+    {
+      "id": "com.idj.bundled.hanxiaoquan",
+      "manifest": "https://xduo.bbroot.com/idj/hanxiaoquan-manifest.json",
+      "name": "韩小圈",
+      "version": "1.0.2",
+      "description": "韩小圈：韩剧/韩国电影/韩国综艺/韩国动漫，走 www.jennyhow.com 纯 HTML 抓取，分类、搜索、详情分集、播放。"
+    },
+    {
+      "id": "com.idj.bundled.footballlive",
+      "manifest": "https://xduo.bbroot.com/idj/footballlive-manifest.json",
+      "name": "足球直播",
+      "version": "1.0.3",
+      "description": "转自Eric仓库，源码未动；仅修四处（88 开球时间适配；列表/详情封面取主队队徽；列表/详情显示比赛开始与预计结束时间；列表过滤过期直播场）"
+    },
+    {
+      "id": "com.idj.bundled.kafeizhibo",
+      "name": "咖啡体育",
+      "version": "1.0.7",
+      "manifest": "https://xduo.bbroot.com/idj/kafeizhibo-manifest.json"
+    }
+  ],
+  "cms": []
+}
