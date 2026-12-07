@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "com.idj.bundled.zrfme",
+  "name": "ZRF聚合",
+  "version": "1.0.15",
+  "type": "video",
+  "entry": "zrfme.js",
+  "description": "ZRF聚合（wme.pp.ua）：虎牙、哔哩哔哩、抖音、快手、网易CC、SOOP、YY、斗鱼八平台直播聚合，免登录直连",
+  "author": {
+    "name": "小多"
+  },
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.6",
+  "adult": false,
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "wme.pp.ua",
+      "live-api.zrfme.com",
+      "live-api2.zrfme.com",
+      "*.hdslb.com",
+      "*.msstatic.com",
+      "*.douyinpic.com",
+      "*.yximgs.com",
+      "*.netease.com",
+      "*.sooplive.com",
+      "*.sooplive.co.kr",
+      "*.yy.com",
+      "*.bs2dl.yy.com",
+      "*.bs2cdn.yy.com",
+      "*.yystatic.com",
+      "*.bilivideo.com",
+      "*.huya.com",
+      "*.douyincdn.com",
+      "*.douyu.com",
+      "*.douyucdn.cn",
+      "api.live.bilibili.com"
+    ],
+    "media": [
+      "wme.pp.ua",
+      "live-api.zrfme.com",
+      "live-api2.zrfme.com",
+      "*.hdslb.com",
+      "*.msstatic.com",
+      "*.douyinpic.com",
+      "*.yximgs.com",
+      "*.netease.com",
+      "*.sooplive.com",
+      "*.sooplive.co.kr",
+      "*.yy.com",
+      "*.bs2dl.yy.com",
+      "*.bs2cdn.yy.com",
+      "*.yystatic.com",
+      "*.bilivideo.com",
+      "*.huya.com",
+      "*.douyincdn.com",
+      "*.douyu.com",
+      "*.douyucdn.cn",
+      "api.live.bilibili.com"
+    ],
+    "storage": true
+  },
+  "integrity": {
+    "files": {
+      "zrfme.js": "sha256-9ObUKtuxG5HRexgrYxa3TNTB1tVAPHEgYqmjChUL8Lo="
+    }
+  }
+}

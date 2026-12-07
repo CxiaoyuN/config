@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "com.idj.ext.qmdj",
+  "name": "七猫短剧",
+  "version": "1.0.11",
+  "author": {
+    "name": "py 蜘蛛改写"
+  },
+  "description": "七猫短剧（JSON 接口站，公开接口无需登录）。12 个分类与原内置蜘蛛导航 1:1（热门榜/最新上线/全部短剧/魔改愿望榜 + /categories 动态线路 8 条），列表走 /browse 分页、详情走 /dramas。VIP 处置：原蜘蛛靠媒体 key 拼造付费集地址绕过金币/VIP 付费墙，本插件不复刻拼造——只提供接口本身下发 seoContentUrl 的免费集，付费集不给址、列表与详情如实标注免费集数。由内置 jar 蜘蛛 ZakaQmdjAmns 改写。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "qmdj.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "7maoduanju.com"
+    ],
+    "media": [
+      "7maoduanju.com",
+      "7cat-media.bedfpk.cn",
+      "7cat-pic.bedfpk.cn"
+    ],
+    "storage": false,
+    "login": false,
+    "cloudflare": false
+  },
+  "integrity": {
+    "files": {
+      "qmdj.js": "sha256-PYc8BsGNNFHca16SUpKBY+0V8ZgNV2/6svdsSAJ73ao="
+    }
+  }
+}

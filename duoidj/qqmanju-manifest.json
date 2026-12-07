@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "com.zaka.qqmanju",
+  "name": "火龙漫剧",
+  "version": "1.0.14",
+  "type": "shortdrama",
+  "entry": "qqmanju.js",
+  "description": "火龙漫剧（com.tencent.kairos）：短剧频道瀑布流、多关键词聚合剧库、题材分类、全站搜索、整剧分集、腾讯视频 HLS 直出播放",
+  "author": {
+    "name": "TG频道号@yydsys",
+    "contact": "https://t.me/zakadeep_bot"
+  },
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.0.0",
+  "adult": false,
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play",
+    "danmaku"
+  ],
+  "permissions": {
+    "http": [
+      "pbaccess.video.qq.com",
+      "node.video.qq.com",
+      "vd6.l.qq.com",
+      "vd.l.qq.com",
+      "vi.l.qq.com",
+      "v.qq.com",
+      "m.manju.v.qq.com",
+      "h5vv.video.qq.com",
+      "dm.video.qq.com"
+    ],
+    "media": [
+      "*.qpic.cn",
+      "*.gtimg.cn",
+      "*.smtcdns.com",
+      "*.tc.qq.com",
+      "*.video.qq.com",
+      "*.qq.com"
+    ],
+    "storage": true,
+    "login": false,
+    "cloudflare": false
+  },
+  "integrity": {
+    "files": {
+      "qqmanju.js": "sha256-00rHpxTgj19o+T3LFg0qvexB4Iev6RMTZUk9O+4WKyI="
+    }
+  }
+}
