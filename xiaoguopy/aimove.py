@@ -1,11 +1,18 @@
 import gzip
 import http.client
 import json
+import os
 import re
 import ssl
+import tempfile
 import time
 import urllib.parse
 import urllib.request
+
+try:
+    import uuid as _uuid
+except Exception:
+    _uuid = None
 
 try:
     from base.spider import BaseSpider
@@ -44,6 +51,102 @@ CTX.verify_mode = ssl.CERT_NONE
 CACHE = {}
 CATS_TTL = 3600
 _GUEST_TOKEN = [None]
+
+# 站点对「网页访客」只发 10 金币，「App 渠道」首登额外给 50 金币。
+# 带上这两个头注册，新号直接 60 金币起步（10 注册 + 50 首登），够解锁 7 集。
+APP_UA = ('Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 '
+          '(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36')
+_DEVICE_ID = [None]
+_STATE = [None]
+
+
+def _state_file():
+    name = 'aimove-state.json'
+    candidates = []
+    try:
+        candidates.append(os.path.join(tempfile.gettempdir(), name))
+    except Exception:
+        pass
+    try:
+        candidates.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), name))
+    except Exception:
+        pass
+    candidates.append(os.path.join('.', name))
+    for path in candidates:
+        try:
+            folder = os.path.dirname(os.path.abspath(path))
+            if folder and os.path.isdir(folder):
+                return path
+        except Exception:
+            continue
+    return name
+
+
+def _load_state():
+    if _STATE[0] is not None:
+        return _STATE[0]
+    data = {}
+    try:
+        path = _state_file()
+        if os.path.isfile(path):
+            with open(path, 'r', encoding='utf-8') as fp:
+                raw = json.load(fp)
+            if isinstance(raw, dict):
+                data = raw
+    except Exception:
+        data = {}
+    _STATE[0] = data
+    return data
+
+
+def _save_state():
+    if _STATE[0] is None:
+        return
+    try:
+        path = _state_file()
+        with open(path, 'w', encoding='utf-8') as fp:
+            json.dump(_STATE[0], fp, ensure_ascii=False)
+    except Exception:
+        pass
+
+
+def _device_id():
+    if _DEVICE_ID[0]:
+        return _DEVICE_ID[0]
+    state = _load_state()
+    value = str(state.get('deviceId') or '').strip()
+    if not value:
+        if _uuid is not None:
+            value = _uuid.uuid4().hex
+        else:
+            value = ('%d%06d' % (int(_now()), int(_now() * 1000) % 1000000)).ljust(24, '0')
+        state['deviceId'] = value
+        _save_state()
+    _DEVICE_ID[0] = value
+    return value
+
+
+def _member_headers():
+    return {
+        'X-Client-Platform': 'app',
+        'X-Client-Device-ID': _device_id(),
+    }
+
+
+def _token_exp(token):
+    """解 JWT 的 exp，用来判断缓存的 token 还能不能用。"""
+    try:
+        seg = str(token or '').split('.')[1]
+        seg += '=' * (-len(seg) % 4)
+        raw = json.loads(_b64decode(seg).decode('utf-8', 'replace'))
+        return int(raw.get('exp') or 0)
+    except Exception:
+        return 0
+
+
+def _b64decode(text):
+    import base64
+    return base64.urlsafe_b64decode(text)
 
 
 def _now():
@@ -123,10 +226,14 @@ def _http_via_client(url, hdr, timeout, method='GET', data=None):
 
 def _http_json(url, method='GET', token=None, timeout=25):
     hdr = {
-        'User-Agent': UA,
+        'User-Agent': APP_UA,
         'Accept': 'application/json, text/plain, */*',
         'Referer': BASE + '/',
     }
+    try:
+        hdr.update(_member_headers())
+    except Exception:
+        pass
     if token:
         hdr['Authorization'] = 'Bearer ' + token
     for attempt in range(3):
@@ -228,30 +335,159 @@ def _post_json(url, token=None):
     return _http_json(url, method='POST', token=token)
 
 
-def _guest_token():
-    if _GUEST_TOKEN[0]:
-        return _GUEST_TOKEN[0]
-    data = _post_json(BASE + '/api/member/auto/register')
-    token = str(((data.get('data') or {}).get('accessToken')) or '')
+def _guest_token(force=False):
+    """取（或注册）一个账号。
+
+    注册要走 App 头，新号才有 60 金币（10 注册 + 50 首登）；
+    token 落到本地状态文件里复用，免得每次播放都重新注册——
+    同一账号的解锁记录是跟着账号走的，换号等于白解锁。
+    """
+    state = _load_state()
+    if not force:
+        if _GUEST_TOKEN[0]:
+            return _GUEST_TOKEN[0]
+        cached = str(state.get('token') or '').strip()
+        exp = int(state.get('exp') or 0)
+        if cached and (exp == 0 or exp - 60 > _now()):
+            _GUEST_TOKEN[0] = cached
+            return cached
+    try:
+        data = _post_json(BASE + '/api/member/auto/register')
+    except Exception as exc:
+        if cached_token():
+            return cached_token()
+        raise RuntimeError('注册失败：%s' % exc)
+    body = (data.get('data') or {}) if isinstance(data, dict) else {}
+    token = str(body.get('accessToken') or '')
     if not token:
         raise RuntimeError('auto register returned no token')
     _GUEST_TOKEN[0] = token
+    state['token'] = token
+    state['exp'] = _token_exp(token) or int(_now() + 12 * 3600)
+    _STATE[0] = state
+    _save_state()
     return token
+
+
+def cached_token():
+    state = _load_state()
+    token = str(state.get('token') or '').strip()
+    exp = int(state.get('exp') or 0)
+    if token and (exp == 0 or exp - 60 > _now()):
+        _GUEST_TOKEN[0] = token
+        return token
+    return ''
 
 
 def _clear_guest_token():
     _GUEST_TOKEN[0] = None
 
 
+def _balance(token):
+    try:
+        data = _get_json(BASE + '/api/member/me', token=token)
+        return int(((data.get('data') or {}).get('pointsBalance')) or 0)
+    except Exception:
+        return 0
+
+
 def _check_in(token):
     try:
-        _post_json(BASE + '/api/member/daily-check-in', token=token)
+        return _post_json(BASE + '/api/member/daily-check-in', token=token)
     except Exception:
-        pass
+        return None
+
+
+def _claim_tasks(token):
+    """把能领的免费金币都领了：签到 + 当日解锁任务。"""
+    _check_in(token)
+    try:
+        data = _get_json(BASE + '/api/member/daily-unlock-tasks', token=token)
+    except Exception:
+        return 0
+    tasks = ((data.get('data') or {}).get('tasks') or [])
+    for task in tasks:
+        if not isinstance(task, dict):
+            continue
+        code = str(task.get('taskCode') or '').strip()
+        if not code or not task.get('completed') or task.get('rewarded'):
+            continue
+        try:
+            _post_json(BASE + '/api/member/daily-unlock-tasks/%s/claim'
+                       % urllib.parse.quote(code), token=token)
+        except Exception:
+            pass
+    return _balance(token)
 
 
 def _unlock_next(drama_id, token):
     return _post_json(BASE + '/api/member/dramas/%s/unlock' % drama_id, token=token)
+
+
+def _episode_of(detail, episode_id):
+    for ep in (detail.get('episodes') or []):
+        if not isinstance(ep, dict):
+            continue
+        try:
+            if str(int(ep.get('id') or 0)) == str(episode_id):
+                return ep
+        except Exception:
+            continue
+    return None
+
+
+def _unlock_until(drama_id, episode_id, token):
+    """解锁到目标集：站点是「按顺序一集一集解锁」，只能一集集买过去。
+
+    返回 (detail, episode) 或 (None, None)；金币不够时抛 RuntimeError。
+    """
+    detail = _fetch_detail(drama_id, token=token)
+    ep = _episode_of(detail, episode_id)
+    if ep is None:
+        return None, None
+    if ep.get('videoUrl'):
+        return detail, ep
+
+    target_no = 0
+    try:
+        target_no = int(ep.get('episodeNo') or 0)
+    except Exception:
+        target_no = 0
+
+    for _ in range(200):
+        detail = _fetch_detail(drama_id, token=token)
+        ep = _episode_of(detail, episode_id)
+        if ep is None:
+            return None, None
+        if ep.get('videoUrl'):
+            return detail, ep
+        next_id = detail.get('nextUnlockEpisodeId')
+        if not next_id:
+            return detail, ep
+        # 目标集之前的集都要买，买过为止
+        if target_no:
+            try:
+                next_no = int(detail.get('nextUnlockEpisodeNo') or 0)
+            except Exception:
+                next_no = 0
+            if next_no and next_no > target_no:
+                return detail, ep
+        try:
+            _unlock_next(drama_id, token)
+        except Exception as exc:
+            msg = str(exc).lower()
+            if 'insufficient' in msg or 'points' in msg:
+                # 先把能领的免费金币领了再试一次
+                before = _balance(token)
+                after = _claim_tasks(token)
+                if after > before:
+                    continue
+                raise RuntimeError('金币不足（当前 %d）' % after)
+            if '401' in msg or 'token' in msg:
+                _clear_guest_token()
+                raise RuntimeError('登录态失效')
+            raise
+    return detail, ep
 
 
 def _abs_url(raw):
@@ -592,34 +828,31 @@ class Spider(BaseSpider):
         url = _abs_url(str(ep.get('videoUrl') or ''))
         if url:
             return {'parse': 0, 'playUrl': url, 'url': url, 'header': header}
-        try:
-            no = int(ep.get('episodeNo') or 0)
-        except Exception:
-            no = 0
-        bound = no if no > 0 else 1
+
+        # 锁定集：拿（或注册）账号 -> 领免费金币 -> 按顺序解锁到目标集
         try:
             token = _guest_token()
         except Exception:
+            token = cached_token()
+        if not token:
             return {'parse': 0, 'playUrl': '', 'url': '', 'header': {}}
-        _check_in(token)
-        for _ in range(bound):
+        _claim_tasks(token)
+        try:
+            detail, ep = _unlock_until(drama_id, episode_id, token)
+        except Exception:
+            # token 过期/失效时换一个新号再试一次
+            _clear_guest_token()
             try:
-                _unlock_next(drama_id, token)
-            except Exception as e:
-                msg = str(e)
-                if '401' in msg or 'token' in msg.lower():
-                    _clear_guest_token()
-                return {'parse': 0, 'playUrl': '', 'url': '', 'header': {}}
-            try:
-                detail = _fetch_detail(drama_id, token=token)
+                _guest_token(force=True)
+                _claim_tasks(_GUEST_TOKEN[0] or '')
+                detail, ep = _unlock_until(drama_id, episode_id, _GUEST_TOKEN[0] or '')
             except Exception:
                 return {'parse': 0, 'playUrl': '', 'url': '', 'header': {}}
-            ep = _find_episode(detail, episode_id)
-            if ep is None:
-                return {'parse': 0, 'playUrl': '', 'url': '', 'header': {}}
-            url = _abs_url(str(ep.get('videoUrl') or ''))
-            if url:
-                return {'parse': 0, 'playUrl': url, 'url': url, 'header': header}
+        if ep is None:
+            return {'parse': 0, 'playUrl': '', 'url': '', 'header': {}}
+        url = _abs_url(str(ep.get('videoUrl') or ''))
+        if url:
+            return {'parse': 0, 'playUrl': url, 'url': url, 'header': header}
         return {'parse': 0, 'playUrl': '', 'url': '', 'header': {}}
 
     def localProxy(self, param):
