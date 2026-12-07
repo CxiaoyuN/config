@@ -1,9 +1,9 @@
 {
-  "name": "多多短剧 @yydsys",
+  "name": "搬砖多多短剧 @yydsys",
   "plugins": [
     {
       "id": "com.idj.bundled.hongguo",
-      "manifest": "https://xduo.bbroot.com/idj/hongguo-manifest.json",
+      "manifest": "hongguo-manifest.json",
       "name": "多多红果",
       "version": "1.1.27",
       "description": "【本插件由TG频道〖多多纯净软件分享〗提供，频道号@yydsys】\n"
@@ -11,7 +11,7 @@
     {
       "id": "com.iduanju.huangguo",
       "name": "黄果短剧",
-      "manifest": "https://xduo.bbroot.com/idj/huangguo-manifest.json",
+      "manifest": "huangguo-manifest.json",
       "type": "shortdrama",
       "adult": true,
       "version": "1.1.17",
@@ -25,7 +25,7 @@
     {
       "id": "com.idj.bundled.57duanju",
       "name": "57短剧",
-      "manifest": "https://xduo.bbroot.com/idj/57duanju-manifest.json",
+      "manifest": "57duanju-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.21",
@@ -34,7 +34,7 @@
     {
       "id": "com.idj.bundled.91duanju",
       "name": "91短剧",
-      "manifest": "https://xduo.bbroot.com/idj/91duanju-manifest.json",
+      "manifest": "91duanju-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.25",
@@ -43,7 +43,7 @@
     {
       "id": "com.idj.bundled.shenye",
       "name": "深夜短剧",
-      "manifest": "https://xduo.bbroot.com/idj/shenye-manifest.json",
+      "manifest": "shenye-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.20",
@@ -52,7 +52,7 @@
     {
       "id": "com.idj.bundled.51duanju",
       "name": "51短剧",
-      "manifest": "https://xduo.bbroot.com/idj/51duanju-manifest.json",
+      "manifest": "51duanju-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.23",
@@ -61,7 +61,7 @@
     {
       "id": "com.idj.ext.aiguo",
       "name": "爱果短剧",
-      "manifest": "https://xduo.bbroot.com/idj/aiguo-manifest.json",
+      "manifest": "aiguo-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.19",
@@ -75,7 +75,7 @@
     {
       "id": "com.idj.ext.chengguo",
       "name": "橙果短剧",
-      "manifest": "https://xduo.bbroot.com/idj/chengguo-manifest.json",
+      "manifest": "chengguo-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.14",
@@ -84,7 +84,7 @@
     {
       "id": "com.idj.ext.dsd",
       "name": "帝果",
-      "manifest": "https://xduo.bbroot.com/idj/dsd-manifest.json",
+      "manifest": "dsd-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.1.14",
@@ -93,7 +93,7 @@
     {
       "id": "com.idj.ext.duanjuhe",
       "name": "短剧合集",
-      "manifest": "https://xduo.bbroot.com/idj/duanjuhe-manifest.json",
+      "manifest": "duanjuhe-manifest.json",
       "type": "video",
       "adult": false,
       "version": "1.0.13",
@@ -102,7 +102,7 @@
     {
       "id": "com.idj.ext.huangju",
       "name": "剧果",
-      "manifest": "https://xduo.bbroot.com/idj/huangju-manifest.json",
+      "manifest": "huangju-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.15",
@@ -111,7 +111,7 @@
     {
       "id": "com.idj.ext.jinguoduanju",
       "name": "禁果短剧",
-      "manifest": "https://xduo.bbroot.com/idj/jinguoduanju-manifest.json",
+      "manifest": "jinguoduanju-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.3.14",
@@ -120,7 +120,7 @@
     {
       "id": "com.idj.ext.yeguo",
       "name": "野果",
-      "manifest": "https://xduo.bbroot.com/idj/yeguo-manifest.json",
+      "manifest": "yeguo-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.2.20",
@@ -129,7 +129,7 @@
     {
       "id": "com.idj.ext.yesheai",
       "name": "夜社短剧",
-      "manifest": "https://xduo.bbroot.com/idj/yesheai-manifest.json",
+      "manifest": "yesheai-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.14",
@@ -138,7 +138,7 @@
     {
       "id": "com.idj.bundled.huangguaduanju",
       "name": "黄瓜短剧",
-      "manifest": "https://xduo.bbroot.com/idj/huangguaduanju-manifest.json",
+      "manifest": "huangguaduanju-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.17",
@@ -147,7 +147,7 @@
     {
       "id": "com.idj.ext.chaoduan",
       "name": "超短剧",
-      "manifest": "https://xduo.bbroot.com/idj/chaoduan-manifest.json",
+      "manifest": "chaoduan-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.14",
@@ -156,7 +156,7 @@
     {
       "id": "com.idj.bundled.noyboiwy",
       "name": "汽水短剧",
-      "manifest": "https://xduo.bbroot.com/idj/noyboiwy-manifest.json",
+      "manifest": "noyboiwy-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.19",
@@ -165,7 +165,7 @@
     {
       "id": "com.idj.bundled.youzidj",
       "name": "柚子短剧",
-      "manifest": "https://xduo.bbroot.com/idj/youzidj-manifest.json",
+      "manifest": "youzidj-manifest.json",
       "type": "video",
       "adult": true,
       "version": "2.0.11",
@@ -174,7 +174,7 @@
     {
       "id": "com.idj.bundled.duanju84",
       "name": "短剧巴士",
-      "manifest": "https://xduo.bbroot.com/idj/duanju84-manifest.json",
+      "manifest": "duanju84-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -183,7 +183,7 @@
     {
       "id": "com.idj.bundled.lizhi",
       "name": "荔枝短剧",
-      "manifest": "https://xduo.bbroot.com/idj/lizhi-manifest.json",
+      "manifest": "lizhi-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -192,7 +192,7 @@
     {
       "id": "com.idj.bundled.xiaotang",
       "name": "小唐短剧",
-      "manifest": "https://xduo.bbroot.com/idj/xiaotang-manifest.json",
+      "manifest": "xiaotang-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -201,7 +201,7 @@
     {
       "id": "com.idj.bundled.xiangjiao",
       "name": "香蕉短剧",
-      "manifest": "https://xduo.bbroot.com/idj/xiangjiao-manifest.json",
+      "manifest": "xiangjiao-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.13",
@@ -210,7 +210,7 @@
     {
       "id": "com.idj.bundled.duodu",
       "name": "多读短剧",
-      "manifest": "https://xduo.bbroot.com/idj/duodu-manifest.json",
+      "manifest": "duodu-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.10",
@@ -219,7 +219,7 @@
     {
       "id": "com.idj.bundled.xigua",
       "name": "西瓜短剧",
-      "manifest": "https://xduo.bbroot.com/idj/xigua-manifest.json",
+      "manifest": "xigua-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.10",
@@ -228,7 +228,7 @@
     {
       "id": "com.idj.bundled.guoguo",
       "name": "果果短剧",
-      "manifest": "https://xduo.bbroot.com/idj/guoguo-manifest.json",
+      "manifest": "guoguo-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -237,7 +237,7 @@
     {
       "id": "com.idj.bundled.hudie",
       "name": "南瓜影视",
-      "manifest": "https://xduo.bbroot.com/idj/hudie-manifest.json",
+      "manifest": "hudie-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -246,7 +246,7 @@
     {
       "id": "com.idj.bundled.nuomi",
       "name": "糯米短剧",
-      "manifest": "https://xduo.bbroot.com/idj/nuomi-manifest.json",
+      "manifest": "nuomi-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -255,7 +255,7 @@
     {
       "id": "com.idj.bundled.xiaokonglong",
       "name": "恐龙短剧",
-      "manifest": "https://xduo.bbroot.com/idj/xiaokonglong-manifest.json",
+      "manifest": "xiaokonglong-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.13",
@@ -264,7 +264,7 @@
     {
       "id": "com.idj.ext.heitaodj",
       "name": "黑桃短剧",
-      "manifest": "https://xduo.bbroot.com/idj/heitaodj-manifest.json",
+      "manifest": "heitaodj-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.13",
@@ -273,7 +273,7 @@
     {
       "id": "com.idj.bundled.huanghuo",
       "name": "黄火短剧",
-      "manifest": "https://xduo.bbroot.com/idj/huanghuo-manifest.json",
+      "manifest": "huanghuo-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.13",
@@ -281,14 +281,14 @@
     },
     {
       "id": "com.idj.bundled.xifan",
-      "manifest": "https://xduo.bbroot.com/idj/xifan-manifest.json",
+      "manifest": "xifan-manifest.json",
       "name": "喜番短剧",
       "version": "1.0.17",
       "description": "番喜短剧：快手 tube 接口，精选/新剧/真人/漫剧/完结与题材分类，关键词搜索；详情按 100 集分块取全集，播放走直链 m3u8。"
     },
     {
       "id": "com.idj.ext.duanjuone",
-      "manifest": "https://xduo.bbroot.com/idj/duanjuone-manifest.json",
+      "manifest": "duanjuone-manifest.json",
       "name": "短剧one",
       "version": "1.0.11",
       "description": "短剧one（duanju.one）：AI 短剧站，302 部；免费集播 cdn.duanju.one 直链 MP4（签名现取现用）；付费集服务端拦截不给流，播放时提示要 VIP 或积分解锁。"
@@ -296,7 +296,7 @@
     {
       "id": "com.idj.bundled.huangtao",
       "name": "黄桃短剧",
-      "manifest": "https://xduo.bbroot.com/idj/huangtao-manifest.json",
+      "manifest": "huangtao-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.10",
@@ -310,7 +310,7 @@
     {
       "id": "com.idj.bundled.yyduanju",
       "name": "YY短剧",
-      "manifest": "https://xduo.bbroot.com/idj/yyduanju-manifest.json",
+      "manifest": "yyduanju-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.10",
@@ -324,7 +324,7 @@
     {
       "id": "com.idj.ext.jinguo",
       "name": "金果短剧",
-      "manifest": "https://xduo.bbroot.com/idj/jinguo-manifest.json",
+      "manifest": "jinguo-manifest.json",
       "type": "shortdrama",
       "adult": true,
       "version": "1.0.10",
@@ -338,7 +338,7 @@
     {
       "id": "com.idj.ext.ai2026",
       "name": "2026短剧",
-      "manifest": "https://xduo.bbroot.com/idj/ai2026-manifest.json",
+      "manifest": "ai2026-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -352,7 +352,7 @@
     {
       "id": "com.idj.ext.ai4k",
       "name": "4K短剧",
-      "manifest": "https://xduo.bbroot.com/idj/ai4k-manifest.json",
+      "manifest": "ai4k-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -366,7 +366,7 @@
     {
       "id": "com.idj.ext.aiduanju",
       "name": "短剧大全",
-      "manifest": "https://xduo.bbroot.com/idj/aiduanju-manifest.json",
+      "manifest": "aiduanju-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.12",
@@ -380,7 +380,7 @@
     {
       "id": "com.idj.ext.dj69",
       "name": "69短剧",
-      "manifest": "https://xduo.bbroot.com/idj/dj69-manifest.json",
+      "manifest": "dj69-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -394,7 +394,7 @@
     {
       "id": "com.idj.ext.qmdj",
       "name": "七猫短剧",
-      "manifest": "https://xduo.bbroot.com/idj/qmdj-manifest.json",
+      "manifest": "qmdj-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -408,7 +408,7 @@
     {
       "id": "com.idj.ext.aidj",
       "name": "短剧AV",
-      "manifest": "https://xduo.bbroot.com/idj/aidj-manifest.json",
+      "manifest": "aidj-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -422,7 +422,7 @@
     {
       "id": "com.idj.ext.shaofu",
       "name": "少妇短剧AV",
-      "manifest": "https://xduo.bbroot.com/idj/shaofu-manifest.json",
+      "manifest": "shaofu-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -436,7 +436,7 @@
     {
       "id": "com.idj.ext.djwo",
       "name": "短剧窝",
-      "manifest": "https://xduo.bbroot.com/idj/djwo-manifest.json",
+      "manifest": "djwo-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.16",
@@ -450,7 +450,7 @@
     {
       "id": "com.zaka.qqmanju",
       "name": "火龙漫剧",
-      "manifest": "https://xduo.bbroot.com/idj/qqmanju-manifest.json",
+      "manifest": "qqmanju-manifest.json",
       "type": "shortdrama",
       "adult": false,
       "version": "1.0.14",
@@ -464,7 +464,7 @@
     {
       "id": "com.iduanju.music.qq",
       "name": "QQ 音乐",
-      "manifest": "https://xduo.bbroot.com/idj/music-qq-manifest.json",
+      "manifest": "music-qq-manifest.json",
       "type": "music",
       "adult": false,
       "version": "1.0.11",
@@ -473,7 +473,7 @@
     {
       "id": "com.iduanju.music.catalog",
       "name": "全平台音乐目录（洛雪伴侣）",
-      "manifest": "https://xduo.bbroot.com/idj/music-catalog-manifest.json",
+      "manifest": "music-catalog-manifest.json",
       "type": "music",
       "adult": false,
       "version": "1.0.11",
@@ -482,7 +482,7 @@
     {
       "id": "com.iduanju.music.qishui",
       "name": "汽水音乐",
-      "manifest": "https://xduo.bbroot.com/idj/music-qishui-manifest.json",
+      "manifest": "music-qishui-manifest.json",
       "type": "music",
       "adult": false,
       "version": "1.0.12",
@@ -491,7 +491,7 @@
     {
       "id": "com.iduanju.music.netease",
       "name": "网易云音乐",
-      "manifest": "https://xduo.bbroot.com/idj/music-netease-manifest.json",
+      "manifest": "music-netease-manifest.json",
       "type": "music",
       "adult": false,
       "version": "1.0.11",
@@ -500,7 +500,7 @@
     {
       "id": "com.iduanju.music.kugou",
       "name": "酷狗音乐",
-      "manifest": "https://xduo.bbroot.com/idj/music-kugou-manifest.json",
+      "manifest": "music-kugou-manifest.json",
       "type": "music",
       "adult": false,
       "version": "1.0.10",
@@ -509,7 +509,7 @@
     {
       "id": "com.idj.bundled.wowxxx",
       "name": "WOWXXX",
-      "manifest": "https://xduo.bbroot.com/idj/wowxxx-manifest.json",
+      "manifest": "wowxxx-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.2.10",
@@ -518,7 +518,7 @@
     {
       "id": "com.idj.bundled.fenghuang",
       "name": "凤凰短剧",
-      "manifest": "https://xduo.bbroot.com/idj/fenghuang-manifest.json",
+      "manifest": "fenghuang-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.11",
@@ -527,7 +527,7 @@
     {
       "id": "com.iduanju.hp.popkontv-shortvideo",
       "name": "韩国Pop",
-      "manifest": "https://xduo.bbroot.com/idj/hp-popkontv-shortvideo-manifest.json",
+      "manifest": "hp-popkontv-shortvideo-manifest.json",
       "type": "shortdrama",
       "adult": true,
       "version": "1.0.11",
@@ -536,7 +536,7 @@
     {
       "id": "com.iduanju.hp.soop-shortvideo",
       "name": "SOOP",
-      "manifest": "https://xduo.bbroot.com/idj/hp-soop-shortvideo-manifest.json",
+      "manifest": "hp-soop-shortvideo-manifest.json",
       "type": "shortdrama",
       "adult": true,
       "version": "1.0.11",
@@ -545,7 +545,7 @@
     {
       "id": "com.iduanju.hp.rouvideo-drama",
       "name": "肉短剧",
-      "manifest": "https://xduo.bbroot.com/idj/hp-rouvideo-drama-manifest.json",
+      "manifest": "hp-rouvideo-drama-manifest.json",
       "type": "shortdrama",
       "adult": true,
       "version": "1.0.13",
@@ -554,7 +554,7 @@
     {
       "id": "com.iduanju.hp.huangdou",
       "name": "黄豆短剧",
-      "manifest": "https://xduo.bbroot.com/idj/hp-huangdou-manifest.json",
+      "manifest": "hp-huangdou-manifest.json",
       "type": "shortdrama",
       "adult": true,
       "version": "1.0.16",
@@ -563,7 +563,7 @@
     {
       "id": "com.idj.ext.ai2048",
       "name": "2048AI",
-      "manifest": "https://xduo.bbroot.com/idj/ai2048-manifest.json",
+      "manifest": "ai2048-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.13",
@@ -572,7 +572,7 @@
     {
       "id": "com.idj.bundled.91porn",
       "name": "91Porn",
-      "manifest": "https://xduo.bbroot.com/idj/91porn-manifest.json",
+      "manifest": "91porn-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.30",
@@ -586,7 +586,7 @@
     {
       "id": "com.idj.911bl",
       "name": "911爆料",
-      "manifest": "https://xduo.bbroot.com/idj/911bl-manifest.json",
+      "manifest": "911bl-manifest.json",
       "type": "video",
       "adult": true,
       "version": "1.0.22",
@@ -599,35 +599,35 @@
     },
     {
       "id": "com.iduanju.novel.fanqie",
-      "manifest": "https://xduo.bbroot.com/idj/fanqie-manifest.json",
+      "manifest": "fanqie-manifest.json",
       "name": "番茄小说",
       "version": "1.0.11",
       "description": "番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码"
     },
     {
       "id": "com.idj.bundled.xs99",
-      "manifest": "https://xduo.bbroot.com/idj/xs99-manifest.json",
+      "manifest": "xs99-manifest.json",
       "name": "99小说",
       "version": "1.0.11",
       "description": "99小说（99xs.sbs）只读源：最新更新、9 个分类、搜索、详情、目录与正文；一篇文章按页拆成多章"
     },
     {
       "id": "com.idj.bundled.xbookcn",
-      "manifest": "https://xduo.bbroot.com/idj/xbookcn-manifest.json",
+      "manifest": "xbookcn-manifest.json",
       "name": "xbook小说",
       "version": "1.0.10",
       "description": "xbook小说（xbookcn.net）只读源：长篇目录、短篇 8 分类、双站搜索、详情、目录与正文；长篇按 label 目录分章，短篇一帖一篇"
     },
     {
       "id": "com.idj.bundled.hanxiaoquan",
-      "manifest": "https://xduo.bbroot.com/idj/hanxiaoquan-manifest.json",
+      "manifest": "hanxiaoquan-manifest.json",
       "name": "韩小圈",
       "version": "1.0.12",
       "description": "韩小圈：韩剧/韩国电影/韩国综艺/韩国动漫，走 www.jennyhow.com 纯 HTML 抓取，分类、搜索、详情分集、播放。"
     },
     {
       "id": "com.idj.bundled.footballlive",
-      "manifest": "https://xduo.bbroot.com/idj/footballlive-manifest.json",
+      "manifest": "footballlive-manifest.json",
       "name": "足球直播",
       "version": "1.0.13",
       "description": "转自Eric仓库，源码未动；仅修四处（88 开球时间适配；列表/详情封面取主队队徽；列表/详情显示比赛开始与预计结束时间；列表过滤过期直播场）"
@@ -636,13 +636,13 @@
       "id": "com.idj.bundled.kafeizhibo",
       "name": "咖啡体育",
       "version": "1.0.17",
-      "manifest": "https://xduo.bbroot.com/idj/kafeizhibo-manifest.json"
+      "manifest": "kafeizhibo-manifest.json"
     },
     {
       "id": "com.idj.bundled.zrfme",
       "name": "ZRF聚合",
       "version": "1.0.15",
-      "manifest": "https://xduo.bbroot.com/idj/zrfme-manifest.json"
+      "manifest": "zrfme-manifest.json"
     }
   ],
   "cms": []
