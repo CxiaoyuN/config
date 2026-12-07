@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "com.idj.bundled.hongguo",
   "name": "多多红果",
-  "version": "1.1.16",
+  "version": "1.1.27",
   "author": {
     "name": "i短剧"
   },
@@ -89,7 +89,7 @@
   "settings": [],
   "integrity": {
     "files": {
-      "hongguo.js": "sha256-DQSpwH6ebpC/o5qqe/o4JsocZ2tijizhsxxOThaiXwA="
+      "hongguo.js": "sha256-bo3nlDWbDwHcA0VdSiqA1or9dQf0kSlP721ARLBoPSk="
     }
   },
   "loginUrl": "https://hongguoduanju.com/"

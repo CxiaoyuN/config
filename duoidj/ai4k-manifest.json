@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "com.idj.ext.ai4k",
+  "name": "4K短剧",
+  "version": "1.0.11",
+  "author": {
+    "name": "py 蜘蛛改写"
+  },
+  "description": "4K短剧（wyswspqjtr.click）。22 个分类，HTML 解析卡片与详情，播放页现取 playUrl 的 m3u8 直链播放。由内置 py 蜘蛛改写。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "ai4k.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "wyswspqjtr.click"
+    ],
+    "media": [
+      "sghiwygwns.com",
+      "img.uyjthen.com",
+      "pp2.xbp261111.top",
+      "155p261111.com"
+    ],
+    "storage": false,
+    "login": false,
+    "cloudflare": false
+  },
+  "integrity": {
+    "files": {
+      "ai4k.js": "sha256-Bz9tVYnfxNW4BrVJTbDrcjwWhfRZMX0tXSHw7wC79Uw="
+    }
+  }
+}

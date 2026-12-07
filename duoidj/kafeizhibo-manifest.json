@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "com.idj.bundled.kafeizhibo",
   "name": "咖啡体育",
-  "version": "1.0.7",
+  "version": "1.0.17",
   "type": "video",
   "entry": "kafeizhibo.js",
   "description": "体育赛事直播+录像回放（足球/篮球/NBA），直播与录像都是一条信号一条线路（原声在前），录像含 NBA 分类；修复录像线路取流 403（分片地址不带 Referer）",

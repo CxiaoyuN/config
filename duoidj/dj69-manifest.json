@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "com.idj.ext.dj69",
+  "name": "69短剧",
+  "version": "1.0.11",
+  "author": {
+    "name": "py 蜘蛛改写"
+  },
+  "description": "69短剧（69dj16.vip，兜底 69dj05.vip，入口跳转链动态下发域名）。23 个分类，播放页 player_aaaa 直取 m3u8 播放。由内置 py 蜘蛛改写。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "dj69.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "69djudaq.vip",
+      "69dj03.top",
+      "69dj16.vip",
+      "69dj05.vip"
+    ],
+    "media": [
+      "poqmqwkqld.com",
+      "szjhqakmq.com",
+      "xyzyts.com"
+    ],
+    "storage": false,
+    "login": false,
+    "cloudflare": false
+  },
+  "integrity": {
+    "files": {
+      "dj69.js": "sha256-rSudW5DF7nGutRGDDhzbAdmFeQfF/ET8FJqifoPK0+c="
+    }
+  }
+}

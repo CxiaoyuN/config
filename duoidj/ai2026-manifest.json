@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "com.idj.ext.ai2026",
+  "name": "2026短剧",
+  "version": "1.0.11",
+  "author": {
+    "name": "py 蜘蛛改写"
+  },
+  "description": "2026短剧（2026aidj789.lol，经跳转页解析现行域名）。5 个分类与站点导航 1:1，播放为详情页现取 m3u8 直链。由内置 py 蜘蛛改写。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "ai2026.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "11171224.2026aidj789.lol",
+      "2026.2026aidjtz.top"
+    ],
+    "media": [
+      "qmjpg13.xyz",
+      "qmm3u8.vip",
+      "11171224.2026aidj789.lol"
+    ],
+    "storage": false,
+    "login": false,
+    "cloudflare": false
+  },
+  "integrity": {
+    "files": {
+      "ai2026.js": "sha256-Ttx7ID99zn2FRbH+jxJ/HaTHPAWMu7IoaT1UdxZCRF8="
+    }
+  }
+}
