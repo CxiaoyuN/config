@@ -17,13 +17,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 同步上游 main
+      - name: 配置 git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: 同步上游 main
+        run: |
           git remote add upstream https://github.com/wokaotianshi123/config.git 2>/dev/null || \
             git remote set-url upstream https://github.com/wokaotianshi123/config.git
+          git fetch origin main
           git fetch upstream main
+          # 先落到本机 main 的最新点，避免 API 提交导致的 behind 拒绝
+          git reset --hard origin/main
           git rebase upstream/main
           git push origin main
 
@@ -39,4 +45,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore(subs): 从 py/js 脚本重新生成影视订阅"
+          git pull --rebase origin main
           git push origin main
