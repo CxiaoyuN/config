@@ -26,3 +26,17 @@ jobs:
           git fetch upstream main
           git rebase upstream/main
           git push origin main
+
+      - name: 生成 py/js 影视订阅
+        run: |
+          python3 scripts/build_subscriptions.py
+
+      - name: 提交订阅变更
+        run: |
+          git add subscriptions/py.json subscriptions/js.json
+          if git diff --cached --quiet; then
+            echo "订阅无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(subs): 从 py/js 脚本重新生成影视订阅"
+          git push origin main
