@@ -1,0 +1,31 @@
+{
+  "sites": [
+    {
+      "key": "js_hongguo",
+      "name": "官方免费短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguojs/hongguo.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "js_redguoxianji",
+      "name": "红果显季",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguojs/redguoxianji.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "js_volcanoexpo-com",
+      "name": "国产剧网",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguojs/volcanoexpo-com.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    }
+  ]
+}

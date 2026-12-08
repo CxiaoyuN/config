@@ -1,0 +1,1291 @@
+{
+  "sites": [
+    {
+      "key": "py_28",
+      "name": "28短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/28短剧.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_51xz",
+      "name": "51X",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/51xz.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_5_",
+      "name": "🎬 影探4K",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/5顶级融合_第六版.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_6789ysw",
+      "name": "6789影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/6789ysw.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_6789zz",
+      "name": "6789影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/6789zz.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_91dj",
+      "name": "91短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/91dj.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_-v2",
+      "name": "追影",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/[影]追影-v2.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_abjav",
+      "name": "🔞ABJAV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/abjav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_ai2026",
+      "name": "🔞2026短剧AI",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/ai2026.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_ai4k",
+      "name": "🔞4K.AI短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/ai4k.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aidj",
+      "name": "🔞AI短剧AV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aidj.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aiduanju",
+      "name": "🔞AI短剧网",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aiduanju.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aihi",
+      "name": "AIHI",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aihi.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aijav",
+      "name": "🔞AiJav",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aijav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aimove",
+      "name": "🔞新黄果短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aimove.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aipornx",
+      "name": "AiPorn",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aipornx.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aisxpc",
+      "name": "🔞Ai小视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aisxpc.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aiwu",
+      "name": "AI污短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aiwu.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aiyinhang",
+      "name": "AI淫航",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aiyinhang.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_anet88",
+      "name": "咕咚影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/anet88.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_aosikazy",
+      "name": "aosikazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/aosikazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_asextv",
+      "name": "🔞A色TV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/asextv.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_avdb",
+      "name": "AVDB",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/avdb.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_avhwa",
+      "name": "🔞AVHWA",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/avhwa.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_avtoday",
+      "name": "🔞AV Today",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/avtoday.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_avyanjiuyuan",
+      "name": "🔞AV研究院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/avyanjiuyuan.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_badyi",
+      "name": "🔞八度影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/badyi.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_baofengzy",
+      "name": "baofengzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/baofengzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_bufole",
+      "name": "奇奇影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/bufole.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_caoliu",
+      "name": "🔞草榴视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/caoliu.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_changzhangzy",
+      "name": "changzhangzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/changzhangzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_chaoliu",
+      "name": "潮流AV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/chaoliu.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_chinax",
+      "name": "🔞中国X站",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/chinax.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_chinaxselecla08",
+      "name": "🔞中国X站精选",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/chinaxselecla08.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_ckzy",
+      "name": "ckzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/ckzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_dadizy",
+      "name": "dadizy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/dadizy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_danai",
+      "name": "🔞大奶Ai短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/danai.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_danaizizy",
+      "name": "danaizizy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/danaizizy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_dengtayouqi",
+      "name": "1234影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/dengtayouqi.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_dingjiaseku",
+      "name": "🔞顶级AI色库",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/dingjiaseku.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_dj69",
+      "name": "🔞69短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/dj69.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_dj91",
+      "name": "91短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/dj91.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_djwo",
+      "name": "短剧窝",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/djwo.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_doudouzy",
+      "name": "doudouzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/doudouzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_duanjuone",
+      "name": "短剧one",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/duanjuone.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_duoduo",
+      "name": "多多影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/duoduo.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_dyttzy",
+      "name": "dyttzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/dyttzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_fanhaozy",
+      "name": "fanhaozy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/fanhaozy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_feifanzy",
+      "name": "feifanzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/feifanzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_feikuai",
+      "name": "飞快TV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/feikuai.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_ffv1",
+      "name": "星空影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/ffv1.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_ficeforand",
+      "name": "AI小视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/ficeforand.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_fuchou",
+      "name": "妇愁者联盟",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/fuchou.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_guangsuzy",
+      "name": "guangsuzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/guangsuzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_guohnsqj",
+      "name": "欲望乐园",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/guohnsqj.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_hanjuds",
+      "name": "80s成全影视网",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/hanjuds.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_haohuazy",
+      "name": "haohuazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/haohuazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_heiheizy",
+      "name": "heiheizy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/heiheizy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_heiliaozy",
+      "name": "heiliaozy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/heiliaozy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_heitao",
+      "name": "黑桃短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/heitao.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_hghub",
+      "name": "HGhub",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/hghub.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_hmav",
+      "name": "🔞hmav",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/hmav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_hongguoxian",
+      "name": "红果短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/hongguoxian.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_honglouzy",
+      "name": "honglouzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/honglouzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_hongniuzy",
+      "name": "hongniuzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/hongniuzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_hsckzy",
+      "name": "hsckzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/hsckzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_huangguoguo",
+      "name": "黄果短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/huangguoguo.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_huosuzy",
+      "name": "huosuzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/huosuzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_huyazy",
+      "name": "huyazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/huyazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_ikunzy",
+      "name": "ikunzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/ikunzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_insav",
+      "name": "🔞INSAV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/insav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_iqiyizy",
+      "name": "iqiyizy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/iqiyizy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_javmenu",
+      "name": "JAV目錄大全",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/javmenu.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_javtiful",
+      "name": "🔞Javtiful┃JAV视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/javtiful.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_jinguo",
+      "name": "金果短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/jinguo.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_jipinzy",
+      "name": "jipinzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/jipinzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_jisuzy",
+      "name": "jisuzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/jisuzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_jjzy",
+      "name": "jjzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/jjzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_jkunzy",
+      "name": "jkunzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/jkunzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_jp98zy",
+      "name": "jp98zy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/jp98zy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_juliangzy",
+      "name": "juliangzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/juliangzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_kankux",
+      "name": "🔞看裤X",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/kankux.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_kuaichezy",
+      "name": "kuaichezy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/kuaichezy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_laosepzy",
+      "name": "laosepzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/laosepzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_lebozy",
+      "name": "lebozy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/lebozy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_mangguozy",
+      "name": "mangguozy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/mangguozy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_maoyanzy",
+      "name": "maoyanzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/maoyanzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_memojav",
+      "name": "MemoJav",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/memojav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_missav",
+      "name": "MissAV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/missav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_mmsq",
+      "name": "🔞猫咪社区",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/mmsq.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_moduzy",
+      "name": "moduzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/moduzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_mtav",
+      "name": "description",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/mtav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_naixxzy",
+      "name": "naixxzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/naixxzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_nbsjyy",
+      "name": "奶茶影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/nbsjyy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_niuniuzy",
+      "name": "niuniuzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/niuniuzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_nv06",
+      "name": "Nice仓库",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/nv06.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_nvku",
+      "name": "nvku",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/nvku.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_odselift",
+      "name": "VS影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/odselift.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_okzy",
+      "name": "okzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/okzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_porncgw",
+      "name": "Porn吃瓜网",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/porncgw.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_qikantoukan",
+      "name": "description",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/qikantoukan.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_qilinyingshi",
+      "name": "麒麟影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/qilinyingshi.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_qinav",
+      "name": "qinav",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/qinav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_qipaosp",
+      "name": "🔞气泡视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/qipaosp.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_qqys01",
+      "name": "description",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/qqys01.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_roshy",
+      "name": "🔞Roshy┃日系无码",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/roshy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_rr520",
+      "name": "description",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/rr520.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_sc123jf",
+      "name": "description",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/sc123jf.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_sexaix",
+      "name": "幻影AI",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/sexaix.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_souavzy",
+      "name": "souavzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/souavzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_sp91",
+      "name": "🔞91视频",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/sp91.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_subozy",
+      "name": "subozy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/subozy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_suonizy",
+      "name": "suonizy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/suonizy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_t8090kaifucom",
+      "name": "description",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/t8090kaifucom.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_tanhuavip14",
+      "name": "🔞探花AV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/tanhuavip14.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_taohuazy",
+      "name": "taohuazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/taohuazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_tasexy",
+      "name": "tasexy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/tasexy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_tianyazy",
+      "name": "tianyazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/tianyazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_whos",
+      "name": "whos",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/whos.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_wsyzy",
+      "name": "wsyzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/wsyzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_wujinzy",
+      "name": "wujinzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/wujinzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_xhongyan",
+      "name": "X红颜",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/xhongyan.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_xiguazy",
+      "name": "xiguazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/xiguazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_xingbazy",
+      "name": "xingbazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/xingbazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_xingyezy",
+      "name": "xingyezy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/xingyezy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_xojav",
+      "name": "🔞XOJAV",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/xojav.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_yayazy",
+      "name": "yayazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/yayazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_yinghuazy",
+      "name": "yinghuazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/yinghuazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_youtube",
+      "name": "YouTube",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/youtube.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_youzidj",
+      "name": "柚子短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/youzidj.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_yuanlibzy",
+      "name": "yuanlibzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/yuanlibzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_yutuzy",
+      "name": "yutuzy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/yutuzy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_zgj_maccms",
+      "name": "maccms",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/zgj_maccms.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_zjld",
+      "name": "description",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/zjld.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_zmw",
+      "name": "description",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/zmw.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_zuidazy",
+      "name": "zuidazy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/zuidazy.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_zy360",
+      "name": "zy360",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/zy360.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_-",
+      "name": "全站聚合-全能版",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/全站聚合-全能版.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_44a5ca65b7",
+      "name": "华视界",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/华视界.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_3c79aeaccf",
+      "name": "懂片帝",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/懂片.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_642667ad03",
+      "name": "网盘",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/网盘搜索.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_4144f126cd",
+      "name": "十二源聚合",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/聚合十二站.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_-v1",
+      "name": "茶杯狐",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/茶杯狐-v1.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    }
+  ]
+}
