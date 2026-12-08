@@ -5,6 +5,7 @@
 输入：
   xiaoguopy/*.py   → subscriptions/py.json
   xiaoguojs/*.js   → subscriptions/js.json
+  moyipython/*.py  → subscriptions/moyi-py.json（iDuanJu 桌面版自带的 50 个 py 源）
 
 输出格式（App 的 ApiConfig 认这个）：
   {"sites": [{"key":..., "name":..., "type":3, "api":"https://raw.../xx.py"}]}
@@ -91,6 +92,13 @@ def main() -> None:
     )
     print(f"[ok] py.json: {len(py_sites)} sites")
     print(f"[ok] js.json: {len(js_sites)} sites")
+
+    moyi_sites = build(ROOT / "moyipython", ".py", "moyi")
+    (out_dir / "moyi-py.json").write_text(
+        json.dumps({"sites": moyi_sites}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"[ok] moyi-py.json: {len(moyi_sites)} sites")
 
 
 if __name__ == "__main__":
