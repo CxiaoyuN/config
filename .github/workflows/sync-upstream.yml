@@ -28,9 +28,14 @@ jobs:
             git remote set-url upstream https://github.com/wokaotianshi123/config.git
           git fetch origin main
           git fetch upstream main
-          # 先落到本机 main 的最新点，避免 API 提交导致的 behind 拒绝
           git reset --hard origin/main
-          git rebase upstream/main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "上游已是最新，无需合并"
+          else
+            # 用 merge 而不是 rebase：保留 fork 自己的 workflow/脚本提交，
+            # 否则会把它们重写成新 commit，push 变成 non-fast-forward。
+            git merge upstream/main --no-edit -m "chore: 合并上游更新"
+          fi
           git push origin main
 
       - name: 生成 py/js 影视订阅
