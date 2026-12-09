@@ -413,6 +413,10 @@
       "url": ".\\qinav.py"
     },
     {
+      "name": "Qinav",
+      "url": ".\\qinav1.py"
+    },
+    {
       "name": "🔞气泡视频",
       "url": ".\\qipaosp.py"
     },
