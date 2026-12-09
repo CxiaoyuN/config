@@ -1,11 +1,11 @@
-# Zjuhe 插件订阅
+# Zjuhe 插件订阅（源已 fork 到 CxiaoyuN）
 
-插件原仓库：`https://github.com/lover520f/Zjuhe-plugin-2026`
+插件仓库：`https://github.com/CxiaoyuN/Zjuhe-plugin-2026`
+全部插件文件已随 fork 完整保留，原仓库删除不影响。
 
-- 原样索引：`xxx.json`
-- 绝对地址版：`abs_xxx.json`（manifest 已补全为 raw URL，App 直接导入用这个）
+- `abs_*.json`：manifest 已指向 CxiaoyuN 的 fork，App 直接导入这个
 
-| 索引 | 插件数 | 绝对地址版 |
+| 索引 | 插件数 | 订阅地址 |
 |---|---|---|
 | sub_all.json | 294 | `https://raw.githubusercontent.com/CxiaoyuN/config/main/subscriptions/zjuhe/abs_sub_all.json` |
 | sub_zjuhe_v4.json | 333 | `https://raw.githubusercontent.com/CxiaoyuN/config/main/subscriptions/zjuhe/abs_sub_zjuhe_v4.json` |
