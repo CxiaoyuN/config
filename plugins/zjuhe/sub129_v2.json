@@ -1,0 +1,1169 @@
+{
+  "name": "魔蚁插件订阅(最新)",
+  "_source": "hoyittvggfh45/moytv main分支 2026-12-09 Py蜘蛛",
+  "_count": 129,
+  "plugins": [
+    {
+      "id": "com.idj.ext.51xz",
+      "name": "51xz",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 51xz（51xz.vip）；分类：\"。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/51xz/51xz.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.6789ysw",
+      "name": "6789ysw",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 6789ysw（www.6789ysw.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/6789ysw/6789ysw.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.6789zz",
+      "name": "6789zz",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 6789zz（www.6789zz.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/6789zz/6789zz.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.abjav",
+      "name": "abjav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 abjav（abjav.com）；分类：Asian/Japanese/HD/Censored/Uncensored/Big Tits。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/abjav/abjav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.ai2026",
+      "name": "ai2026",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 ai2026（11171224.2026aidj789.lol）；分类：国产自拍/AI短剧/日本无码/欧美/主播/ 。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/ai2026/ai2026.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.ai4k",
+      "name": "ai4k",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 ai4k（wyswspqjtr.click）；分类：中文字幕/国产传媒/日本有码/日本无码/欧美无码/强奸乱伦。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/ai4k/ai4k.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aidj",
+      "name": "aidj",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 aidj（aisee10w29.buzz）；分类：AI成人短剧/AI成人漫剧/replace/ /&/\"。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aidj/aidj.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aiduanju",
+      "name": "aiduanju",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 aiduanju（ai.aiduanjuwang8.cc）；分类：推荐/黄瓜资源/仓房资源/玉兔资源/番茄资源/155资源。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aiduanju/aiduanju.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aihi",
+      "name": "aihi",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 aihi（aihi.cc）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aihi/aihi.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aijav",
+      "name": "aijav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 aijav（newavapi.9xyrp3kg4b86.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aijav/aijav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aimove",
+      "name": "aimove",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 aimove（aimove.click）；分类：replace。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aimove/aimove.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aipornx",
+      "name": "aipornx",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 aipornx（www.aipornx.cc）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aipornx/aipornx.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aisxpc",
+      "name": "aisxpc",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 aisxpc（aicjjc.cc）；分类：replace/ /&/\"/</>。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aisxpc/aisxpc.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aiwu",
+      "name": "aiwu",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 aiwu（aiwu.ai-wu.cc）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aiwu/aiwu.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aiyinhang",
+      "name": "aiyinhang",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 aiyinhang（www.aiyinhang.top）；分类：AI成人短剧/AI成人漫剧/AI换脸/AI魔改/replace/ 。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aiyinhang/aiyinhang.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.anet88",
+      "name": "anet88",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 anet88（www.anet88.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/anet88/anet88.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.aosikazy",
+      "name": "aosikazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 aosikazy（aosikazy1.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/aosikazy/aosikazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.asextv",
+      "name": "asextv",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 asextv（asextv.xyz）；分类：大奶子·精品推荐/大奶子·国产主播/大奶子·国产乱伦/大奶子·自拍偷拍/大奶子·制服丝袜/大奶子·网曝事件。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/asextv/asextv.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.avdb",
+      "name": "avdb",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 avdb（avdbapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/avdb/avdb.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.avhwa",
+      "name": "avhwa",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 avhwa（avhwa.com）；分类：KVIP/JVIP/Korean Porn/Korean BJ/FC2PPV/Uncensored。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/avhwa/avhwa.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.avtoday",
+      "name": "avtoday",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 avtoday（avtoday.io）；分类：%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95/%E7%84%A1%E7%A2%BC/%E7%B5%B2%E8%A5%AA/FC2/%E5%A4%9A%E4%BA%BA/%E9%95%B7%E8%85%BF。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/avtoday/avtoday.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.avyanjiuyuan",
+      "name": "avyanjiuyuan",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 avyanjiuyuan（avyan2026.lol）；分类：亚洲情色/国产主播/国产自拍/无码专区/欧美性爱/强奸乱伦。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/avyanjiuyuan/avyanjiuyuan.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.badyi",
+      "name": "badyi",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 badyi（badyi.cc）；分类：后入/玩偶姐姐/蝴蝶逼/蜜桃影像传媒/主播/饼干姐姐。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/badyi/badyi.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.baofengzy",
+      "name": "baofengzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 baofengzy（bfzyapi.com）；分类：电影片/动作片/喜剧片/恐怖片/科幻片/爱情片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/baofengzy/baofengzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.bufole",
+      "name": "bufole",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 bufole（www.bufole.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/bufole/bufole.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.caoliu",
+      "name": "caoliu",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 caoliu（caoliu.io）；分类：当前最热/最近更新/站长推荐/会员专享视频/最近加精/10分钟以上。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/caoliu/caoliu.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.changzhangzy",
+      "name": "changzhangzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 changzhangzy（api.changzhang.tv）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/changzhangzy/changzhangzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.chaoliu",
+      "name": "chaoliu",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 chaoliu（mjv011.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/chaoliu/chaoliu.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.chinax",
+      "name": "chinax",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 chinax（chinaxmovie.com）；分类：国产传媒/日本AV/无码视频/中文字幕/replace/ 。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/chinax/chinax.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.chinaxselecla08",
+      "name": "chinaxselecla08",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 chinaxselecla08（chinaxselecla08.xyz）；分类：国产传媒/日本AV/无码视频/中文字幕/replace/ 。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/chinaxselecla08/chinaxselecla08.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.ckzy",
+      "name": "ckzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 ckzy（ckzy.me）；分类：伦理片/教程。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/ckzy/ckzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.dadizy",
+      "name": "dadizy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 dadizy（dadiapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/dadizy/dadizy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.danai",
+      "name": "danai",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 danai（danai88.cc）；分类：AI成人漫剧/Ai魔改/AI成人短剧/AI短剧/野外露出/女同性恋。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/danai/danai.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.danaizizy",
+      "name": "danaizizy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 danaizizy（apidanaizi.com）；分类：视频一区/视频二区/视频三区/视频四区/精品推荐/国产主播。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/danaizizy/danaizizy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.dengtayouqi",
+      "name": "dengtayouqi",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 dengtayouqi（www.dengtayouqi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/dengtayouqi/dengtayouqi.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.dingjiaseku",
+      "name": "dingjiaseku",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 dingjiaseku（yxql-imh-nh4d.taoquan26s111.cc）；分类：特色仓库/黑料精品/热播片库/精品资源///replace。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/dingjiaseku/dingjiaseku.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.dj69",
+      "name": "dj69",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 dj69（agx6p-z9.69djudaq.vip）；分类：AI短剧/家庭短剧/武侠短剧/宫廷短剧/都市短剧/仙侠短剧。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/dj69/dj69.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.dj91",
+      "name": "dj91",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 dj91（app.91dju.cyou）；分类：AI短剧/AI漫剧/国产原创/吃瓜爆料/91探花/replace。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/dj91/dj91.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.djwo",
+      "name": "djwo",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 djwo（langwonqyl.forum）；分类：国产视频/精品推荐/国产色情/中文字幕/主播直播/国产传媒。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/djwo/djwo.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.doudouzy",
+      "name": "doudouzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 doudouzy（api.douapi.cc）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/doudouzy/doudouzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.duanjuone",
+      "name": "duanjuone",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 duanjuone（duanju.one）；分类：全部/免费/VIP / 积分/已完结/ /replace。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/duanjuone/duanjuone.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.duoduo",
+      "name": "duoduo",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 duoduo（duoduosdf12223234334.top）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/duoduo/duoduo.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.dyttzy",
+      "name": "dyttzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 dyttzy（caiji.dyttzyapi.com）；分类：电影片/连续剧/综艺片/动漫片/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/dyttzy/dyttzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.fanhaozy",
+      "name": "fanhaozy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 fanhaozy（fhapi9.com）；分类：制服丝袜/群交淫乱/无码专区/偷拍自拍/卡通动漫/中文字幕。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/fanhaozy/fanhaozy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.feifanzy",
+      "name": "feifanzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 feifanzy（api.ffzyapi.com）；分类：电影片/连续剧/综艺片/动漫片/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/feifanzy/feifanzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.feikuai",
+      "name": "feikuai",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 feikuai（feikuai.in）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/feikuai/feikuai.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.ffv1",
+      "name": "ffv1",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 ffv1（www.ffv1.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/ffv1/ffv1.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.ficeforand",
+      "name": "ficeforand",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 ficeforand（ficeforand.aicjjc.cc）；分类：replace/ignore/ /剧情介绍。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/ficeforand/ficeforand.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.fuchou",
+      "name": "fuchou",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 fuchou（kkb1.sixnicefczlm.cc）；分类：热播片库/禁忌母子/兄弟姐妹/爱上嫂子/狂操小姨/换夫换妻。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/fuchou/fuchou.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.guangsuzy",
+      "name": "guangsuzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 guangsuzy（api.guangsuapi.com）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/guangsuzy/guangsuzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.guohnsqj",
+      "name": "guohnsqj",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 guohnsqj（zdap.gkquu.cn）；分类：全部视频/replace/ignore。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/guohnsqj/guohnsqj.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.hanjuds",
+      "name": "hanjuds",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 hanjuds（www.hanjuds.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/hanjuds/hanjuds.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.haohuazy",
+      "name": "haohuazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 haohuazy（hhzyapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/haohuazy/haohuazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.heiheizy",
+      "name": "heiheizy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 heiheizy（api.heiapi.cc）；分类：国产视频/国产自拍/国产偷拍/国产探花/国产主播/国产户外。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/heiheizy/heiheizy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.heiliaozy",
+      "name": "heiliaozy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 heiliaozy（heiliaozyapi.com）；分类：中文字幕/日本有码/日本无码/AV解说/cosplay/黑丝诱惑。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/heiliaozy/heiliaozy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.heitao",
+      "name": "heitao",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 heitao（heitaodj.com）；分类：现代都市/古装传奇/仙侠玄幻/科幻脑洞/灵异悬疑/其他短剧。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/heitao/heitao.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.hghub",
+      "name": "hghub",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 hghub（huangguoai.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/hghub/hghub.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.hmav",
+      "name": "hmav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 hmav（5.hmav7911.cc）；分类：大陆/日韩/欧美/动漫/综艺/国产传媒。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/hmav/hmav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.honglouzy",
+      "name": "honglouzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 honglouzy（www.hlzyapi.vip）；分类：原创乱伦/鬼父操女/中文字幕/制服诱惑/嫂子诱惑/姐夫小姨子。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/honglouzy/honglouzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.hongniuzy",
+      "name": "hongniuzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 hongniuzy（www.hongniuzy2.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/hongniuzy/hongniuzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.hsckzy",
+      "name": "hsckzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 hsckzy（hsckzy888.com）；分类：国产区/AV区/欧美区/动漫区/网红主播/国产传媒。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/hsckzy/hsckzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.huosuzy",
+      "name": "huosuzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 huosuzy（api.huosuapi.cc）；分类：国产伦理/香港伦理/台湾伦理/韩国伦理/日本伦理/西方伦理。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/huosuzy/huosuzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.huyazy",
+      "name": "huyazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 huyazy（www.huyaapi.com）；分类：电视剧/电影/欧美剧/香港剧/韩剧/日剧。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/huyazy/huyazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.ikunzy",
+      "name": "ikunzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 ikunzy（ikunzyapi.com）；分类：电影/连续剧/综艺/动漫/伦理片/动作片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/ikunzy/ikunzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.insav",
+      "name": "insav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 insav（insav.tv）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/insav/insav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.iqiyizy",
+      "name": "iqiyizy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 iqiyizy（www.iqiyizyapi.com）；分类：国产动漫/日韩动漫/欧美动漫/港台动漫/动漫电影/里番动漫。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/iqiyizy/iqiyizy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.javmenu",
+      "name": "javmenu",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 javmenu（javmenu.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/javmenu/javmenu.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.javtiful",
+      "name": "javtiful",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 javtiful（javtiful.com）；分类：replace。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/javtiful/javtiful.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.jinguo",
+      "name": "jinguo",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 jinguo（play.jinguoduanju.app）；分类：都市/灵异/职场/校园/奇幻/丧尸。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/jinguo/jinguo.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.jipinzy",
+      "name": "jipinzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 jipinzy（jipinvip1.com）；分类：视频一区/日韩无码/国产精品/视频三区/日韩精品/欧美精品。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/jipinzy/jipinzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.jisuzy",
+      "name": "jisuzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 jisuzy（jszyapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/jisuzy/jisuzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.jjzy",
+      "name": "jjzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 jjzy（caiji.jjzyapi.com）；分类：电影片/连续剧/综艺片/动漫片/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/jjzy/jjzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.jkunzy",
+      "name": "jkunzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 jkunzy（jkunzyapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/jkunzy/jkunzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.jp98zy",
+      "name": "jp98zy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 jp98zy（jp98.vip）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/jp98zy/jp98zy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.juliangzy",
+      "name": "juliangzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 juliangzy（api.juliang.live）；分类：电影/电视剧/动漫/综艺/短剧/体育赛事。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/juliangzy/juliangzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.kankux",
+      "name": "kankux",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 kankux（kankux.com）；分类：国产厂牌/SM调教/强奸迷奸/乱伦/丝袜制服/网曝黑料。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/kankux/kankux.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.kuaichezy",
+      "name": "kuaichezy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 kuaichezy（caiji.kuaichezy.org）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/kuaichezy/kuaichezy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.laosepzy",
+      "name": "laosepzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 laosepzy（apilsbzy1.com）；分类：精品推荐/国产精品/主播秀色/日本有码/日本无码/中文字幕。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/laosepzy/laosepzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.lebozy",
+      "name": "lebozy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 lebozy（lbapi9.com）；分类：亚洲情色/国产主播/国产自拍/无码专区/欧美性爱/熟女人妻。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/lebozy/lebozy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.mangguozy",
+      "name": "mangguozy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 mangguozy（caiji.mgzyapi.com）；分类：电影片/连续剧/综艺片/动漫片/短剧/动作片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/mangguozy/mangguozy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.maoyanzy",
+      "name": "maoyanzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 maoyanzy（api.maoyanapi.top）；分类：电影/连续剧/综艺/动漫/伦理片/动作片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/maoyanzy/maoyanzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.memojav",
+      "name": "memojav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 memojav（memojav.org）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/memojav/memojav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.missav",
+      "name": "missav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 missav（www.missav123.nl）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/missav/missav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.mmsq",
+      "name": "mmsq",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 mmsq（67ka4ky.xyz）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/mmsq/mmsq.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.moduzy",
+      "name": "moduzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 moduzy（www.mdzyapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/moduzy/moduzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.mtav",
+      "name": "mtav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 mtav（mtav.art）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/mtav/mtav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.naixxzy",
+      "name": "naixxzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 naixxzy（naixxzy.com）；分类：精品国产/精品日韩/精品综合/国产自拍/主播诱惑/探花约炮。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/naixxzy/naixxzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.nbsjyy",
+      "name": "nbsjyy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 nbsjyy（www.nbsjyy.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/nbsjyy/nbsjyy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.niuniuzy",
+      "name": "niuniuzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 niuniuzy（api.niuniuzy.me）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/niuniuzy/niuniuzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.nvku",
+      "name": "nvku",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 nvku（nvku-8m2c.web.zaka.live）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/nvku/nvku.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.odselift",
+      "name": "odselift",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 odselift（www.odselift.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/odselift/odselift.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.okzy",
+      "name": "okzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 okzy（api.okzyw.net）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/okzy/okzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.porncgw",
+      "name": "porncgw",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 porncgw（porncgw.com）；分类：replace/ignore/&///\"/<。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/porncgw/porncgw.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.qikantoukan",
+      "name": "qikantoukan",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 qikantoukan（www.qikantoukan.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/qikantoukan/qikantoukan.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.qilinyingshi",
+      "name": "qilinyingshi",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 qilinyingshi（www.qlys.cc）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/qilinyingshi/qilinyingshi.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.qinav",
+      "name": "qinav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 qinav（www.qinav.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/qinav/qinav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.qipaosp",
+      "name": "qipaosp",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 qipaosp（qipaosp.com）；分类：replace/ignore/&。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/qipaosp/qipaosp.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.qqys01",
+      "name": "qqys01",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 qqys01（www.qqys01.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/qqys01/qqys01.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.roshy",
+      "name": "roshy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 roshy（roshy.tv）；分类：gb18030/ignore//。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/roshy/roshy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.rr520",
+      "name": "rr520",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 rr520（www.rr520.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/rr520/rr520.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.sc123jf",
+      "name": "sc123jf",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 sc123jf（www.sc123jf.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/sc123jf/sc123jf.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.sexaix",
+      "name": "sexaix",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 sexaix（sexaix.top）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/sexaix/sexaix.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.souavzy",
+      "name": "souavzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 souavzy（api.souavzyw.net）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/souavzy/souavzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.sp91",
+      "name": "sp91",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 sp91（91spx.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/sp91/sp91.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.subozy",
+      "name": "subozy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 subozy（subocj.com）；分类：电影/电视剧/动漫/综艺/纪录片/动作片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/subozy/subozy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.suonizy",
+      "name": "suonizy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 suonizy（suoniapi.com）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/suonizy/suonizy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.t8090kaifucom",
+      "name": "t8090kaifucom",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 t8090kaifucom（t.8090kaifu.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/t8090kaifucom/t8090kaifucom.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.tanhuavip14",
+      "name": "tanhuavip14",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 tanhuavip14（tanhuavip14.xyz）；分类：国产传媒/日本有码/中文字幕/无码视频/replace/ 。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/tanhuavip14/tanhuavip14.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.taohuazy",
+      "name": "taohuazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 taohuazy（thzy1.me）；分类：视频1区/国产精品/华语AV/黑料吃瓜/欧美/禁漫。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/taohuazy/taohuazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.tasexy",
+      "name": "tasexy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 tasexy（www.tasexy.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/tasexy/tasexy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.tianyazy",
+      "name": "tianyazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 tianyazy（tyyszyapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/tianyazy/tianyazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.whos",
+      "name": "whos",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 whos（v.hersav.me）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/whos/whos.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.wsyzy",
+      "name": "wsyzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 wsyzy（api.wsyzy.net）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/wsyzy/wsyzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.wujinzy",
+      "name": "wujinzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 wujinzy（api.wujinapi.me）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/wujinzy/wujinzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.xhongyan",
+      "name": "xhongyan",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 xhongyan（xhongyan.com）；分类：keep-alive/replace/ /&/\"/<。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/xhongyan/xhongyan.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.xiguazy",
+      "name": "xiguazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 xiguazy（caiji.xgzyapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/xiguazy/xiguazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.xingbazy",
+      "name": "xingbazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 xingbazy（xingba111.com）；分类：视频一区/日韩无码/国产主播/视频三区/日韩精品/欧美劲爆。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/xingbazy/xingbazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.xingyezy",
+      "name": "xingyezy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 xingyezy（xyezy.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/xingyezy/xingyezy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.xojav",
+      "name": "xojav",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 xojav（xojav.tv）；分类：中文字幕/無碼解放/台灣AV/日本AV/制服誘惑/角色劇情。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/xojav/xojav.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.yayazy",
+      "name": "yayazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 yayazy（cj.yayazy.net）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/yayazy/yayazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.yinghuazy",
+      "name": "yinghuazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 yinghuazy（m3u8.apiyhzy.com）；分类：电影/连续剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/yinghuazy/yinghuazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.youtube",
+      "name": "youtube",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 youtube（www.youtube.com）；分类：reelItemRenderer/｜/ /ignore/contentId/preset。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/youtube/youtube.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.youzidj",
+      "name": "youzidj",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 youzidj（youzidj.com）；分类：全部短剧/修仙/豪门/都市/古装/家庭伦理。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/youzidj/youzidj.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.yuanlibzy",
+      "name": "yuanlibzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 yuanlibzy（yuanlib.com）；分类：国产专题/日韩专题/真实乱伦/欧美/伦理三级/成人动漫。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/yuanlibzy/yuanlibzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.yutuzy",
+      "name": "yutuzy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 yutuzy（apiyutu.com）；分类：精品推荐/国产精品/主播秀色/日本有码/日本无码/中文字幕。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/yutuzy/yutuzy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.zjld",
+      "name": "zjld",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 zjld（zjldpest.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/zjld/zjld.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.zmw",
+      "name": "zmw",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 zmw（zmwgy.net）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/zmw/zmw.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.zuidazy",
+      "name": "zuidazy",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": false,
+      "description": "魔蚁内置站点 zuidazy（api.zuidapi.com）。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/zuidazy/zuidazy.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.zy360",
+      "name": "zy360",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "魔蚁内置站点 zy360（360zyzz.com）；分类：电影/连续剧/综艺/动漫/伦理片/动作片。由魔蚁内置 py 蜘蛛改写。",
+      "manifest": "v2/zy360/zy360.idjplugin"
+    }
+  ],
+  "cms": []
+}
