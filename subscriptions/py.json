@@ -928,6 +928,15 @@
       "quickSearch": 0
     },
     {
+      "key": "py_qinav1",
+      "name": "Qinav",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/qinav1.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
       "key": "py_qipaosp",
       "name": "🔞气泡视频",
       "type": 3,
