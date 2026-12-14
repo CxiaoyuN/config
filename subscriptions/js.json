@@ -10,6 +10,15 @@
       "quickSearch": 0
     },
     {
+      "key": "js_hongguonei",
+      "name": "官方免费短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguojs/hongguo（nei）.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
       "key": "js_redguoxianji",
       "name": "红果显季",
       "type": 3,

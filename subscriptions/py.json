@@ -55,10 +55,55 @@
       "quickSearch": 0
     },
     {
+      "key": "py_fc2a9fcf3f",
+      "name": "中央电视台",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/[央]央视节目.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_b2683834de",
+      "name": "短剧网",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/[影]手机影院.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_9ededc8829",
+      "name": "sypfjy",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/[影]视觉影院.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
       "key": "py_-v2",
       "name": "追影",
       "type": 3,
       "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/[影]追影-v2.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_7d3919b1c5",
+      "name": "青牛影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/[影]青牛影视.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_535e81af4c",
+      "name": "青蛙影院",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/[影]青蛙影视.py",
       "searchable": 1,
       "filterable": 1,
       "quickSearch": 0
@@ -1283,6 +1328,15 @@
       "name": "十二源聚合",
       "type": 3,
       "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/聚合十二站.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_AI",
+      "name": "色途AI无码2",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/色途AI无码.py",
       "searchable": 1,
       "filterable": 1,
       "quickSearch": 0
