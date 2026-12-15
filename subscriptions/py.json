@@ -1315,6 +1315,15 @@
       "quickSearch": 0
     },
     {
+      "key": "py_--",
+      "name": "红果短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/红果-合并集数带弹幕版-修复.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
       "key": "py_642667ad03",
       "name": "网盘",
       "type": 3,
