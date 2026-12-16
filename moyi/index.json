@@ -1,6 +1,6 @@
 {
   "name": "魔蚁桌面版插件（自建）",
-  "version": "2026-12-08",
+  "version": "2026-12-16",
   "description": "从 iDuanJu 桌面端已安装插件导出：每个包都是 manifest + 源码一体的 .idjplugin，托管在本仓库 moyi/plugins 下。",
   "plugins": [
     {
@@ -2414,6 +2414,105 @@
       "adult": false,
       "description": "YouTube（www.youtube.com，Innertube 接口）。21 个分类与原 py CLASSES 1:1（动漫/短剧/电视剧/电影/战争片/沙雕动漫/新闻/首页/Shorts/音乐/直播/学习/纪录片/综艺/体育/科技/时尚/科普/新闻直播/4K/直播台；原 py 登录三类仅在配 cookie 时出现，插件无登录配置、与原 py 无 cookie 时一致未列），含 91 个直播台直列；列表解析、标题清洗、合集去重与季度分组、筛选转查询、详情（player+oembed 兜底+相关视频线）与播放（VISIONOS HLS/多端回退、主清单预解析到子清单）均与原 py 一致。由内置 py 蜘蛛改写。",
       "manifest": "plugins/com.idj.ext.youtube.idjplugin"
+    },
+    {
+      "id": "local.minis.idj.cg51",
+      "name": "51吃瓜 · 分类版",
+      "version": "1.0.7",
+      "type": "video",
+      "adult": true,
+      "description": "首页、站点分类、搜索与图文详情。列表展示更新日期；页码限制、线路回退与详情截断提示优化。",
+      "manifest": "plugins/local.minis.idj.cg51.idjplugin"
+    },
+    {
+      "id": "com.iduanju.video.missavt",
+      "name": "MissAVt",
+      "version": "0.1.1",
+      "type": "video",
+      "adult": true,
+      "description": "MissAVt（missavt.com）：最新、热门、37 个分类、热门人物、AI短剧、搜索，带排序/分类/标签筛选，m3u8 播放",
+      "manifest": "plugins/com.iduanju.video.missavt.idjplugin"
+    },
+    {
+      "id": "local.minis.idj.vvtv",
+      "name": "VV视频",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "",
+      "manifest": "plugins/local.minis.idj.vvtv.idjplugin"
+    },
+    {
+      "id": "com.custom.badnews",
+      "name": "BadNews视频",
+      "version": "1.0.4",
+      "type": "video",
+      "adult": true,
+      "description": "BadNews（bad.news）iDuanJu 视频源插件 v1.0.4：移除 H 动漫栏目，精简为热门/最新/精选/高分/长视频 5 个栏目；修复详情页标题误显示「欢迎访问 Bad.news」的问题，并支持直连 MP4 / X 线路 / HLS 多线路切换与内置登录。",
+      "manifest": "plugins/com.custom.badnews.idjplugin"
+    },
+    {
+      "id": "com.idj.one",
+      "name": "One",
+      "version": "1.0.25",
+      "type": "video",
+      "adult": true,
+      "description": "",
+      "manifest": "plugins/com.idj.one.idjplugin"
+    },
+    {
+      "id": "com.iduanju.shanekids",
+      "name": "超短剧",
+      "version": "1.0.0",
+      "type": "shortdrama",
+      "adult": true,
+      "description": "超短剧 · 短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。",
+      "manifest": "plugins/com.iduanju.shanekids.idjplugin"
+    },
+    {
+      "id": "com.pojiaai.subvod",
+      "name": "SUB影视",
+      "version": "1.1.3",
+      "type": "shortdrama",
+      "adult": false,
+      "description": "短剧聚合站：首页、分类、搜索、详情、播放",
+      "manifest": "plugins/com.pojiaai.subvod.idjplugin"
+    },
+    {
+      "id": "com.idj.ysplive",
+      "name": "央视频直播 ysp-live",
+      "version": "1.1.0",
+      "type": "video",
+      "adult": false,
+      "description": "ysp-live 虚拟库：内置 BK 直连解析，导入后无需网关/令牌即可播放；64 个频道、XMLTV 节目单、近 7 天回看。可选备用网关或 TgtoDrive STRM 地址。type=video 兼容仅放行视频插件的 App。",
+      "manifest": "plugins/com.idj.ysplive.idjplugin"
+    },
+    {
+      "id": "local.minis.idj.banshanren.preview",
+      "name": "搬山人小说",
+      "version": "1.0.0",
+      "type": "novel",
+      "adult": true,
+      "description": "搬山人公开小说书库：分类、搜索、详情、分章目录与访客可读正文。需登录或验证时由原站决定。",
+      "manifest": "plugins/local.minis.idj.banshanren.preview.idjplugin"
+    },
+    {
+      "id": "com.qianyi.live-agg",
+      "name": "直播聚合",
+      "version": "1.1.0",
+      "type": "video",
+      "adult": true,
+      "description": "StripChat/CAM4/色live/SOOP/XloveCam/虎牙/B站/电视直播 实时在线房间，打开现抓",
+      "manifest": "plugins/com.qianyi.live-agg.idjplugin"
+    },
+    {
+      "id": "com.iduanju.shortdrama.huangua",
+      "name": "黄瓜短剧",
+      "version": "0.1.0",
+      "type": "shortdrama",
+      "adult": true,
+      "description": "黄瓜短剧（hgaihub.com）：最新、原创、短剧、漫剧、排行榜、标签、搜索、详情选集、直连 m3u8 播放",
+      "manifest": "plugins/com.iduanju.shortdrama.huangua.idjplugin"
     }
   ]
 }

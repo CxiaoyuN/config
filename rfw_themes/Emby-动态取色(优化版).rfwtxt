@@ -1,0 +1,1571 @@
+// 沉浸光影 · 截图同款分区卡片（无白边 + 左下角小字号评分 + 底部渐变遮罩）
+import core.widgets;
+import peek.home;
+
+// ================================================================ 皮肤与点缀色
+widget skins {
+  auto: {
+    name: "自适应",
+    dynamic: false,
+    bg: 0x00000000,
+    accent: 0xFFB9572E, glyphA: 0xFFE5965F, glyphB: 0xFFB9572E, dotOff: 0x40B9572E,
+    cardRadius: 10.0, heroRadius: 16.0, pillRadius: 22.0, panelRadius: 30.0, chipRadius: 14.0, glyphRadius: 15.0, tileRadius: 23.0,
+    sectionSize: 20.0, sectionWeight: "w700", sectionSpacing: 0.4,
+  },
+  blue: {
+    name: "蓝",
+    dynamic: false,
+    accent: 0xFF2E6FD8, glyphA: 0xFF6FA2F0, glyphB: 0xFF2E6FD8, dotOff: 0x332E6FD8,
+  },
+  green: {
+    name: "绿",
+    dynamic: false,
+    accent: 0xFF1F8A6E, glyphA: 0xFF4FB596, glyphB: 0xFF1F8A6E, dotOff: 0x331F8A6E,
+  },
+  pink: {
+    name: "粉",
+    dynamic: false,
+    accent: 0xFFFF6A4D, glyphA: 0xFFFF9A7A, glyphB: 0xFFFF6A4D, dotOff: 0x40FF6A4D,
+  },
+  red: {
+    name: "红",
+    dynamic: false,
+    accent: 0xFFE5322D, glyphA: 0xFFFF6A5E, glyphB: 0xFFE5322D, dotOff: 0x33E5322D,
+  },
+  purple: {
+    name: "紫",
+    dynamic: false,
+    accent: 0xFF7C5CFF, glyphA: 0xFFA88CFF, glyphB: 0xFF7C5CFF, dotOff: 0x337C5CFF,
+  },
+  amber: {
+    name: "金",
+    dynamic: false,
+    accent: 0xFFE8A55A, glyphA: 0xFFF2C285, glyphB: 0xFFE8A55A, dotOff: 0x33E8A55A,
+  },
+} = SizedBoxShrink();
+
+// ================================================================ Hero（保持原样不动）
+widget HeroArt = T4Image(
+  url: switch args.item.backdrop {
+    "": args.item.pic,
+    default: args.item.backdrop,
+  },
+  fit: "cover",
+  alignment: switch args.item.backdrop {
+    "": "topCenter",
+    default: "center",
+  },
+  placeholderColor: 0x00000000,
+  useOldImageOnUrlChange: true,
+  fadeBottom: switch data.home.gridColumns {
+    3: 0.48,
+    default: 0.36,
+  },
+  fadeLeft: switch data.home.gridColumns {
+    3: 0.0,
+    default: 0.58,
+  },
+  fadeLeftMin: 0.16,
+  drift: true,
+);
+
+widget HeroShade = Container(
+  decoration: {
+    type: "box",
+    gradient: {
+      type: "linear",
+      begin: { x: 0.0, y: -1.0 },
+      end: { x: 0.0, y: 1.0 },
+      colors: switch data.home.gridColumns {
+        3: [ 0x59000000, 0x00000000, 0x00000000, 0x47000000, 0x00000000 ],
+        default: [ 0x47000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 ],
+      },
+      stops: [ 0.0, 0.26, 0.50, 0.80, 1.0 ],
+    },
+  },
+);
+
+widget HeroTitle = switch args.item.titleLogo {
+  "": Text(
+    text: args.item.name,
+    maxLines: 2,
+    overflow: "ellipsis",
+    textAlign: args.align,
+    style: {
+      color: 0xFFFFFFFF,
+      fontSize: args.size,
+      fontWeight: "w900",
+      height: 1.08,
+      letterSpacing: -0.3,
+      shadows: [ { color: 0x8C000000, blurRadius: 20.0, offset: { x: 0.0, y: 2.0 } } ],
+    },
+  ),
+  default: Container(
+    height: args.height,
+    constraints: { maxWidth: args.maxWidth },
+    alignment: args.box,
+    child: T4Image(
+      url: args.item.titleLogo,
+      fit: "contain",
+      alignment: args.alignment,
+      placeholderColor: 0x00000000,
+      useOldImageOnUrlChange: true,
+    ),
+  ),
+};
+
+widget InfoText = Text(
+  text: args.text,
+  maxLines: 1,
+  overflow: "ellipsis",
+  style: {
+    color: 0xEBFFFFFF,
+    fontSize: 12.0,
+    fontWeight: "w600",
+    height: 1.0,
+    letterSpacing: 0.2,
+    shadows: [ { color: 0x73000000, blurRadius: 10.0 } ],
+  },
+);
+
+widget InfoPart = switch args.text {
+  "": SizedBoxShrink(),
+  default: Row(
+    mainAxisSize: "min",
+    crossAxisAlignment: "center",
+    children: [
+      switch args.dot {
+        "": SizedBoxShrink(),
+        default: Padding(
+          padding: [ 7.0, 0.0 ],
+          child: Container(
+            width: 3.0,
+            height: 3.0,
+            decoration: { type: "box", color: 0x99FFFFFF, borderRadius: [ { x: 1.5 } ] },
+          ),
+        ),
+      },
+      InfoText(text: args.text),
+    ],
+  ),
+};
+
+widget RatingMark = switch args.rating {
+  "": SizedBoxShrink(),
+  default: Padding(
+    padding: [ 0.0, 0.0, 12.0, 0.0 ],
+    child: Row(
+      mainAxisSize: "min",
+      crossAxisAlignment: "center",
+      children: [
+        Text(
+          text: "★",
+          style: { color: 0xFFF5C518, fontSize: 12.0, height: 1.0 },
+        ),
+        Padding(
+          padding: [ 3.0, 0.0, 0.0, 0.0 ],
+          child: Text(
+            text: args.rating,
+            maxLines: 1,
+            style: {
+              color: 0xFFFFFFFF,
+              fontSize: 13.0,
+              fontWeight: "w800",
+              height: 1.0,
+              shadows: [ { color: 0x73000000, blurRadius: 10.0 } ],
+            },
+          ),
+        ),
+      ],
+    ),
+  ),
+};
+
+widget InfoBadge = switch args.text {
+  "": SizedBoxShrink(),
+  default: Padding(
+    padding: [ 12.0, 0.0, 0.0, 0.0 ],
+    child: Container(
+      padding: [ 6.0, 3.0 ],
+      constraints: { maxWidth: 132.0 },
+      decoration: {
+        type: "box",
+        borderRadius: [ { x: 4.0 } ],
+        border: [ { color: 0x8CFFFFFF, width: 1.0 } ],
+      },
+      child: Text(
+        text: args.text,
+        maxLines: 1,
+        overflow: "ellipsis",
+        style: {
+          color: 0xEBFFFFFF,
+          fontSize: 10.0,
+          fontWeight: "w700",
+          height: 1.0,
+          letterSpacing: 0.3,
+        },
+      ),
+    ),
+  ),
+};
+
+widget HeroInfoLine = switch args.item.tmdb {
+  true: Row(
+    mainAxisSize: "min",
+    crossAxisAlignment: "center",
+    children: [
+      RatingMark(rating: args.item.rating),
+      InfoPart(text: args.item.tmdbYear, dot: ""),
+      InfoPart(text: args.item.genres, dot: args.item.tmdbYear),
+      InfoBadge(text: args.item.runtime),
+    ],
+  ),
+  false: Row(
+    mainAxisSize: "min",
+    crossAxisAlignment: "center",
+    children: [
+      InfoPart(text: args.item.year, dot: ""),
+      InfoPart(text: args.item.typeName, dot: args.item.year),
+      InfoBadge(text: args.item.remarks),
+    ],
+  ),
+};
+
+widget HeroTagline = switch args.item.tagline {
+  "": SizedBoxShrink(),
+  default: Padding(
+    padding: [ 0.0, 10.0, 0.0, 0.0 ],
+    child: Text(
+      text: args.item.tagline,
+      maxLines: 1,
+      overflow: "ellipsis",
+      textAlign: args.align,
+      style: {
+        color: 0xE6FFFFFF,
+        fontSize: args.size,
+        fontWeight: "w500",
+        height: 1.2,
+        letterSpacing: 0.8,
+        shadows: [ { color: 0x8C000000, blurRadius: 12.0 } ],
+      },
+    ),
+  ),
+};
+
+widget HeroOverview = switch args.item.tmdb {
+  true: switch args.item.overview {
+    "": SizedBoxShrink(),
+    default: Padding(
+      padding: [ 0.0, 12.0, 0.0, 0.0 ],
+      child: Text(
+        text: args.item.overview,
+        maxLines: 2,
+        overflow: "ellipsis",
+        style: {
+          color: 0xC7FFFFFF,
+          fontSize: 12.5,
+          height: 1.5,
+          letterSpacing: 0.15,
+          shadows: [ { color: 0x8C000000, blurRadius: 12.0 } ],
+        },
+      ),
+    ),
+  },
+  false: SizedBoxShrink(),
+};
+
+widget HeroMetaPortrait = Align(
+  alignment: { x: 0.0, y: 1.0 },
+  child: Padding(
+    padding: [ 24.0, 0.0, 24.0, 38.0 ],
+    child: Column(
+      mainAxisSize: "min",
+      crossAxisAlignment: "center",
+      children: [
+        HeroTitle(
+          item: args.item,
+          align: "center",
+          size: 28.0,
+          height: 64.0,
+          maxWidth: 240.0,
+          alignment: "bottomCenter",
+          box: { x: 0.0, y: 1.0 },
+        ),
+        HeroTagline(item: args.item, align: "center", size: 13.0),
+        Padding(
+          padding: [ 0.0, 12.0, 0.0, 0.0 ],
+          child: HeroInfoLine(item: args.item),
+        ),
+      ],
+    ),
+  ),
+);
+
+widget HeroMetaWide = Align(
+  alignment: { x: -1.0, y: 1.0 },
+  child: Padding(
+    padding: [ 36.0, 0.0, 36.0, 30.0 ],
+    child: Container(
+      constraints: { maxWidth: 420.0 },
+      child: Column(
+        mainAxisSize: "min",
+        crossAxisAlignment: "start",
+        children: [
+          HeroTitle(
+            item: args.item,
+            align: "left",
+            size: 34.0,
+            height: 84.0,
+            maxWidth: 360.0,
+            alignment: "centerLeft",
+            box: { x: -1.0, y: 1.0 },
+          ),
+          HeroTagline(item: args.item, align: "left", size: 14.0),
+          Padding(
+            padding: [ 0.0, 14.0, 0.0, 0.0 ],
+            child: HeroInfoLine(item: args.item),
+          ),
+          HeroOverview(item: args.item),
+        ],
+      ),
+    ),
+  ),
+);
+
+widget HeroMeta = switch data.home.gridColumns {
+  3: HeroMetaPortrait(item: args.item),
+  default: HeroMetaWide(item: args.item),
+};
+
+widget HeroSlide = GestureDetector(
+  onTap: event "openRecommend" { index: args.item.index },
+  child: Stack(
+    fit: "expand",
+    children: [
+      HeroArt(item: args.item),
+      HeroShade(),
+      HeroMeta(item: args.item),
+    ],
+  ),
+);
+
+widget HomeHero = switch data.home.hasRecommend {
+  true: SizedBox(
+    height: switch data.home.gridColumns {
+      3: data.home.metrics.posterHero,
+      default: data.home.metrics.backdropHero,
+    },
+    child: PeekCarousel(
+      autoPlay: true,
+      style: "bleed",
+      showIndicators: true,
+      syncImmersivePalette: true,
+      indicatorAlignment: switch data.home.gridColumns {
+        3: "center",
+        default: "start",
+      },
+      indicatorInset: 36.0,
+      indicatorBottom: 30.0,
+      interval: 6000,
+      viewportFraction: 1.0,
+      activeColor: 0xFFFFFFFF,
+      inactiveColor: 0x59FFFFFF,
+      children: [
+        ...for item in data.home.home.recommend:
+          HeroSlide(item: item),
+      ],
+    ),
+  ),
+  false: SafeArea(bottom: false, child: SizedBox(height: 70.0)),
+};
+
+// ================================================================ 首页下方：截图同款卡片与分区
+widget MoreMark = Icon(
+  icon: data.home.icons.chevronRight,
+  fontFamily: "MaterialIcons",
+  size: 22.0,
+  color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurfaceVariant },
+);
+
+widget SectionHeader = GestureDetector(
+  onTap: event "openCategory" { typeId: args.section.typeId },
+  child: Container(
+    color: 0x00000000,
+    padding: [ data.home.metrics.rowPadding, 20.0, data.home.metrics.rowPadding, 10.0 ],
+    child: Row(
+      crossAxisAlignment: "center",
+      children: [
+        Expanded(
+          child: Text(
+            text: args.section.typeName,
+            maxLines: 1,
+            overflow: "ellipsis",
+            style: {
+              color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurface },
+              fontSize: data.home.skin.sectionSize,
+              fontWeight: data.home.skin.sectionWeight,
+              letterSpacing: data.home.skin.sectionSpacing,
+              height: 1.1,
+            },
+          ),
+        ),
+        MoreMark(),
+      ],
+    ),
+  ),
+);
+
+// 海报底部渐隐遮罩：让左下角评分与封面衔接柔和、不突兀
+widget CardBottomScrim = Align(
+  alignment: { x: 0.0, y: 1.0 },
+  child: Container(
+    height: 44.0,
+    decoration: {
+      type: "box",
+      gradient: {
+        type: "linear",
+        begin: { x: 0.0, y: -1.0 },
+        end: { x: 0.0, y: 1.0 },
+        colors: [ 0x00000000, 0xB3000000 ],
+      },
+    },
+  ),
+);
+
+// 封面左下角紧凑评分标（有评分才显示，字号小巧不抢戏）
+widget CardRatingTag = switch args.rating {
+  "": SizedBoxShrink(),
+  default: Align(
+    alignment: { x: -1.0, y: 1.0 },
+    child: Padding(
+      padding: [ 6.0, 0.0, 0.0, 6.0 ],
+      child: Container(
+        padding: [ 5.0, 2.0 ],
+        decoration: {
+          type: "box",
+          color: 0x99000000,
+          borderRadius: [ { x: 4.0 } ],
+        },
+        child: Text(
+          text: [ "评分：", args.rating ],
+          maxLines: 1,
+          overflow: "ellipsis",
+          style: {
+            color: 0xFFFFFFFF,
+            fontSize: 10.5,
+            fontWeight: "w600",
+            height: 1.1,
+          },
+        ),
+      ),
+    ),
+  ),
+};
+
+widget RowCard = GestureDetector(
+  onTap: event "openSectionItem" { typeId: args.typeId, index: args.item.index },
+  child: Padding(
+    padding: [ 0.0, 0.0, data.home.metrics.rowGap, 0.0 ],
+    child: SizedBox(
+      width: data.home.metrics.rowCardWidth,
+      child: Column(
+        crossAxisAlignment: "center",
+        children: [
+          Container(
+            height: data.home.metrics.rowCardHeight,
+            decoration: {
+              type: "box",
+              color: data.home.theme.surfaceContainer,
+              borderRadius: [ { x: data.home.skin.cardRadius } ],
+              boxShadow: [ { color: 0x33000000, blurRadius: 14.0, offset: { x: 0.0, y: 6.0 } } ],
+            },
+            child: ClipRRect(
+              borderRadius: [ { x: data.home.skin.cardRadius } ],
+              child: Stack(
+                fit: "expand",
+                children: [
+                  T4Image(
+                    url: args.item.pic,
+                    fit: "cover",
+                    placeholderColor: data.home.theme.surfaceContainer,
+                  ),
+                  CardBottomScrim(),
+                  CardRatingTag(rating: args.item.rating),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: [ 4.0, 7.0, 4.0, 0.0 ],
+            child: Text(
+              text: args.item.name,
+              maxLines: 1,
+              overflow: "ellipsis",
+              textAlign: "center",
+              style: {
+                color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurface },
+                fontSize: 13.5,
+                fontWeight: "w500",
+                height: 1.2,
+              },
+            ),
+          ),
+        ],
+      ),
+    ),
+  ),
+);
+
+widget SkeletonCard = Padding(
+  padding: [ 0.0, 0.0, data.home.metrics.rowGap, 0.0 ],
+  child: SizedBox(
+    width: data.home.metrics.rowCardWidth,
+    child: Column(
+      crossAxisAlignment: "center",
+      children: [
+        Container(
+          height: data.home.metrics.rowCardHeight,
+          decoration: {
+            type: "box",
+            color: data.home.theme.surfaceContainer,
+            borderRadius: [ { x: data.home.skin.cardRadius } ],
+          },
+        ),
+        Padding(
+          padding: [ 16.0, 7.0, 16.0, 0.0 ],
+          child: Container(
+            height: 12.0,
+            decoration: {
+              type: "box",
+              color: data.home.theme.surfaceContainer,
+              borderRadius: [ { x: 6.0 } ],
+            },
+          ),
+        ),
+      ],
+    ),
+  ),
+);
+
+widget SectionRow = SizedBox(
+  height: data.home.metrics.rowHeight,
+  child: switch args.section.loading {
+    true: ListView(
+      scrollDirection: "horizontal",
+      padding: [ data.home.metrics.rowPadding, 0.0, data.home.metrics.rowPadding, 0.0 ],
+      children: [
+        ...for k in data.home.skeleton:
+          SkeletonCard(),
+      ],
+    ),
+    false: switch args.section.hasItems {
+      true: ListView(
+        scrollDirection: "horizontal",
+        padding: [ data.home.metrics.rowPadding, 0.0, data.home.metrics.rowPadding, 0.0 ],
+        children: [
+          ...for item in args.section.items:
+            RowCard(item: item, typeId: args.section.typeId),
+        ],
+      ),
+      false: Padding(
+        padding: [ data.home.metrics.rowPadding, 0.0, data.home.metrics.rowPadding, 0.0 ],
+        child: Container(
+          decoration: { type: "box", color: data.home.theme.surfaceContainerHigh, borderRadius: [ { x: data.home.skin.cardRadius } ] },
+          alignment: { x: 0.0, y: 0.0 },
+          child: Text(
+            text: switch args.section.phase {
+              "error": "这个分类没拉到内容，点上面的「全部」进去再试试",
+              default: "这个分类暂时没有内容",
+            },
+            style: { color: switch data.home.immersive.enabled { true: 0xB3FFFFFF, default: data.home.theme.onSurfaceVariant }, fontSize: 13.0 },
+          ),
+        ),
+      ),
+    },
+  },
+);
+
+widget Section = Column(
+  mainAxisSize: "min",
+  crossAxisAlignment: "start",
+  children: [
+    SectionHeader(section: args.section),
+    SectionRow(section: args.section),
+  ],
+);
+
+widget RecommendRowCard = GestureDetector(
+  onTap: event "openRecommend" { index: args.item.index },
+  child: Padding(
+    padding: [ 0.0, 0.0, data.home.metrics.rowGap, 0.0 ],
+    child: SizedBox(
+      width: data.home.metrics.rowCardWidth,
+      child: Column(
+        crossAxisAlignment: "center",
+        children: [
+          Container(
+            height: data.home.metrics.rowCardHeight,
+            decoration: {
+              type: "box",
+              color: data.home.theme.surfaceContainer,
+              borderRadius: [ { x: data.home.skin.cardRadius } ],
+              boxShadow: [ { color: 0x33000000, blurRadius: 14.0, offset: { x: 0.0, y: 6.0 } } ],
+            },
+            child: ClipRRect(
+              borderRadius: [ { x: data.home.skin.cardRadius } ],
+              child: Stack(
+                fit: "expand",
+                children: [
+                  T4Image(
+                    url: args.item.pic,
+                    fit: "cover",
+                    placeholderColor: data.home.theme.surfaceContainer,
+                  ),
+                  CardBottomScrim(),
+                  CardRatingTag(rating: args.item.rating),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: [ 4.0, 7.0, 4.0, 0.0 ],
+            child: Text(
+              text: args.item.name,
+              maxLines: 1,
+              overflow: "ellipsis",
+              textAlign: "center",
+              style: {
+                color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurface },
+                fontSize: 13.5,
+                fontWeight: "w500",
+                height: 1.2,
+              },
+            ),
+          ),
+        ],
+      ),
+    ),
+  ),
+);
+
+widget RecommendStrip = switch data.home.hasRecommend {
+  true: Column(
+    mainAxisSize: "min",
+    crossAxisAlignment: "start",
+    children: [
+      Padding(
+        padding: [ data.home.metrics.rowPadding, 20.0, data.home.metrics.rowPadding, 10.0 ],
+        child: Row(
+          crossAxisAlignment: "center",
+          children: [
+            Expanded(
+              child: Text(
+                text: "推荐",
+                maxLines: 1,
+                overflow: "ellipsis",
+                style: {
+                  color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurface },
+                  fontSize: data.home.skin.sectionSize,
+                  fontWeight: data.home.skin.sectionWeight,
+                  letterSpacing: data.home.skin.sectionSpacing,
+                  height: 1.1,
+                },
+              ),
+            ),
+            MoreMark(),
+          ],
+        ),
+      ),
+      SizedBox(
+        height: data.home.metrics.rowHeight,
+        child: ListView(
+          scrollDirection: "horizontal",
+          padding: [ data.home.metrics.rowPadding, 0.0, data.home.metrics.rowPadding, 0.0 ],
+          children: [
+            ...for item in data.home.home.recommend:
+              RecommendRowCard(item: item),
+          ],
+        ),
+      ),
+    ],
+  ),
+  default: SizedBoxShrink(),
+};
+
+// ================================================================ 首页：左上角站源胶囊与快捷面板
+widget PillGlyph = switch data.home.source.hasLogo {
+  true: SizedBox(
+    width: 30.0,
+    height: 30.0,
+    child: ClipRRect(
+      borderRadius: [ { x: data.home.skin.glyphRadius } ],
+      child: T4Image(url: data.home.source.logo, fit: "contain", placeholderColor: 0x00000000),
+    ),
+  ),
+  default: Container(
+    width: 30.0,
+    height: 30.0,
+    alignment: { x: 0.0, y: 0.0 },
+    decoration: {
+      type: "box",
+      borderRadius: [ { x: data.home.skin.glyphRadius } ],
+      gradient: {
+        type: "linear",
+        begin: { x: -1.0, y: -1.0 },
+        end: { x: 1.0, y: 1.0 },
+        colors: [
+          data.home.skin.glyphA,
+          data.home.skin.glyphB,
+        ],
+      },
+    },
+    child: Icon(icon: data.home.icons.gridView, fontFamily: "MaterialIcons", size: 15.0, color: 0xFFFFFFFF),
+  ),
+};
+
+widget PillCollapsed = GestureDetector(
+  onTap: set state.menu = true,
+  child: Container(
+    height: 44.0,
+    child: Stack(
+      alignment: { x: 0.0, y: 0.0 },
+      children: [
+        Positioned(
+          start: 0.0,
+          end: 0.0,
+          top: 0.0,
+          bottom: 0.0,
+          child: PeekGlass(
+            blur: 24.0,
+            radius: data.home.skin.pillRadius,
+            tintColor: 0x00000000,
+            borderColor: 0x00000000,
+            child: Container(),
+          ),
+        ),
+        Positioned(
+          start: 0.0,
+          end: 0.0,
+          top: 0.0,
+          bottom: 0.0,
+          child: Opacity(
+            opacity: 0.55,
+            child: Container(
+              decoration: {
+                type: "box",
+                color: data.home.theme.surfaceContainer,
+                borderRadius: [ { x: data.home.skin.pillRadius } ],
+                border: [ { color: data.home.theme.outlineVariant, width: 1.0 } ],
+              },
+            ),
+          ),
+        ),
+        Padding(
+          padding: [ 7.0, 0.0, 10.0, 0.0 ],
+          child: Row(
+            mainAxisSize: "min",
+            crossAxisAlignment: "center",
+            children: [
+              PillGlyph(),
+              Padding(
+                padding: [ 9.0, 0.0, 3.0, 0.0 ],
+                child: Container(
+                  constraints: { maxWidth: 150.0 },
+                  child: Text(
+                    text: data.home.source.name,
+                    maxLines: 1,
+                    overflow: "ellipsis",
+                    style: { color: data.home.theme.onSurface, fontSize: 14.5, fontWeight: "w600", height: 1.0 },
+                  ),
+                ),
+              ),
+              Icon(icon: data.home.icons.dropDown, fontFamily: "MaterialIcons", size: 18.0, color: data.home.theme.onSurfaceVariant),
+            ],
+          ),
+        ),
+      ],
+    ),
+  ),
+);
+
+widget MenuAction = GestureDetector(
+  onTap: [ set state.menu = false, args.action ],
+  child: Container(
+    color: 0x00000000,
+    padding: [ 0.0, 6.0 ],
+    child: Column(
+      mainAxisSize: "min",
+      crossAxisAlignment: "center",
+      children: [
+        Container(
+          width: 46.0,
+          height: 46.0,
+          alignment: { x: 0.0, y: 0.0 },
+          decoration: {
+            type: "box",
+            color: switch data.home.immersive.enabled { true: 0x33FFFFFF, default: data.home.theme.surfaceContainerHigh },
+            borderRadius: [ { x: data.home.skin.tileRadius } ],
+            border: [ { color: switch data.home.immersive.enabled { true: 0x59FFFFFF, default: data.home.theme.outlineVariant }, width: 1.0 } ],
+          },
+          child: Icon(icon: args.icon, fontFamily: "MaterialIcons", size: 21.0, color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurface }),
+        ),
+        Padding(
+          padding: [ 0.0, 7.0, 0.0, 0.0 ],
+          child: Text(text: args.label, maxLines: 1, style: { color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurfaceVariant }, fontSize: 12.0, fontWeight: "w500", height: 1.0 }),
+        ),
+      ],
+    ),
+  ),
+);
+
+widget MenuSourceRow = GestureDetector(
+  onTap: [ set state.menu = false, event "showSourcePicker" {} ],
+  child: Container(
+    padding: [ 10.0, 10.0, 8.0, 10.0 ],
+    decoration: {
+      type: "box",
+      color: switch data.home.immersive.enabled { true: 0x33FFFFFF, default: data.home.theme.surfaceContainerHigh },
+      borderRadius: [ { x: data.home.skin.chipRadius } ],
+      border: [ { color: switch data.home.immersive.enabled { true: 0x59FFFFFF, default: data.home.theme.outlineVariant }, width: 1.0 } ],
+    },
+    child: Row(
+      crossAxisAlignment: "center",
+      children: [
+        PillGlyph(),
+        Expanded(
+          child: Padding(
+            padding: [ 10.0, 0.0, 8.0, 0.0 ],
+            child: Column(
+              mainAxisSize: "min",
+              crossAxisAlignment: "start",
+              children: [
+                Text(
+                  text: data.home.source.name,
+                  maxLines: 1,
+                  overflow: "ellipsis",
+                  style: { color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurface }, fontSize: 16.0, fontWeight: "w700", height: 1.1 },
+                ),
+                Padding(
+                  padding: [ 0.0, 5.0, 0.0, 0.0 ],
+                  child: Text(
+                    text: [ data.home.sectionCountLabel, " 个分类 · 轻点切换站源" ],
+                    maxLines: 1,
+                    style: { color: switch data.home.immersive.enabled { true: 0xB3FFFFFF, default: data.home.theme.onSurfaceVariant }, fontSize: 11.5, height: 1.0 },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Icon(icon: data.home.icons.chevronRight, fontFamily: "MaterialIcons", size: 22.0, color: switch data.home.immersive.enabled { true: 0xB3FFFFFF, default: data.home.theme.onSurfaceVariant }),
+      ],
+    ),
+  ),
+);
+
+widget MenuBody = Stack(
+  children: [
+    Positioned(
+      start: 0.0,
+      end: 0.0,
+      top: 0.0,
+      bottom: 0.0,
+      child: PeekGlass(
+        blur: 24.0,
+        radius: data.home.skin.panelRadius,
+        tintColor: 0x00000000,
+        borderColor: 0x00000000,
+        child: Container(),
+      ),
+    ),
+    Positioned(
+      start: 0.0,
+      end: 0.0,
+      top: 0.0,
+      bottom: 0.0,
+      child: Opacity(
+        opacity: 0.75,
+        child: Container(
+          decoration: {
+            type: "box",
+            gradient: {
+              type: "linear",
+              begin: { x: 0.0, y: -1.0 },
+              end: { x: 0.0, y: 1.0 },
+              colors: [ data.home.immersive.primaryColor, data.home.immersive.secondaryColor, data.home.theme.surface ],
+              stops: [ 0.0, 0.5, 1.0 ],
+            },
+          },
+        ),
+      ),
+    ),
+    Padding(
+      padding: [ 12.0, 12.0, 12.0, 8.0 ],
+      child: Column(
+        mainAxisSize: "min",
+        children: [
+          Padding(
+            padding: [ 6.0, 0.0, 0.0, 10.0 ],
+            child: Row(
+              crossAxisAlignment: "center",
+              children: [
+                Expanded(
+                  child: Text(text: "快捷入口", style: { color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurfaceVariant }, fontSize: 12.0, fontWeight: "w600", letterSpacing: 1.6, height: 1.0 }),
+                ),
+                GestureDetector(
+                  onTap: set state.menu = false,
+                  child: Container(
+                    width: 30.0,
+                    height: 30.0,
+                    alignment: { x: 0.0, y: 0.0 },
+                    decoration: { type: "box", color: switch data.home.immersive.enabled { true: 0x40FFFFFF, default: data.home.theme.surfaceContainerHigh }, borderRadius: [ { x: data.home.skin.glyphRadius } ] },
+                    child: Icon(icon: data.home.icons.close, fontFamily: "MaterialIcons", size: 16.0, color: switch data.home.immersive.enabled { true: 0xFFFFFFFF, default: data.home.theme.onSurfaceVariant }),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          MenuSourceRow(),
+          Padding(
+            padding: [ 0.0, 10.0, 0.0, 0.0 ],
+            child: Row(
+              children: [
+                Expanded(child: MenuAction(icon: data.home.icons.api, label: "换接口", action: event "showApiConfigPicker" {})),
+                Expanded(child: MenuAction(icon: data.home.icons.push, label: "推送", action: event "openPush" {})),
+                Expanded(child: MenuAction(icon: data.home.icons.history, label: "历史", action: event "openHistory" {})),
+                Expanded(child: MenuAction(icon: data.home.icons.favorite, label: "收藏", action: event "openFavorite" {})),
+              ],
+            ),
+          ),
+          Row(
+            children: [
+              Expanded(child: MenuAction(icon: data.home.icons.apps, label: "全部分类", action: event "openCategory" { typeId: "" })),
+              Expanded(child: MenuAction(icon: data.home.icons.search, label: "搜索", action: event "openSearch" {})),
+              Expanded(child: MenuAction(icon: data.home.icons.refresh, label: "刷新", action: event "refresh" {})),
+              Expanded(child: MenuAction(icon: data.home.icons.layout, label: "样式", action: event "showDisplayStylePicker" {})),
+            ],
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+widget MenuExpanded = switch data.home.gridColumns {
+  3: MenuBody(),
+  default: SizedBox(width: 400.0, child: MenuBody()),
+};
+
+widget RoundButton = GestureDetector(
+  onTap: args.action,
+  child: Container(
+    width: 44.0,
+    height: 44.0,
+    child: Stack(
+      fit: "expand",
+      children: [
+        PeekGlass(
+          blur: 24.0,
+          radius: 22.0,
+          tintColor: 0x00000000,
+          borderColor: 0x00000000,
+          child: Container(),
+        ),
+        Opacity(
+          opacity: 0.55,
+          child: Container(
+            decoration: {
+              type: "box",
+              color: data.home.theme.surfaceContainer,
+              borderRadius: [ { x: 22.0 } ],
+              border: [ { color: data.home.theme.outlineVariant, width: 1.0 } ],
+            },
+          ),
+        ),
+        Container(
+          alignment: { x: 0.0, y: 0.0 },
+          child: Icon(icon: args.icon, fontFamily: "MaterialIcons", size: 21.0, color: data.home.theme.onSurface),
+        ),
+      ],
+    ),
+  ),
+);
+
+widget HomeChrome { menu: false } = Stack(
+  fit: "expand",
+  children: [
+    Align(
+      alignment: { x: 1.0, y: -1.0 },
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: switch data.home.gridColumns {
+            3: [ 16.0, 8.0, 16.0, 0.0 ],
+            default: [ 40.0, 12.0, 40.0, 0.0 ],
+          },
+          child: RoundButton(icon: data.home.icons.search, action: event "openSearch" {}),
+        ),
+      ),
+    ),
+    PeekMorph(
+      open: state.menu,
+      onDismiss: set state.menu = false,
+      alignment: "topLeft",
+      padding: switch data.home.gridColumns {
+        3: [ 16.0, 8.0, 16.0, 0.0 ],
+        default: [ 40.0, 12.0, 40.0, 0.0 ],
+      },
+      fillWidth: switch data.home.gridColumns {
+        3: true,
+        default: false,
+      },
+      radius: data.home.skin.pillRadius,
+      expandedRadius: data.home.skin.panelRadius,
+      blur: 24.0,
+      tintColor: 0x00000000,
+      borderColor: switch state.menu { true: 0x59FFFFFF, default: 0x00000000 },
+      scrimColor: 0x66000000,
+      stiffness: 420.0,
+      damping: 0.7,
+      collapsed: PillCollapsed(),
+      expanded: MenuExpanded(),
+    ),
+  ],
+);
+
+// 列表底层加一层柔和深色渐变衬底，让海报与分区衔接更自然、不突兀
+widget HomeBody = Stack(
+  fit: "expand",
+  children: [
+    Positioned(
+      top: 0.0,
+      start: 0.0,
+      end: 0.0,
+      bottom: 0.0,
+      child: Stack(
+        fit: "expand",
+        children: [
+          PeekGlass(
+            blur: 24.0,
+            radius: 0.0,
+            tintColor: 0x00000000,
+            borderColor: 0x00000000,
+            child: Container(),
+          ),
+          Opacity(
+            opacity: 1.0,
+            child: Container(
+              decoration: {
+                type: "box",
+                gradient: {
+                  type: "linear",
+                  begin: { x: 0.0, y: -1.0 },
+                  end: { x: 0.0, y: 1.0 },
+                  colors: [ data.home.immersive.primaryColor, data.home.immersive.secondaryColor, data.home.immersive.secondaryColor ],
+                  stops: [ 0.0, 0.5, 1.0 ],
+                },
+              },
+            ),
+          ),
+          Container(
+            decoration: {
+              type: "box",
+              gradient: {
+                type: "linear",
+                begin: { x: 0.0, y: -1.0 },
+                end: { x: 0.0, y: 1.0 },
+                colors: [ 0x00000000, 0x38000000, 0x59000000 ],
+                stops: [ 0.0, 0.35, 1.0 ],
+              },
+            },
+          ),
+        ],
+      ),
+    ),
+    ListView(
+      padding: [ 0.0, 0.0, 0.0, 120.0 ],
+      children: [
+        HomeHero(),
+        RecommendStrip(),
+        ...for section in data.home.sections:
+          Section(section: section),
+      ],
+    ),
+    HomeChrome(),
+  ],
+);
+
+widget root = switch data.home.immersive.enabled {
+  true: PeekImmersiveScaffold(
+    imageUrl: data.home.immersive.imageUrl,
+    primaryColor: data.home.immersive.primaryColor,
+    secondaryColor: data.home.immersive.secondaryColor,
+    backgroundColor: data.home.immersive.backgroundColor,
+    child: HomeBody(),
+  ),
+  default: Container(
+    color: data.home.theme.surface,
+    duration: 700,
+    curve: "easeOutCubic",
+    child: HomeBody(),
+  ),
+};
+
+// ================================================================ 分类页
+widget TopBar = Align(
+  alignment: { x: 0.0, y: -1.0 },
+  child: Container(
+    color: 0x00000000,
+    duration: 700,
+    child: SafeArea(
+      bottom: false,
+      child: SizedBox(
+        height: 54.0,
+        child: Padding(
+          padding: switch data.home.gridColumns {
+            3: [ 6.0, 0.0, 10.0, 0.0 ],
+            default: [ 24.0, 0.0, 30.0, 0.0 ],
+          },
+          child: Row(
+            crossAxisAlignment: "center",
+            children: [
+              GestureDetector(
+                onTap: [ set state.peek = false, event "navigateBack" {} ],
+                child: Container(
+                  width: 44.0,
+                  height: 44.0,
+                  alignment: { x: 0.0, y: 0.0 },
+                  child: Icon(icon: data.home.icons.backIos, fontFamily: "MaterialIcons", size: 20.0, color: 0xFFFFFFFF),
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  text: switch data.home.canNavigateBack {
+                    true: "文件夹",
+                    false: switch data.home.selectedTypeName {
+                      "": "筛选",
+                      default: data.home.selectedTypeName,
+                    },
+                  },
+                  maxLines: 1,
+                  overflow: "ellipsis",
+                  style: { color: 0xFFFFFFFF, fontSize: 19.0, fontWeight: "w700", height: 1.0 },
+                ),
+              ),
+              GestureDetector(
+                onTap: event "openSearch" {},
+                child: Container(
+                  width: 44.0,
+                  height: 44.0,
+                  alignment: { x: 0.0, y: 0.0 },
+                  child: Icon(icon: data.home.icons.search, fontFamily: "MaterialIcons", size: 23.0, color: 0xFFFFFFFF),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  ),
+);
+
+widget CategoryTab = GestureDetector(
+  onTap: switch args.dropdown {
+    true: [ set state.peek = false, event "selectType" { typeId: args.item.typeId } ],
+    default: event "selectType" { typeId: args.item.typeId },
+  },
+  child: Container(
+    color: 0x00000000,
+    padding: [ 11.0, 0.0 ],
+    child: Column(
+      mainAxisAlignment: "center",
+      crossAxisAlignment: "center",
+      children: [
+        Text(
+          text: args.item.typeName,
+          maxLines: 1,
+          style: {
+            color: switch args.item.selected { true: 0xFFFFFFFF, false: 0x80FFFFFF },
+            fontSize: switch args.item.selected { true: 17.0, false: 15.0 },
+            fontWeight: switch args.item.selected { true: "w800", false: "w500" },
+            height: 1.0,
+          },
+        ),
+        Padding(
+          padding: [ 0.0, 7.0, 0.0, 0.0 ],
+          child: Container(
+            width: switch args.item.selected { true: 18.0, false: 0.0 },
+            height: 3.0,
+            duration: 220,
+            curve: "easeOutCubic",
+            decoration: { type: "box", color: data.home.immersive.accentColor, borderRadius: [ { x: 1.5 } ] },
+          ),
+        ),
+      ],
+    ),
+  ),
+);
+
+widget FilterChip = GestureDetector(
+  onTap: event "selectFilter" { key: args.item.filterKey, value: args.item.value },
+  child: Container(
+    color: 0x00000000,
+    padding: [ 3.0, 0.0 ],
+    alignment: { x: 0.0, y: 0.0 },
+    child: Container(
+      padding: [ 12.0, 6.0 ],
+      duration: 180,
+      decoration: {
+        type: "box",
+        color: switch args.item.selected { true: 0x33FFFFFF, false: 0x00000000 },
+        borderRadius: [ { x: data.home.skin.chipRadius } ],
+      },
+      child: Text(
+        text: args.item.name,
+        maxLines: 1,
+        style: {
+          color: switch args.item.selected { true: data.home.immersive.accentColor, false: 0xB3FFFFFF },
+          fontSize: 13.5,
+          fontWeight: switch args.item.selected { true: "w800", false: "w400" },
+          height: 1.0,
+        },
+      ),
+    ),
+  ),
+);
+
+widget FilterRow = SizedBox(
+  height: 40.0,
+  child: Row(
+    crossAxisAlignment: "center",
+    children: [
+      Padding(
+        padding: [ data.home.metrics.gridPadding, 0.0, 6.0, 0.0 ],
+        child: Container(
+          padding: [ 7.0, 4.0 ],
+          decoration: { type: "box", color: 0x1FFFFFFF, borderRadius: [ { x: 6.0 } ] },
+          child: Text(text: args.group.name, maxLines: 1, style: { color: 0xFFFFFFFF, fontSize: 12.0, fontWeight: "w700", height: 1.0 }),
+        ),
+      ),
+      Expanded(
+        child: ListView(
+          scrollDirection: "horizontal",
+          padding: [ 0.0, 0.0, 12.0, 0.0 ],
+          children: [
+            ...for option in args.group.options:
+              FilterChip(item: option),
+          ],
+        ),
+      ),
+    ],
+  ),
+);
+
+widget MoreToggle = GestureDetector(
+  onTap: switch state.more {
+    true: set state.more = false,
+    false: set state.more = true,
+  },
+  child: Row(
+    mainAxisSize: "min",
+    crossAxisAlignment: "center",
+    children: [
+      Text(
+        text: switch state.more { true: "少一些", false: "更多筛选" },
+        style: { color: 0xB3FFFFFF, fontSize: 13.0, fontWeight: "w500" },
+      ),
+      Icon(
+        icon: switch state.more { true: data.home.icons.dropUp, false: data.home.icons.dropDown },
+        fontFamily: "MaterialIcons",
+        size: 20.0,
+        color: 0xB3FFFFFF,
+      ),
+    ],
+  ),
+);
+
+widget FilterPanel = Column(
+  mainAxisSize: "min",
+  crossAxisAlignment: "start",
+  children: [
+    SizedBox(
+      height: 46.0,
+      child: ListView(
+        scrollDirection: "horizontal",
+        padding: switch data.home.gridColumns {
+          3: [ 6.0, 0.0, 10.0, 0.0 ],
+          default: [ 18.0, 0.0, 18.0, 0.0 ],
+        },
+        children: [
+          ...for item in data.home.classes:
+            CategoryTab(item: item, dropdown: args.dropdown),
+        ],
+      ),
+    ),
+    Padding(
+      padding: [ 0.0, 4.0, 0.0, 0.0 ],
+      child: Column(
+        mainAxisSize: "min",
+        children: switch state.more {
+          true: [
+            ...for group in data.home.filters:
+              FilterRow(group: group),
+          ],
+          false: [
+            ...for group in data.home.visibleFilters:
+              FilterRow(group: group),
+          ],
+        },
+      ),
+    ),
+    Padding(
+      padding: [ data.home.metrics.gridPadding, 6.0, data.home.metrics.gridPadding, 12.0 ],
+      child: Row(
+        crossAxisAlignment: "center",
+        children: [
+          Expanded(
+            child: Text(
+              text: switch data.home.loading {
+                true: "正在载入…",
+                false: [ "共 ", data.home.totalLabel, " 部", switch data.home.hasMore { true: "+", false: "" } ],
+              },
+              style: { color: 0x80FFFFFF, fontSize: 12.5 },
+            ),
+          ),
+          switch data.home.hasMoreFilters {
+            true: MoreToggle(),
+            false: SizedBoxShrink(),
+          },
+          switch args.dropdown {
+            true: Padding(
+              padding: [ 16.0, 0.0, 0.0, 0.0 ],
+              child: GestureDetector(
+                onTap: set state.peek = false,
+                child: Container(
+                  padding: [ 12.0, 6.0 ],
+                  decoration: { type: "box", color: 0x33FFFFFF, borderRadius: [ { x: data.home.skin.chipRadius } ] },
+                  child: Text(text: "收起", style: { color: data.home.immersive.accentColor, fontSize: 12.5, fontWeight: "w700", height: 1.0 }),
+                ),
+              ),
+            ),
+            default: SizedBoxShrink(),
+          },
+        ],
+      ),
+    ),
+  ],
+);
+
+widget CollapsedBar = GestureDetector(
+  onTap: set state.peek = true,
+  child: Container(
+    color: 0x00000000,
+    alignment: { x: 0.0, y: 0.0 },
+    child: Container(
+      padding: [ 14.0, 6.0, 10.0, 6.0 ],
+      decoration: { type: "box", color: 0x33FFFFFF, borderRadius: [ { x: data.home.skin.chipRadius } ] },
+      child: Row(
+        mainAxisSize: "min",
+        crossAxisAlignment: "center",
+        children: [
+          Text(
+            text: switch data.home.filterSummary {
+              "": [ data.home.selectedTypeName, " · 全部" ],
+              default: [ data.home.selectedTypeName, " · ", data.home.filterSummary ],
+            },
+            maxLines: 1,
+            overflow: "ellipsis",
+            style: { color: data.home.immersive.accentColor, fontSize: 13.5, fontWeight: "w700", height: 1.0 },
+          ),
+          Padding(
+            padding: [ 5.0, 0.0, 0.0, 0.0 ],
+            child: Icon(icon: data.home.icons.tune, fontFamily: "MaterialIcons", size: 16.0, color: data.home.immersive.accentColor),
+          ),
+        ],
+      ),
+    ),
+  ),
+);
+
+widget GridCard = GestureDetector(
+  onTap: event "openItem" { index: args.item.index },
+  onLongPress: event "longPressItem" { index: args.item.index },
+  child: Column(
+    crossAxisAlignment: "center",
+    children: [
+      AspectRatio(
+        aspectRatio: 0.6667,
+        child: Container(
+          decoration: {
+            type: "box",
+            color: data.home.immersive.secondaryColor,
+            borderRadius: [ { x: data.home.skin.cardRadius } ],
+          },
+          child: ClipRRect(
+            borderRadius: [ { x: data.home.skin.cardRadius } ],
+            child: Stack(
+              fit: "expand",
+              children: [
+                T4Image(
+                  url: args.item.pic,
+                  fit: "cover",
+                  placeholderColor: data.home.immersive.secondaryColor,
+                ),
+                CardBottomScrim(),
+                CardRatingTag(rating: args.item.rating),
+              ],
+            ),
+          ),
+        ),
+      ),
+      Padding(
+        padding: [ 4.0, 6.0, 4.0, 0.0 ],
+        child: Text(
+          text: args.item.name,
+          maxLines: 1,
+          overflow: "ellipsis",
+          textAlign: "center",
+          style: {
+            color: 0xFFFFFFFF,
+            fontSize: 13.0,
+            fontWeight: "w500",
+            height: 1.2,
+          },
+        ),
+      ),
+    ],
+  ),
+);
+
+widget CategoryEmpty = Center(
+  child: Text(
+    text: switch data.home.loading {
+      true: "正在载入…",
+      false: switch data.home.errorMessage {
+        "": "这里暂时没有内容，换个筛选试试",
+        default: data.home.errorMessage,
+      },
+    },
+    textAlign: "center",
+    style: { color: 0x80FFFFFF, fontSize: 13.5, height: 1.4 },
+  ),
+);
+
+widget CategoryPoster = SizedBox(
+  height: 360.0,
+  child: Stack(
+    fit: "expand",
+    children: [
+      ...for item in data.home.items:
+        switch item.index {
+          0: T4Image(url: item.pic, fit: "cover", placeholderColor: 0x00000000, fadeBottom: 0.6),
+          default: SizedBoxShrink(),
+        },
+      Container(
+        decoration: {
+          type: "box",
+          gradient: {
+            type: "linear",
+            begin: { x: 0.0, y: -1.0 },
+            end: { x: 0.0, y: 1.0 },
+            colors: [ data.home.immersive.backgroundColor, data.home.immersive.primaryColor, 0x00000000 ],
+            stops: [ 0.0, 0.35, 1.0 ],
+          },
+        },
+      ),
+    ],
+  ),
+);
+
+widget CategoryBody = Stack(
+  fit: "expand",
+  children: [
+    CategoryPoster(),
+    PeekImmersiveBackdrop(
+      imageUrl: data.home.immersive.imageUrl,
+      primaryColor: data.home.immersive.primaryColor,
+      secondaryColor: data.home.immersive.secondaryColor,
+      backgroundColor: data.home.immersive.backgroundColor,
+    ),
+    Container(
+      decoration: {
+        type: "box",
+        gradient: {
+          type: "linear",
+          begin: { x: 0.0, y: -1.0 },
+          end: { x: 0.0, y: 1.0 },
+          colors: [ 0x00000000, data.home.immersive.backgroundColor, 0x00000000 ],
+          stops: [ 0.0, 0.45, 1.0 ],
+        },
+      },
+    ),
+    PeekStickyGrid(
+      topPadding: 54.0,
+      heroHeight: -1.0,
+      hero: FilterPanel(),
+      pinnedHeight: 0.0,
+      pinnedHeader: SizedBoxShrink(),
+      sectionHeight: 0.0,
+      sectionHeader: SizedBoxShrink(),
+      collapsedHeader: CollapsedBar(),
+      collapsedHeight: 46.0,
+      keepScrollWhenEmpty: true,
+      onRefresh: event "refresh" {},
+      refreshing: data.home.refreshing,
+      refreshColor: data.home.immersive.accentColor,
+      refreshBackground: 0x00000000,
+      empty: CategoryEmpty(),
+      crossAxisCount: data.home.metrics.gridColumns,
+      childAspectRatio: data.home.metrics.gridRatio,
+      mainAxisSpacing: 18.0,
+      crossAxisSpacing: data.home.metrics.gridGap,
+      horizontalPadding: data.home.metrics.gridPadding,
+      bottomPadding: 32.0,
+      children: [
+        ...for item in data.home.items:
+          GridCard(item: item),
+      ],
+    ),
+    PeekMorph(
+      open: state.peek,
+      onDismiss: set state.peek = false,
+      alignment: "topCenter",
+      padding: switch data.home.gridColumns {
+        3: [ 8.0, 56.0, 8.0, 0.0 ],
+        default: [ 24.0, 56.0, 24.0, 0.0 ],
+      },
+      fillWidth: true,
+      hideWhenCollapsed: true,
+      radius: 14.0,
+      expandedRadius: 30.0,
+      blur: 28.0,
+      tintColor: data.home.theme.surfaceContainer,
+      borderColor: data.home.theme.outlineVariant,
+      scrimColor: 0x66000000,
+      stiffness: 560.0,
+      damping: 0.8,
+      collapsed: SizedBoxShrink(),
+      expanded: Padding(
+        padding: [ 0.0, 6.0, 0.0, 0.0 ],
+        child: FilterPanel(dropdown: true),
+      ),
+    ),
+    TopBar(),
+  ],
+);
+
+widget categoryPage { peek: false, more: false } = switch data.home.immersive.enabled {
+  true: PeekImmersiveScaffold(
+    imageUrl: data.home.immersive.imageUrl,
+    primaryColor: data.home.immersive.primaryColor,
+    secondaryColor: data.home.immersive.secondaryColor,
+    backgroundColor: data.home.immersive.backgroundColor,
+    child: CategoryBody(),
+  ),
+  default: Container(
+    color: 0xFF080C0F,
+    duration: 700,
+    curve: "easeOutCubic",
+    child: CategoryBody(),
+  ),
+};

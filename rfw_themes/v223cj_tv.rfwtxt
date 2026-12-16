@@ -1,0 +1,1028 @@
+// v223cj_tv 电视皮肤主题（按「蓝天白云 修改版.rfwtxt」的格式改写，配色/尺寸/文案沿用 v223cj_tv HTML 皮肤）
+import core.widgets;
+import peek.home;
+
+// --------------------- Hero 推荐卡片（巨幕看板 / 层叠轮播卡）---------------------
+// 源：.hero-rail-card（圆角 24、描边 #90CAF9、双层蓝影 #2196F3 0.24/28/16+1 与 0.20/18/5、玻璃底 --glass-surface）
+//     海报脚部压暗 rgba(0,0,0,0.85) 取自 .hero-drum-info，标题 15 w900、元数据 11 --text-sub
+widget HeroPoster = GestureDetector(
+onTap: event "openRecommend" { index: args.item.index },
+child: Center(
+child: AspectRatio(
+aspectRatio: switch data.home.gridColumns {
+3: 0.66,
+4: 0.62,
+5: 0.68,
+6: 0.70,
+default: 0.62,
+},
+child: Container(
+decoration: {
+type: "box",
+color: 0xA5121624, // --glass-surface rgba(18,22,36,0.65)
+borderRadius: [ { x: 24.0 } ],
+border: [ { color: 0xFF90CAF9, width: 1.0 } ], // .hero-rail-card 描边
+boxShadow: [
+{ color: 0x3D2196F3, blurRadius: 28.0, offset: { x: 0.0, y: 16.0 }, spreadRadius: 1.0 }, // 0 16px 28px 1px rgba(33,150,243,0.24)
+{ color: 0x332196F3, blurRadius: 18.0, offset: { x: 0.0, y: 5.0 } }, // 0 5px 18px rgba(33,150,243,0.20)
+],
+},
+child: ClipRRect(
+borderRadius: [ { x: 24.0 } ],
+child: Stack(
+fit: "expand",
+children: [
+T4Image(url: args.item.pic),
+Container(
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: 0.0, y: -1.0 },
+end: { x: 0.0, y: 1.0 },
+colors: [0x00000000, 0x05000000, 0xD9000000], // 脚部压暗 rgba(0,0,0,0.85)
+},
+},
+),
+Align(
+alignment: { x: -1.0, y: 1.0 },
+child: Padding(
+padding: [12.0, 12.0, 12.0, 13.0],
+child: Column(
+mainAxisSize: "min",
+crossAxisAlignment: "start",
+children: [
+switch args.item.year {
+"": switch args.item.typeName {
+"": SizedBoxShrink(),
+default: Padding(
+padding: [0.0, 0.0, 0.0, 3.0],
+child: Text(
+text: args.item.typeName,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 11.0, fontWeight: "w600" }, // .hero-drum-meta
+),
+),
+},
+default: Padding(
+padding: [0.0, 0.0, 0.0, 3.0],
+child: Text(
+text: switch args.item.typeName {
+"": args.item.year,
+default: [args.item.year, " · ", args.item.typeName], // heroMetaText 的「年 · 类型」拼法
+},
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 11.0, fontWeight: "w600" },
+),
+),
+},
+Text(
+text: args.item.name,
+maxLines: 2,
+overflow: "ellipsis",
+style: { color: 0xFFFFFFFF, fontSize: 15.0, fontWeight: "w900", height: 1.25 }, // .hero-drum-title
+),
+switch args.item.remarks {
+"": SizedBoxShrink(),
+default: Padding(
+padding: [0.0, 3.0, 0.0, 0.0],
+child: Text(
+text: args.item.remarks,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 11.0 }, // .hero-drum-meta
+),
+),
+},
+],
+),
+),
+),
+],
+),
+),
+),
+),
+),
+);
+
+// --------------------- 频道球 EXPLORE CHANNELS ---------------------
+// 源：.orbit-halo-circle 58×58 圆、未选中 rgba(255,255,255,0.08) + 1px rgba(255,255,255,0.12)
+//     选中以 --theme-gradient #00F0FF→#FF2A85 铺底 + 0 0 20px 光晕（--accent-glow）、放大 1.08
+//     文字 .orbit-label 11 w800 --text-sub，选中转白 w900
+widget CategoryChip = GestureDetector(
+onTap: event "selectType" { typeId: args.item.typeId },
+child: Container(
+width: 58.0,
+height: 58.0,
+alignment: { x: 0.0, y: 0.0 },
+decoration: {
+type: "box",
+gradient: switch args.item.selected {
+true: {
+type: "linear",
+begin: { x: -1.0, y: -1.0 },
+end: { x: 1.0, y: 1.0 },
+colors: [0xFF00F0FF, 0xFFFF2A85], // --theme-gradient
+},
+false: {
+type: "linear",
+colors: [0x14FFFFFF, 0x14FFFFFF], // rgba(255,255,255,0.08)
+},
+},
+borderRadius: [ { x: 29.0 } ],
+border: [
+{
+color: switch args.item.selected { true: 0x00000000, false: 0x1FFFFFFF }, // 选中 border-color:transparent
+width: 1.0,
+},
+],
+boxShadow: switch args.item.selected {
+true: [ { color: 0x80FF2A85, blurRadius: 20.0, offset: { x: 0.0, y: 0.0 } } ], // 0 0 20px rgba(255,42,133,0.5)
+false: [ { color: 0x00000000, blurRadius: 0.0, offset: { x: 0.0, y: 0.0 } } ],
+},
+},
+child: Text(
+text: args.item.typeName,
+maxLines: 1,
+overflow: "ellipsis",
+style: {
+color: switch args.item.selected { true: 0xFFFFFFFF, false: 0xA6FFFFFF },
+fontSize: 11.0,
+fontWeight: switch args.item.selected { true: "w900", false: "w800" },
+},
+),
+),
+);
+
+// --------------------- 工具按钮（顶部 HUD 36px / 标题行 26px）---------------------
+// 源：.hud-btn 36 圆、rgba(255,255,255,0.08) 底 + 1px rgba(255,255,255,0.18)、图标 #FFF 13
+widget ToolButton = GestureDetector(
+onTap: args.action,
+child: Container(
+width: 36.0,
+height: 36.0,
+alignment: { x: 0.0, y: 0.0 },
+decoration: {
+type: "box",
+color: 0x14FFFFFF, // rgba(255,255,255,0.08)
+borderRadius: [ { x: 18.0 } ],
+border: [ { color: 0x2EFFFFFF, width: 1.0 } ], // rgba(255,255,255,0.18)
+boxShadow: [ { color: 0x80000000, blurRadius: 24.0, offset: { x: 0.0, y: 8.0 } } ], // 0 8px 24px rgba(0,0,0,0.5)
+},
+child: Icon(
+icon: args.icon,
+fontFamily: "MaterialIcons",
+size: 14.0,
+color: 0xFFFFFFFF,
+),
+),
+);
+
+// 小型工具按钮（.orbit-title-btn 26 圆、rgba(255,255,255,0.06) 底 + 1px rgba(255,255,255,0.14)、图标 --text-sub 13）
+widget TinyToolButton = GestureDetector(
+onTap: args.action,
+child: Container(
+width: 26.0,
+height: 26.0,
+alignment: { x: 0.0, y: 0.0 },
+decoration: {
+type: "box",
+color: 0x0FFFFFFF, // rgba(255,255,255,0.06)
+borderRadius: [ { x: 13.0 } ],
+border: [ { color: 0x24FFFFFF, width: 1.0 } ], // rgba(255,255,255,0.14)
+},
+child: Icon(
+icon: args.icon,
+fontFamily: "MaterialIcons",
+size: 13.0,
+color: 0xA6FFFFFF, // --text-sub
+),
+),
+);
+
+// --------------------- 过滤器选项与行（站标签胶囊 .tag-pill）---------------------
+// 源：.tag-pill 高 34、左右 16、14 w800、letter-spacing 0.06em；未选半透明底、选中满色
+//     选中用 --theme-gradient 铺底 + 0 0 16px rgba(255,42,133,0.55)
+widget FilterOption = GestureDetector(
+onTap: event "selectFilter" { key: args.item.filterKey, value: args.item.value },
+child: Container(
+height: 34.0,
+margin: [0.0, 4.0, 8.0, 4.0],
+padding: [16.0, 0.0],
+alignment: { x: 0.0, y: 0.0 },
+decoration: {
+type: "box",
+gradient: switch args.item.selected {
+true: {
+type: "linear",
+begin: { x: -1.0, y: -1.0 },
+end: { x: 1.0, y: 1.0 },
+colors: [0xFF00F0FF, 0xFFFF2A85],
+},
+false: {
+type: "linear",
+colors: [0x14FFFFFF, 0x14FFFFFF],
+},
+},
+borderRadius: [ { x: 17.0 } ],
+border: [
+{
+color: switch args.item.selected { true: 0x00000000, false: 0x2EFFFFFF },
+width: 1.0,
+},
+],
+boxShadow: switch args.item.selected {
+true: [ { color: 0x8CFF2A85, blurRadius: 16.0, offset: { x: 0.0, y: 0.0 } } ], // 0 0 16px rgba(255,42,133,0.55)
+false: [ { color: 0x00000000, blurRadius: 0.0, offset: { x: 0.0, y: 0.0 } } ],
+},
+},
+child: Text(
+text: args.item.name,
+maxLines: 1,
+overflow: "ellipsis",
+style: {
+color: switch args.item.selected { true: 0xFFFFFFFF, false: 0xA6FFFFFF },
+fontSize: 14.0,
+fontWeight: "w800",
+height: 1.0,
+},
+),
+),
+);
+
+widget FilterRow = Row(
+children: [
+Container(
+width: 62.0,
+child: Text(
+text: args.group.name,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xFF00F0FF, fontSize: 12.0, fontWeight: "w900" }, // 强调色 --accent-cyan
+),
+),
+Expanded(
+child: ListView(
+scrollDirection: "horizontal",
+children: [
+...for option in args.group.options:
+FilterOption(item: option),
+],
+),
+),
+switch args.group.canExpand {
+true: ToolButton(
+icon: data.home.icons.expand,
+action: event "showFilterPicker" { key: args.group.key },
+),
+false: SizedBoxShrink(),
+},
+],
+);
+
+// --------------------- 频道条（频道球横排 + 筛选面板）---------------------
+// 源：.orbit-strip-wrapper 左右 14、下 16；筛选面板沿用玻璃底/描边
+widget CategoryHeader = Container(
+decoration: {
+type: "box",
+color: 0xF2121624, // 面板底 rgba(18,22,36,0.95)
+boxShadow: [ { color: 0x99000000, blurRadius: 16.0, offset: { x: 0.0, y: 8.0 } } ], // 0 8px 16px rgba(0,0,0,0.6)
+},
+child: Column(
+children: [
+Container(
+height: 90.0,
+padding: [14.0, 0.0],
+child: ListView(
+scrollDirection: "horizontal",
+children: [
+...for item in data.home.classes:
+Padding(padding: [0.0, 0.0, 9.0, 0.0], child: CategoryChip(item: item)), // .orbit-strip .orbit-story-node margin:0 9px
+],
+),
+),
+switch data.home.showFilters {
+true: Container(
+height: data.home.filterPanelHeight,
+margin: [14.0, 4.0, 14.0, 6.0],
+padding: [10.0, 4.0],
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: -1.0, y: -1.0 },
+end: { x: 1.0, y: 1.0 },
+colors: [0x12FFFFFF, 0x0AFFFFFF], // 玻璃底 rgba(255,255,255,0.07)
+},
+borderRadius: [ { x: 14.0 } ],
+border: [ { color: 0x29FFFFFF, width: 1.0 } ], // rgba(255,255,255,0.16)
+boxShadow: [ { color: 0x59000000, blurRadius: 32.0, offset: { x: 0.0, y: 12.0 } } ],
+},
+child: ListView(
+children: [
+...for group in data.home.filters:
+Container(height: 39.0, child: FilterRow(group: group)),
+],
+),
+),
+false: SizedBoxShrink(),
+},
+],
+),
+);
+
+// --------------------- 顶部栏（片库胶囊 + 工具按钮）---------------------
+// 源：.hud-source-pill 圆角 30、rgba(255,255,255,0.08) 底 + 1px rgba(255,255,255,0.18)、5 12 5 6
+//     站名 12 w800 #FFF（max-width 110），PY 徽标 8.5 w900 以 #00F0FF→#FF2A85 渐变 + 0 0 10px 光晕
+widget SectionTitleSource = GestureDetector(
+onTap: event "showSourcePicker" {},
+child: Container(
+padding: [6.0, 12.0],
+decoration: {
+type: "box",
+color: 0x14FFFFFF,
+borderRadius: [ { x: 30.0 } ],
+border: [ { color: 0x2EFFFFFF, width: 1.0 } ],
+boxShadow: [ { color: 0x80000000, blurRadius: 24.0, offset: { x: 0.0, y: 8.0 } } ],
+},
+child: Row(
+children: [
+Container(
+padding: [2.0, 6.0],
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: -1.0, y: -1.0 },
+end: { x: 1.0, y: 1.0 },
+colors: [0xFF00F0FF, 0xFFFF2A85], // .hud-source-badge
+},
+borderRadius: [ { x: 8.0 } ],
+boxShadow: [ { color: 0x8000F0FF, blurRadius: 10.0, offset: { x: 0.0, y: 0.0 } } ], // 0 0 10px rgba(0,240,255,0.5)
+},
+child: Text(
+text: "PY", // 源徽标显示源类型 sourceType；主题侧无该字段，固定 PY
+maxLines: 1,
+style: { color: 0xFFFFFFFF, fontSize: 8.5, fontWeight: "w900" },
+),
+),
+Padding(
+padding: [7.0, 0.0, 0.0, 0.0],
+child: Text(
+text: switch data.home.source.name {
+"": "选择片库", // 源文案：未选站时的胶囊文案
+default: data.home.source.name,
+},
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xFFFFFFFF, fontSize: 12.0, fontWeight: "w800" },
+),
+),
+],
+),
+),
+);
+
+// 紧凑工具栏（竖屏）- 横向滚动
+widget SectionActionsCompact = ListView(
+scrollDirection: "horizontal",
+shrinkWrap: true,
+children: [
+switch data.home.hasManyClasses {
+true: Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.expand, action: event "showCategoryPicker" {})),
+false: SizedBoxShrink(),
+},
+switch data.home.hasFilters {
+true: Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.filter, action: event "toggleFilters" {})),
+false: SizedBoxShrink(),
+},
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.search, action: event "openSearch" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.refresh, action: event "refresh" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.push, action: event "openPush" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.history, action: event "openHistory" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.favorite, action: event "openFavorite" {})),
+TinyToolButton(icon: data.home.icons.api, action: event "showApiConfigPicker" {}),
+],
+);
+
+// 宽屏工具栏（横屏/平板）- 横向滚动
+// 源：.orbit-title-actions .orbit-title-btn margin:0 4px（8px 间距），刷新/直播/收藏/设置/换肤
+widget SectionActionsWide = ListView(
+scrollDirection: "horizontal",
+shrinkWrap: true,
+children: [
+switch data.home.hasManyClasses {
+true: Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.expand, action: event "showCategoryPicker" {})),
+false: SizedBoxShrink(),
+},
+switch data.home.hasFilters {
+true: Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.filter, action: event "toggleFilters" {})),
+false: SizedBoxShrink(),
+},
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.layout, action: event "showDisplayStylePicker" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.source, action: event "showSourcePicker" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.search, action: event "openSearch" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.refresh, action: event "refresh" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.push, action: event "openPush" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.history, action: event "openHistory" {})),
+Padding(padding: [0.0, 0.0, 4.0, 0.0], child: TinyToolButton(icon: data.home.icons.favorite, action: event "openFavorite" {})),
+TinyToolButton(icon: data.home.icons.api, action: event "showApiConfigPicker" {}),
+],
+);
+
+// 顶部栏主体
+// 源：.vision-hud padding 左右 16、底 12；底色 linear-gradient(180deg, rgba(5,7,11,0.85), rgba(5,7,11,0.4) 60%, transparent)
+widget RecommendToolbar = Container(
+padding: [16.0, 8.0, 16.0, 12.0],
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: 0.0, y: -1.0 },
+end: { x: 0.0, y: 1.0 },
+colors: [0xD905070B, 0x6605070B, 0x0005070B], // HUD 顶栏渐变
+stops: [0.0, 0.6, 1.0],
+},
+},
+child: Row(
+children: [
+Flexible(
+fit: "tight",
+child: SectionTitleSource(),
+),
+Expanded(
+child: Padding(
+padding: [8.0, 0.0, 0.0, 0.0],
+child: switch data.home.isLandscape {
+true: SectionActionsWide(),
+false: SectionActionsCompact(),
+},
+),
+),
+],
+),
+);
+
+// --------------------- 卡片样式（7 种排版，沿用源皮肤的圆角/玻璃/压暗）---------------------
+// 1. PosterCard（.layout-poster 网格海报：.wf-poster 圆角 14、1px 玻璃描边、0 8px 20px rgba(0,0,0,0.4)）
+widget PosterCard = GestureDetector(
+onTap: event "openItem" { index: args.item.index },
+onLongPress: event "longPressItem" { index: args.item.index },
+child: Container(
+margin: [5.0, 0.0, 5.0, 10.0],
+decoration: {
+type: "box",
+color: 0xA5121624,
+borderRadius: [ { x: 14.0 } ],
+border: [ { color: 0x1FFFFFFF, width: 1.0 } ],
+boxShadow: [ { color: 0x66000000, blurRadius: 20.0, offset: { x: 0.0, y: 8.0 } } ],
+},
+child: ClipRRect(
+borderRadius: [ { x: 14.0 } ],
+child: Stack(
+fit: "expand",
+children: [
+T4Image(url: args.item.pic),
+Container(
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: 0.0, y: -1.0 },
+end: { x: 0.0, y: 1.0 },
+colors: [0x00000000, 0x00000000, 0xBF05070B], // .bento-card-shade 底部压暗三段
+},
+},
+),
+switch args.item.remarks {
+"": SizedBoxShrink(),
+default: Align(
+alignment: { x: 1.0, y: -1.0 },
+child: Padding(
+padding: [6.0, 6.0, 6.0, 0.0],
+child: Container(
+padding: [3.0, 7.0],
+decoration: {
+type: "box",
+color: 0xBF05070B, // .bento-card-tag rgba(5,7,11,0.75)
+border: [ { color: 0x2EFFFFFF, width: 1.0 } ],
+borderRadius: [ { x: 8.0 } ],
+},
+child: Text(
+text: args.item.remarks,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xFF00F0FF, fontSize: 9.0, fontWeight: "w900" }, // 角标 --accent-cyan
+),
+),
+),
+),
+},
+Align(
+alignment: { x: -1.0, y: 1.0 },
+child: Padding(
+padding: [6.0, 6.0, 6.0, 8.0],
+child: SingleChildScrollView(
+scrollDirection: "horizontal",
+child: Text(
+text: args.item.name,
+maxLines: 1,
+style: { color: 0xFFFFFFFF, fontSize: 12.0, fontWeight: "w800" }, // .wf-title
+),
+),
+),
+),
+],
+),
+),
+),
+);
+
+// 2. LargePosterCard（.bento-stream 海报：圆角 14、居中标题 12.5 w800、压暗 0.96→0.6→透明）
+widget LargePosterCard = GestureDetector(
+onTap: event "openItem" { index: args.item.index },
+onLongPress: event "longPressItem" { index: args.item.index },
+child: Container(
+margin: [5.0, 0.0, 5.0, 10.0],
+decoration: {
+type: "box",
+color: 0xA5121624,
+borderRadius: [ { x: 14.0 } ],
+border: [ { color: 0x1FFFFFFF, width: 1.0 } ],
+boxShadow: [ { color: 0x59000000, blurRadius: 32.0, offset: { x: 0.0, y: 12.0 } } ], // 0 12px 32px rgba(0,0,0,0.35)
+},
+child: ClipRRect(
+borderRadius: [ { x: 14.0 } ],
+child: Stack(
+fit: "expand",
+children: [
+T4Image(url: args.item.pic),
+Container(
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: 0.0, y: -1.0 },
+end: { x: 0.0, y: 1.0 },
+colors: [0x00000000, 0x9905070B, 0xF505070B], // .bento-card-shade 96%/60%
+stops: [0.0, 0.4, 1.0],
+},
+},
+),
+Align(
+alignment: { x: 0.0, y: 1.0 },
+child: Padding(
+padding: [26.0, 8.0, 8.0, 8.0],
+child: Column(
+mainAxisSize: "min",
+crossAxisAlignment: "center",
+children: [
+Text(
+text: args.item.name,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xFFFFFFFF, fontSize: 12.5, fontWeight: "w800" }, // .bento-card-title
+),
+switch args.item.remarks {
+"": SizedBoxShrink(),
+default: Padding(
+padding: [0.0, 2.0, 0.0, 0.0],
+child: Text(
+text: args.item.remarks,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 11.0 }, // .wf-meta
+),
+),
+},
+],
+),
+),
+),
+],
+),
+),
+),
+);
+
+// 3. BannerCard（.layout-feed 通栏 16:9 海报：圆角 14、底部 12、标题 12.5）
+widget BannerCard = GestureDetector(
+onTap: event "openItem" { index: args.item.index },
+onLongPress: event "longPressItem" { index: args.item.index },
+child: Container(
+margin: [0.0, 0.0, 0.0, 12.0], // .layout-feed .bento-slate-poster margin-bottom:12px
+decoration: {
+type: "box",
+color: 0xA5121624,
+borderRadius: [ { x: 14.0 } ],
+border: [ { color: 0x1FFFFFFF, width: 1.0 } ],
+boxShadow: [ { color: 0x66000000, blurRadius: 20.0, offset: { x: 0.0, y: 8.0 } } ],
+},
+child: ClipRRect(
+borderRadius: [ { x: 14.0 } ],
+child: Stack(
+fit: "expand",
+children: [
+T4Image(url: args.item.pic),
+Container(
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: 0.0, y: -1.0 },
+end: { x: 0.0, y: 1.0 },
+colors: [0x00000000, 0x9905070B, 0xF505070B],
+stops: [0.0, 0.4, 1.0],
+},
+},
+),
+Align(
+alignment: { x: -1.0, y: 1.0 },
+child: Padding(
+padding: [26.0, 10.0, 10.0, 10.0],
+child: Column(
+mainAxisSize: "min",
+crossAxisAlignment: "start",
+children: [
+Text(
+text: args.item.name,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xFFFFFFFF, fontSize: 12.5, fontWeight: "w800" },
+),
+switch args.item.remarks {
+"": SizedBoxShrink(),
+default: Padding(
+padding: [0.0, 2.0, 0.0, 0.0],
+child: Text(
+text: args.item.remarks,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 11.0 },
+),
+),
+},
+],
+),
+),
+),
+],
+),
+),
+),
+);
+
+// 4. ListCard（.layout-list_img 列表：行高 78、缩略图 96 宽圆角 10、标题 13.5 左对齐）
+widget ListCard = GestureDetector(
+onTap: event "openItem" { index: args.item.index },
+onLongPress: event "longPressItem" { index: args.item.index },
+child: Container(
+height: 78.0,
+padding: [6.0, 10.0],
+margin: [0.0, 0.0, 0.0, 8.0], // .layout-list_img gap:8px
+decoration: {
+type: "box",
+color: 0xA5121624,
+borderRadius: [ { x: 14.0 } ],
+border: [ { color: 0x1FFFFFFF, width: 1.0 } ],
+},
+child: Row(
+children: [
+Container(
+width: 96.0,
+child: ClipRRect(
+borderRadius: [ { x: 10.0 } ],
+child: T4Image(url: args.item.pic),
+),
+),
+Expanded(
+child: Padding(
+padding: [0.0, 12.0],
+child: Column(
+mainAxisSize: "min",
+crossAxisAlignment: "start",
+children: [
+Text(
+text: args.item.name,
+maxLines: 2,
+overflow: "ellipsis",
+style: { color: 0xFFFFFFFF, fontSize: 13.5, fontWeight: "w800" }, // .layout-list_img .bento-card-title
+),
+switch args.item.remarks {
+"": SizedBoxShrink(),
+default: Padding(
+padding: [0.0, 2.0, 0.0, 0.0],
+child: Text(
+text: args.item.remarks,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 11.0 },
+),
+),
+},
+],
+),
+),
+),
+],
+),
+),
+);
+
+// 5. CompactCard（两列紧凑海报：3/4.4 比例、标题 12.5、圆角 14）
+widget CompactCard = GestureDetector(
+onTap: event "openItem" { index: args.item.index },
+onLongPress: event "longPressItem" { index: args.item.index },
+child: Container(
+margin: [5.0, 0.0, 5.0, 10.0],
+decoration: {
+type: "box",
+color: 0xA5121624,
+borderRadius: [ { x: 14.0 } ],
+border: [ { color: 0x1FFFFFFF, width: 1.0 } ],
+},
+child: ClipRRect(
+borderRadius: [ { x: 14.0 } ],
+child: Stack(
+fit: "expand",
+children: [
+T4Image(url: args.item.pic),
+Container(
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: 0.0, y: -1.0 },
+end: { x: 0.0, y: 1.0 },
+colors: [0x00000000, 0x9905070B, 0xF505070B],
+stops: [0.0, 0.4, 1.0],
+},
+},
+),
+Align(
+alignment: { x: -1.0, y: 1.0 },
+child: Padding(
+padding: [26.0, 8.0, 8.0, 8.0],
+child: Text(
+text: args.item.name,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xFFFFFFFF, fontSize: 12.5, fontWeight: "w800" },
+),
+),
+),
+],
+),
+),
+),
+);
+
+// 6. TextOnlyCard（纯文字条目：标题 13.5 + 备注 11，玻璃底圆角 14）
+widget TextOnlyCard = GestureDetector(
+onTap: event "openItem" { index: args.item.index },
+onLongPress: event "longPressItem" { index: args.item.index },
+child: Container(
+padding: [15.0, 9.0],
+margin: [0.0, 0.0, 0.0, 8.0],
+decoration: {
+type: "box",
+color: 0x0FFFFFFF, // rgba(255,255,255,0.06)
+borderRadius: [ { x: 14.0 } ],
+border: [ { color: 0x24FFFFFF, width: 1.0 } ],
+},
+child: Row(
+children: [
+Container(
+width: 45.0,
+child: Text(
+text: args.item.rankLabel,
+style: { color: 0xFF00F0FF, fontSize: 18.0, fontWeight: "w900" }, // 序号用 --accent-cyan
+),
+),
+Expanded(
+child: SingleChildScrollView(
+scrollDirection: "horizontal",
+child: Padding(
+padding: [10.0, 0.0],
+child: Text(
+text: args.item.name,
+maxLines: 1,
+style: { color: 0xFFFFFFFF, fontSize: 13.5, fontWeight: "w800" },
+),
+),
+),
+),
+switch args.item.remarks {
+"": SizedBoxShrink(),
+default: Text(
+text: args.item.remarks,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 11.0 },
+),
+},
+],
+),
+),
+);
+
+// 7. WideCollectionCard（合集宽卡：左侧竖版封面 + 标题/备注 + 右侧打开图标）
+widget WideCollectionCard = GestureDetector(
+onTap: event "openItem" { index: args.item.index },
+onLongPress: event "longPressItem" { index: args.item.index },
+child: Container(
+margin: [0.0, 0.0, 0.0, 12.0],
+decoration: {
+type: "box",
+color: 0xA5121624,
+borderRadius: [ { x: 14.0 } ],
+border: [ { color: 0x1FFFFFFF, width: 1.0 } ],
+boxShadow: [ { color: 0x59000000, blurRadius: 32.0, offset: { x: 0.0, y: 12.0 } } ],
+},
+child: ClipRRect(
+borderRadius: [ { x: 14.0 } ],
+child: Row(
+children: [
+AspectRatio(
+aspectRatio: 0.68, // 源海报比 3/4.4
+child: T4Image(url: args.item.pic),
+),
+Expanded(
+child: Padding(
+padding: [10.0],
+child: Column(
+mainAxisSize: "min",
+crossAxisAlignment: "start",
+children: [
+SingleChildScrollView(
+scrollDirection: "horizontal",
+child: Text(
+text: args.item.name,
+maxLines: 1,
+style: { color: 0xFFFFFFFF, fontSize: 12.5, fontWeight: "w800", height: 1.05 },
+),
+),
+switch args.item.remarks {
+"": SizedBoxShrink(),
+default: Padding(
+padding: [0.0, 5.0, 0.0, 0.0],
+child: Text(
+text: args.item.remarks,
+maxLines: 1,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 11.0 },
+),
+),
+},
+],
+),
+),
+),
+Padding(
+padding: [14.0],
+child: Icon(
+icon: data.home.icons.open,
+fontFamily: "MaterialIcons",
+size: 21.0,
+color: 0xFF00F0FF, // --accent-cyan
+),
+),
+],
+),
+),
+),
+);
+
+// --------------------- 卡片选择器 ---------------------
+widget ThemeItem = switch data.home.displayStyle {
+"grid": PosterCard(item: args.item),
+"largeGrid": LargePosterCard(item: args.item),
+"banner": BannerCard(item: args.item),
+"list": ListCard(item: args.item),
+"list2": CompactCard(item: args.item),
+"textList": TextOnlyCard(item: args.item),
+"card": WideCollectionCard(item: args.item),
+default: PosterCard(item: args.item),
+};
+
+// --------------------- 空状态 / 加载 ---------------------
+// 源：.loading-hull 文案 13 --text-sub、.plasma-ring-spin 转圈（#00F0FF 上 / #FF2A85 下）
+//     空态文案「当前频道暂无收录内容」（源 index 内联）
+widget EmptyState = switch data.home.loading {
+true: Center(
+child: Text(
+text: "正在加载…",
+style: { color: 0xA6FFFFFF, fontSize: 13.0, fontWeight: "w800" },
+),
+),
+false: switch data.home.errorMessage {
+"": Center(
+child: Text(
+text: "当前频道暂无收录内容",
+style: { color: 0xA6FFFFFF, fontSize: 13.0 },
+),
+),
+default: GestureDetector(
+onTap: event "refresh" {},
+child: Center(
+child: Text(
+text: data.home.errorMessage,
+maxLines: 2,
+overflow: "ellipsis",
+style: { color: 0xA6FFFFFF, fontSize: 12.0 },
+),
+),
+),
+},
+};
+
+// --------------------- 根布局 ---------------------
+// 源：body 底色 #05070B；玻璃主题底 #060914 + 极光径向（主题色只驱动强调色）
+widget root = Container(
+decoration: {
+type: "box",
+gradient: {
+type: "linear",
+begin: { x: -1.0, y: -1.0 },
+end: { x: 1.0, y: 1.0 },
+colors: [
+0xFF060914, // 玻璃主题底 #060914
+0xFF05070B, // body 底色 #05070B
+0xFF060914,
+],
+stops: [0.0, 0.5, 1.0],
+},
+},
+child: AnimationDefaults(
+duration: 500, // 源过渡 .5s cubic-bezier(.2,.8,.2,1)
+curve: "easeOutCubic",
+child: PeekStickyGrid(
+heroHeight: switch data.home.hasRecommend {
+true: switch data.home.gridColumns {
+3: 270.0,
+4: 280.0,
+5: 290.0,
+6: 300.0,
+default: 260.0, // 默认层叠卡 232 / 外框 260
+},
+false: 0.0,
+},
+pinnedHeight: data.home.stickyHeaderHeight,
+sectionHeight: 64.0,
+crossAxisCount: switch data.home.displayStyle {
+"grid": data.home.gridColumns,
+"largeGrid": data.home.largeGridColumns,
+"banner": 1,
+"list": 1,
+"list2": 1,
+"textList": 1,
+"card": 1,
+default: data.home.gridColumns,
+},
+childAspectRatio: switch data.home.displayStyle {
+"grid": 0.68, // 源海报比 3/4.4
+"largeGrid": 0.68,
+"banner": data.home.wideListRatio,
+"list": data.home.wideListRatio,
+"list2": 0.68,
+"textList": data.home.textListRatio,
+"card": data.home.wideListRatio,
+default: 0.68,
+},
+mainAxisSpacing: 10.0, // .wf-grid 行距 10px
+crossAxisSpacing: 12.0, // 两列卡片间距 12px
+horizontalPadding: 14.0, // .bento-feed-wrapper 左右 14
+bottomPadding: 96.0,
+hero: switch data.home.hasRecommend {
+true: PeekCarousel(
+autoPlay: true,
+style: "stack",
+showIndicators: true,
+interval: 3000, // 滚筒空闲自动左转 3s
+viewportFraction: 1.0,
+stackScale: 0.84,
+stackOpacity: 1.0,
+stackOffset: 0.24,
+stackRotation: 0.022,
+activeColor: 0xFF00F0FF, // 指示器 --accent-cyan
+inactiveColor: 0x29FFFFFF, // 未选中 rgba(255,255,255,0.16)
+children: [
+...for item in data.home.home.recommend:
+HeroPoster(item: item),
+],
+),
+false: SizedBoxShrink(),
+},
+pinnedHeader: CategoryHeader(),
+sectionHeader: RecommendToolbar(),
+empty: EmptyState(),
+children: [
+...for item in data.home.items:
+ThemeItem(item: item),
+],
+),
+),
+);

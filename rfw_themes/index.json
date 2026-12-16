@@ -1,0 +1,47 @@
+{
+  "name": "首页DIY",
+  "version": "2026-12-15",
+  "description": "影视首页 RFW 主题（.rfwtxt）合集：设置 → 主题与外观 / 主页页面 → 首页主题 → 导入主题，选择对应 .rfwtxt 文件即可。",
+  "themes": [
+    {
+      "name": "Emby-动态取色(优化版)",
+      "file": "Emby-动态取色(优化版).rfwtxt"
+    },
+    {
+      "name": "v223cj_tv",
+      "file": "v223cj_tv.rfwtxt"
+    },
+    {
+      "name": "五彩石",
+      "file": "五彩石.rfwtxt"
+    },
+    {
+      "name": "今日带薪休假-分类兜底主题轮换",
+      "file": "今日带薪休假-分类兜底主题轮换.rfwtxt"
+    },
+    {
+      "name": "柔和天蓝",
+      "file": "柔和天蓝.rfwtxt"
+    },
+    {
+      "name": "柔粉藕荷护眼",
+      "file": "柔粉藕荷护眼.rfwtxt"
+    },
+    {
+      "name": "深邃墨绿夜间护眼",
+      "file": "深邃墨绿夜间护眼.rfwtxt"
+    },
+    {
+      "name": "渐变暖杏护眼",
+      "file": "渐变暖杏护眼.rfwtxt"
+    },
+    {
+      "name": "灰雾青护眼",
+      "file": "灰雾青护眼.rfwtxt"
+    },
+    {
+      "name": "羊皮纸暖棕护眼",
+      "file": "羊皮纸暖棕护眼.rfwtxt"
+    }
+  ]
+}
