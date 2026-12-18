@@ -1,6 +1,10 @@
 {
   "sources": [
     {
+      "name": "东梨短剧",
+      "url": ".\\dongli(1).js"
+    },
+    {
       "name": "官方免费短剧",
       "url": ".\\hongguo.js"
     },
