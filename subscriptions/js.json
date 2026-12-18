@@ -1,6 +1,15 @@
 {
   "sites": [
     {
+      "key": "js_dongli1",
+      "name": "东梨短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguojs/dongli(1).js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
       "key": "js_hongguo",
       "name": "官方免费短剧",
       "type": 3,

@@ -1324,6 +1324,15 @@
       "quickSearch": 0
     },
     {
+      "key": "py_f3b8334719",
+      "name": "绿果短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/绿果短剧.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
       "key": "py_642667ad03",
       "name": "网盘",
       "type": 3,
