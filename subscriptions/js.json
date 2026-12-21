@@ -44,6 +44,15 @@
       "searchable": 1,
       "filterable": 1,
       "quickSearch": 0
+    },
+    {
+      "key": "js_xpg1",
+      "name": "小苹果影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguojs/xpg1.js",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
     }
   ]
 }
