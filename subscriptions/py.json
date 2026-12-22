@@ -1315,6 +1315,15 @@
       "quickSearch": 0
     },
     {
+      "key": "py_c94cf9c361",
+      "name": "瓜子影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguopy/瓜子视频.py",
+      "searchable": 1,
+      "filterable": 1,
+      "quickSearch": 0
+    },
+    {
       "key": "py_--",
       "name": "红果短剧",
       "type": 3,
