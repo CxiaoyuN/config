@@ -6,12 +6,12 @@
 var meta = {
   id: "xingya-dldj",
   name: "东梨短剧",
-  version: "1.0.2",
-  description: "东梨短剧（dlapp.xingya.com.cn）——短剧站源，精选/AI剧场/新剧/会员专区，会员剧集可直接播放。",
+  version: "1.0.3",
+  description: "东梨短剧（dlapp.xingya.com.cn）——短剧站源，精选/AI剧场/新剧/会员专区，会员剧集可直接播放，支持搜索。",
   author: "",
   type: "video",
   icon: "",
-  features: ["categories"]
+  features: ["categories", "search"]
 };
 
 var ENVIRONMENTS = [
@@ -251,11 +251,20 @@ async function ensureToken() {
   return await login();
 }
 
-async function api(path, params, retried) {
+async function api(path, params, retried, method, bodyObj) {
   var tk = await ensureToken();
   if (!tk) return {};
+  var m = method || "GET";
   var qs = "";
-  if (params) {
+  var opts = {
+    method: m,
+    headers: appHeaders(tk),
+    timeoutMs: 15000
+  };
+  if (m === "POST") {
+    opts.headers = Object.assign(opts.headers, { "Content-Type": "application/json; charset=utf-8" });
+    opts.body = JSON.stringify(bodyObj || {});
+  } else if (params) {
     var parts = [];
     for (var k in params) {
       if (Object.prototype.hasOwnProperty.call(params, k)) {
@@ -264,11 +273,7 @@ async function api(path, params, retried) {
     }
     if (parts.length) qs = "?" + parts.join("&");
   }
-  var res = await fetch(HOST + path + qs, {
-    method: "GET",
-    headers: appHeaders(tk),
-    timeoutMs: 15000
-  });
+  var res = await fetch(HOST + path + qs, opts);
   var data = {};
   try {
     data = JSON.parse(await res.text());
@@ -278,7 +283,7 @@ async function api(path, params, retried) {
   if (!retried && (data.code === "1040401" || data.code === "Unauthorized")) {
     token = "";
     await login();
-    return await api(path, params, true);
+    return await api(path, params, true, m, bodyObj);
   }
   return data;
 }
@@ -294,7 +299,11 @@ function pickVod(raw) {
     vod_content: String(t.introduction || t.descrip || ""),
     vod_remarks: total > 0 ? "全" + total + "集" : "",
     vod_episodes: total,
-    vod_category: t.theme ? (typeof t.theme === "string" ? t.theme : t.theme.join("·")) : "",
+    vod_category: (function () {
+      var c = t.theme || t.classes || "";
+      return typeof c === "string" ? c : c.join("·");
+    })(),
+    vod_score: t.score === undefined || t.score === null ? "" : String(t.score),
     vod_tag: Number(t.pay_type) === 1 ? "会员" : ""
   };
 }
@@ -302,6 +311,32 @@ function pickVod(raw) {
 // ---------------- spider ----------------
 async function init() {
   return true;
+}
+
+async function search(word, quick, page) {
+  var p = Number(page) || 1;
+  var text = String(word === undefined || word === null ? "" : word).trim();
+  if (!text) return { list: [], page: p, pagecount: p, limit: 20, total: 0 };
+  // App 搜索接口：POST v3/search {"text": 关键词}，一次返回全部命中，不支持翻页
+  var data = await api("v3/search", null, false, "POST", { text: text });
+  var th = (data && data.data && data.data.theater) || {};
+  var raw = p === 1 ? (th.search_data || []) : [];
+  var list = [];
+  var seen = {};
+  for (var i = 0; i < raw.length; i++) {
+    var v = pickVod(raw[i]);
+    if (v && !seen[v.vod_id]) {
+      seen[v.vod_id] = true;
+      list.push(v);
+    }
+  }
+  return {
+    list: list,
+    page: p,
+    pagecount: p,
+    limit: 20,
+    total: p === 1 ? list.length : 0
+  };
 }
 
 async function home() {
@@ -388,5 +423,5 @@ async function play(flag, id) {
   return { parse: 0, url: "", error: "NO_STREAM" };
 }
 
-var spider = { meta: meta, init: init, home: home, category: category, detail: detail, play: play };
+var spider = { meta: meta, init: init, home: home, category: category, detail: detail, play: play, search: search };
 if (typeof module !== "undefined" && module.exports) module.exports = spider;
