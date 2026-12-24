@@ -1,7 +1,7 @@
 var meta = {
   id: "hongguo-xianji",
   name: "红果显季",
-  version: "1.0.2",
+  version: "1.0.4",
   description: "红果短剧：真人剧 / 漫剧 / AI剧，多季按线路展开",
   author: "Aharou",
   type: "video",
@@ -15,14 +15,18 @@ var V5_API_BACKUP = "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/mu
 var V5_API_LEGACY = "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/";
 var REGISTER_API = "https://log.snssdk.com/service/2/device_register/";
 var WEB_UA = "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
-var MEDIA_UA = "com.phoenix.read/71332";
-var V5_UA = "com.phoenix.read/74532 (Linux; U; Android 16; zh_CN_#Hans; 25053RT47C; Build/BP2A;tt-ok/3.12.13.20)";
-var REGISTER_UA = "com.phoenix.read/73532 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3; Cronet/TTNetVersion:04657795 2026-01-23 QuicVersion:c67e9834 2025-09-08)";
+var MEDIA_UA = "com.phoenix.read/74732";
+var V5_UA = "com.phoenix.read/74732 (Linux; U; Android 16; zh_CN_#Hans; 25053RT47C; Build/BP2A;tt-ok/3.12.13.20)";
+var REGISTER_UA = "com.phoenix.read/74732 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3; Cronet/TTNetVersion:04657795 2026-01-23 QuicVersion:c67e9834 2025-09-08)";
 var MEDIA_REFERER = "https://novel.snssdk.com/";
 
 var V5_MAGIC = hexToBytes("2d4b4fca49750d433fb5ae2c226dcc56");
 var V5_LICENSE = "646637794";
-var V5_FIELD21 = 312;
+var V5_FIELD21 = 369;
+var V5_VERSION_NAME = "7.4.7.32";
+var V5_VERSION_CODE = "74732";
+var V5_PROCESS_STARTED = Date.now();
+var V5_DEVICE_TOKEN = "";
 var V5_SIGN_KEY = hexToBytes("b23c2a470a20d105dc3f8c4438f8272ed46d6c89ffdcdedd5108698d26e9489d");
 var V5_SBOX = hexToBytes("53290fe9e51f316f90f74a7e034d367784ab49237cd0135cdc632c322fd3be0e2624a417ecd9151a7ff64f60730a87f9445ec6ada2f865d22b696c4188f24c0df37b75510b939f6bc2fe6883e68bc8c722181ba0bdb08c9871b50c9a16b46eea8eed20ba4b8a14e0fcf1468dbbef05a93e5a9d7dcf06898635c1fd99f5de287a80c594daaab19b6279fbd75070cb52eb2555c456e39e7839853874e2f0013ac0b64742d8ca10e4b79c955de8b843ce4ed464a6a72ed508091c92e7b3eedd1e1dd12afac321618fa3d65f9167c982f43d66a53c6a1997585b346dbf9672ff37cdbc073b2dae11453304df00815476b2a13fccdb30b957a8acafe127400248591238922563e36406d37a24100b7902a028044e218453c2a399199c9d13dc40c55ba67e502273850ebdc1a2e2188b8f2d9e3cb909b8c46a2a9f4a6dd93007eafa65b7b3a881aa908cc74f0ad76bbbb58617c37012ca05a469fd44e62eecf1e4272ce860c0ae5eadf99b20d8f0234174006f3f110d7657d01645d4eff8f71471cbfe1cb2f52648727bf3c9de55153e031b4d61757db63dbf7782eeafe9018a8891362fb14759ac32bab03b349aeb5a377c5156be4c8dfbe13a684bda39cf836697c894545fe0f2491acea9fc6252f4ff1e0fe72bd2df6e67a7f635e5bcc6d1a5dd951d89960887a18eb40c785cdb1f80ed42299333ab98cdd67f316cd54346585dccd759fb722789b08807cc0fda293f7e5e1819bb0353517020b31d3d00374952bea2c421e862040a9ec892a05b266b7a0d0cc316f483b81af39715657ffe32ad8de0c13077646035236ee5363e5f900e9a7cf850a81cd9960b6df73317226f99eaa6fff15cec34acb98246639b918ab2851466a7cdfc4ad1b52c2ae95a58d3734e47ddd5b7560193f644ef9c408b7dee39b4d6aabf4de761e3252d4c7ba3843187745d55e6a5db05d42b45caed43c0c5d0b64bfa9d94a4a9d8f2f0e1a108dcfd288fd2bc1fc7bd675412138169cb09249875ba3b68cfb11180afae104fc9789571c6dfce02413886796ae21e3c488cc21b9f423a066c2eabf98e2fdeeb5776e4f5d09a515ba58cbbab3e37b09fd4f6d9244df80512e84cd7956be301cf64f1429d58577cc241f3a2c655144f81aaf95a4e108da894b38970561ae9002619fbbac91fa922ed202bfc62cb08e0de2a7f3631435f8b47c8a3c563b4db4071ce74c46da6fa696a9e282d1e825d663b93bfd56c48dce1884bb10fccea063929f746443fd830a4232e53da21a1f2d1bdfebc3a02c10a1b8ad31d04fd616590d272ac737e98eb33af60528716bee78ec0ee8699031177277d9cff32542c67caf5f44591681335ae0e178f3409a7803db83892dde5b9b7f0c750e24aef077badd678a09b850b84ec1597e4963cb5e675df1c0d6fb618496ecd76c35c798325590c2fb27a5e");
 var HASH_TABLE = [0xebb64faf, 0x07aadcc2, 0xcf3187bf, 0xe01138ff, 0x6d0bfcff, 0x5a30a3be, 0xb41ad638, 0x34180eb8, 0xf233eb6f, 0xb1a584cc, 0xccc30dc7, 0x47d1db51, 0xd55653de, 0x70a84fa1, 0x57473c12, 0xf76f0288, 0x2c077f0a, 0xda0dcad0, 0xfbb86f6c, 0xfdc4cf00, 0x688a020d, 0xe676c6a6, 0x8cd6338b, 0x1a3c8d0e, 0xcce8b06b, 0x6ad0ed0b, 0xa0522717, 0xdc71ac83, 0x2285db71, 0xd5b4dda6, 0x736f8650, 0x6560306c, 0x617ce2a6, 0xe423417e, 0x0a40e143, 0x544e4032, 0x88dffb2a, 0x716c1ae0, 0x4c467a88, 0x05b23bb3, 0xe1d0b866, 0xbaa3dcb8, 0xae3374d3, 0xc3381a50, 0x1702f75b, 0xfe6da368, 0xf0b4cf48, 0x4e0ffbb8, 0x72aad10d, 0x26c53a3d, 0xf2bce0f6, 0xb4557581, 0x4a257fdd, 0x8c3182a2, 0xab0b3b86, 0x3d5dfb14, 0x4f103634, 0xd37b52d7, 0x444eff16, 0xeb0a33d1, 0x6ca86f6e, 0x00284ba7, 0x08387cfa, 0x5fb37586];
@@ -619,6 +623,10 @@ function sint(value) {
 }
 
 function protoField(field, value, kind) {
+  if (kind === "float") {
+    // 设备信封中的 float 字段全为 0.0；直接输出 4 字节零避免依赖 DataView。
+    return concatBytes(varint((field << 3) | 5), new Uint8Array(4));
+  }
   if (value === null || value === undefined || value === "" || value === false || value === 0) {
     if (!(value instanceof Uint8Array) || value.length === 0) return new Uint8Array(0);
   }
@@ -732,28 +740,43 @@ function medusaV5(url, body, khronos, who) {
   var query = url.indexOf("?") >= 0 ? url.slice(url.indexOf("?") + 1) : "";
   var querySm3 = sm3(utf8Bytes(query));
   var f13 = hashF13(querySm3, bodyMd5, le32(khronos), khronos);
-  var version = who.version_name || "7.4.3.32";
-  var nonce = base64UrlNoPad(randomBytes(18));
-  var started = Date.now();
+  var version = who.version_name || V5_VERSION_NAME;
+  var flags = new Uint8Array(8);
+  if (!V5_DEVICE_TOKEN) V5_DEVICE_TOKEN = "A" + base64UrlNoPad(randomBytes(18));
+  var brand = who.device_brand || "Redmi";
+  var devType = who.device_type || "25053RT47C";
+  var envLaunch = 100 + Math.floor(Math.random() * 21);
+  var envPid = 10001 + Math.floor(Math.random() * 2000);
   var deviceInfo = proto([
     [1, 1, "sint32"], [2, 2, "sint32"], [3, "8662", "string"],
-    [4, who.device_id || "", "string"], [5, nonce, "string"], [6, "!noperm!", "string"],
-    [12, "Asia/Shanghai,8", "string"], [13, "zh_CN", "string"],
-    [22, who.os_version || "12", "string"], [25, started, "sint64"],
-    [30, who.device_type || "PGT-AN10", "string"], [31, "HONOR", "string"],
-    [32, who.device_type || "PGT-AN10", "string"], [34, "HONOR", "string"]
+    [4, who.device_id || "", "string"], [5, V5_DEVICE_TOKEN, "string"], [6, "!noperm!", "string"],
+    [7, -888888, "sint32"], [8, -888888, "sint32"], [9, 3, "sint32"], [10, -888888, "sint32"],
+    [11, "!notset!", "string"], [12, "Asia/Shanghai,8", "string"], [13, "zh_CN", "string"],
+    [14, 4, "sint32"], [16, 0, "float"], [17, 0, "float"], [18, 0, "float"],
+    [19, 0, "float"], [20, 0, "float"], [21, 0, "float"],
+    [22, who.os_version || "16", "string"], [23, 41, "sint32"], [24, 36, "sint32"],
+    [25, V5_PROCESS_STARTED, "sint64"], [26, V5_PROCESS_STARTED, "sint64"],
+    [27, V5_PROCESS_STARTED, "sint64"], [28, Date.now(), "sint64"], [29, -1, "sint32"],
+    [30, devType, "string"], [31, brand, "string"], [32, devType, "string"],
+    [33, devType, "string"], [34, brand, "string"], [35, brand, "string"], [36, brand, "string"],
+    [38, 31, "sint32"]
   ]);
   var env = proto([
-    [6, "v04.10.03.04-bugfix", "string"], [8, who.channel || "vivo_8662_64", "string"],
-    [12, deviceInfo, "message"], [14, version, "string"]
+    [1, envLaunch, "sint32"], [2, 247235599, "sint32"], [3, 247235596, "sint32"], [5, 7, "sint32"],
+    [6, "v04.10.03.04-bugfix", "string"], [7, envPid, "sint32"],
+    [8, who.channel || "update_64", "string"],
+    [12, deviceInfo, "message"],
+    [13, proto([[1, khronos, "sint64"], [2, -2, "sint32"], [4, 200, "sint32"]]), "message"],
+    [14, version, "string"]
   ]);
   var message = proto([
     [1, V5_MAGIC, "bytes"], [2, 5, "sint32"], [3, rndInt32(), "sint32"],
     [4, "8662", "string"], [5, who.device_id || "", "string"], [6, V5_LICENSE, "string"],
     [7, version, "string"], [8, "v04.10.03-ml-android", "string"],
-    [9, 0x040a0300, "sint32"], [10, new Uint8Array(8), "bytes"],
+    [9, 0x040a0300, "sint32"], [10, flags, "bytes"],
     [12, khronos, "sint64"], [13, f13, "bytes"], [14, querySm3.slice(0, 6), "bytes"],
-    [15, proto([[1, 1, "sint32"], [2, 1, "sint32"], [3, 1, "sint32"], [5, 1, "sint32"]]), "message"],
+    [15, proto([[1, 305, "sint32"], [2, 4, "sint32"], [3, 694367, "sint32"], [5, 1621072674, "sint32"]]), "message"],
+    [16, V5_DEVICE_TOKEN, "string"],
     [17, khronos, "sint64"], [20, "none", "string"], [21, V5_FIELD21, "sint32"],
     [23, env, "message"],
     [24, '{"cmr":16777216,"cmr2":16777216,"un_h":11,"vpn":0,"kd":0,"dyn":"","do":1,"tk":true}', "string"]
@@ -799,6 +822,7 @@ function signPlaybackV5(base, values, body, nowMs) {
     var url = base + "?" + query;
     var headers = {
       "x-khronos": String(ts),
+      "x-ss-req-ticket": String(ticket),
       "x-helios": heliosV5(ts, V5_LICENSE),
       "x-medusa": medusaV5(url, body, ts, values)
     };
@@ -1013,36 +1037,73 @@ function fetchDetail(sid) {
 
 var appDetailCache = {};
 
+function parseAppDetailVids(root) {
+  var data = root.data || root;
+  var vd = data.video_data || data.multi_video_detail || data.video_detail || data;
+  var list = vd.video_list || vd.item_list || vd.episode_list || data.video_list || [];
+  var vids = [];
+  for (var i = 0; i < list.length; i++) {
+    var row = list[i] || {};
+    var v = String(pick(row.vid, row.video_id, row.item_id, row.id, ""));
+    if (v && v !== "0") vids.push(v);
+  }
+  return { vid_list: vids, episode_cnt: Number(vd.episode_cnt || vids.length) || vids.length };
+}
+
+var APP_DETAIL_ENDPOINTS = [
+  "https://reading.snssdk.com/novel/player/multi_video_detail/preload/v1",
+  "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_detail/preload/v1",
+  "https://reading.snssdk.com/novel/player/video_detail/v1/"
+];
+
 function requestAppDetail(key, freshDevice) {
   if (freshDevice) deviceCache = null;
   return registerDevice().then(function (device) {
     var values = {
-      aid: "8662", app_name: "novelread", version_code: "74532", version_name: "7.4.5.32",
-      update_version_code: "74532", manifest_version_code: "74532", os: "android", ssmix: "a",
+      aid: "8662", app_name: "novelread", version_code: V5_VERSION_CODE, version_name: V5_VERSION_NAME,
+      update_version_code: V5_VERSION_CODE, manifest_version_code: V5_VERSION_CODE, os: "android", ssmix: "a",
       channel: "update_64", device_platform: "android", device_type: "25053RT47C",
       device_brand: "Redmi", os_version: "16", os_api: "36", ac: "wifi", language: "zh",
-      host_abi: "arm64-v8a", iid: device.install_id, device_id: device.device_id
+      host_abi: "arm64-v8a", iid: device.install_id, device_id: device.device_id,
+      cdid: uuid()
     };
-    var body = JSON.stringify({ series_id: key });
-    var signed = signPlaybackV5("https://reading.snssdk.com/novel/player/video_detail/v1/", values, utf8Bytes(body), Date.now());
-    var headers = { "User-Agent": V5_UA, "Accept": "application/json", "Content-Type": "application/json; charset=utf-8" };
-    for (var name in signed.headers) if (Object.prototype.hasOwnProperty.call(signed.headers, name)) headers[name] = signed.headers[name];
-    return fetch(signed.url, { method: "POST", headers: headers, body: body, timeoutMs: 20000 }).then(function (response) {
-      return response.text().then(function (text) {
-        if (response.status !== 200 || !text) throw new Error("EMPTY_RESPONSE");
-        var root = safeJsonParse(text) || {};
-        var vd = (root.data || {}).video_data || {};
-        var list = vd.video_list || [];
-        var vids = [];
-        for (var i = 0; i < list.length; i++) {
-          var v = String(pick(list[i] && list[i].vid, list[i] && list[i].video_id, ""));
-          if (v) vids.push(v);
-        }
-        if (!vids.length) throw new Error("EMPTY_VIDEOS");
-        var out = { vid_list: vids, episode_cnt: Number(vd.episode_cnt || vids.length) || vids.length };
-        appDetailCache[key] = { data: out, time: Date.now() };
-        return out;
-      });
+    var payload = {
+      biz_param: {
+        detail_page_version: 0, device_level: 2, disable_digg_stat: false,
+        disable_video_relate_book: false, need_all_video_definition: true, need_mp4_align: false,
+        use_os_player: false, use_server_dns: false, video_platform: 1024
+      },
+      dr_scene: "preload",
+      series_id: key
+    };
+    var bodyText = JSON.stringify(payload);
+    var body = utf8Bytes(bodyText);
+    var chain = Promise.resolve(null);
+    for (var ep = 0; ep < APP_DETAIL_ENDPOINTS.length; ep++) {
+      (function (base) {
+        chain = chain.then(function (found) {
+          if (found) return found;
+          var signed = signPlaybackV5(base, values, body, Date.now());
+          var headers = {
+            "User-Agent": V5_UA, "Accept": "application/json",
+            "Content-Type": "application/json; charset=utf-8"
+          };
+          for (var name in signed.headers) if (Object.prototype.hasOwnProperty.call(signed.headers, name)) headers[name] = signed.headers[name];
+          return fetch(signed.url, { method: "POST", headers: headers, body: bodyText, timeoutMs: 20000 }).then(function (response) {
+            return response.text().then(function (text) {
+              if (response.status !== 200 || !text) throw new Error("EMPTY_RESPONSE");
+              var out = parseAppDetailVids(safeJsonParse(text) || {});
+              if (!out.vid_list.length) throw new Error("EMPTY_VIDEOS");
+              appDetailCache[key] = { data: out, time: Date.now() };
+              return out;
+            });
+          });
+        }).catch(function () { return null; });
+      })(APP_DETAIL_ENDPOINTS[ep]);
+    }
+    return chain.then(function (found) {
+      if (!found) throw new Error("EMPTY_RESPONSE");
+      return found;
     });
   });
 }
@@ -1063,6 +1124,47 @@ function fetchAppDetail(sid) {
   }
   return chain.then(function (found) {
     return found || (cached ? cached.data : { vid_list: [], episode_cnt: 0 });
+  });
+}
+
+// 2026-12 起网页端 vid_list 改为 v1_xxxx 形态，不再只是纯数字。
+function validVid(value) {
+  var text = String(value == null ? "" : value).trim();
+  return /^\d+$/.test(text) || /^v\d+_[A-Za-z0-9_-]+$/.test(text);
+}
+
+// V5 App 签名接口被网关丢弃后，网页端 fallback-play-info 可返回未加密 MP4 直链。
+var webPlayCache = {};
+
+function fetchWebFallback(vid) {
+  var key = String(vid || "");
+  var cached = webPlayCache[key];
+  if (cached && cached.expire > Date.now()) return Promise.resolve(cached.url);
+  var body = JSON.stringify({ item_id: key, force_refresh: false });
+  return fetch(SITE + "/api/video/protected/fallback-play-info", {
+    method: "POST",
+    headers: {
+      "User-Agent": WEB_UA,
+      "Referer": SITE + "/",
+      "Accept": "application/json, text/plain, */*",
+      "Content-Type": "application/json"
+    },
+    body: body,
+    timeoutMs: 15000
+  }).then(function (response) {
+    return response.text().then(function (text) {
+      if (response.status < 200 || response.status >= 300) {
+        throw new Error("FALLBACK_HTTP_" + response.status);
+      }
+      var data = safeJsonParse(text) || {};
+      var url = String(pick(data.main_url, ""));
+      if (!/^https?:\/\//i.test(url)) throw new Error("FALLBACK_EMPTY");
+      var expire = Number(data.url_expire || 0) * 1000;
+      if (expire > Date.now() + 60000) {
+        webPlayCache[key] = { url: url, expire: expire - 60000 };
+      }
+      return url;
+    });
   });
 }
 
@@ -1120,8 +1222,8 @@ function randomDigits(size) {
 function registerDevice() {
   if (deviceCache) return Promise.resolve(deviceCache);
   var header = {
-    display_name: "红果免费短剧", aid: 8662, app_version: "7.3.5.32", version_code: 73532,
-    manifest_version_code: 73532, update_version_code: 73532, channel: "update_64",
+    display_name: "红果免费短剧", aid: 8662, app_version: V5_VERSION_NAME, version_code: 74732,
+    manifest_version_code: 74732, update_version_code: 74732, channel: "update_64",
     package: "com.phoenix.read", app_language: "zh", os: "Android", os_version: "16", os_api: 36,
     device_model: "25053RT47C", device_brand: "Redmi", device_manufacturer: "Xiaomi",
     cpu_abi: "arm64-v8a", density_dpi: 520, display_density: "xxhdpi", resolution: "2772x1280",
@@ -1174,13 +1276,15 @@ function requestV5Model(key, base, body, freshDevice) {
   if (freshDevice) deviceCache = null;
   return registerDevice().then(function (device) {
     var values = {
-      aid: "8662", app_name: "novelread", version_code: "74532", version_name: "7.4.5.32",
-      update_version_code: "74532", manifest_version_code: "74532", os: "android", ssmix: "a",
+      aid: "8662", app_name: "novelread", version_code: V5_VERSION_CODE, version_name: V5_VERSION_NAME,
+      update_version_code: V5_VERSION_CODE, manifest_version_code: V5_VERSION_CODE, os: "android", ssmix: "a",
       channel: "update_64", device_platform: "android", device_type: "25053RT47C",
       device_brand: "Redmi", os_version: "16", os_api: "36", ac: "wifi", language: "zh",
-      host_abi: "arm64-v8a", iid: device.install_id, device_id: device.device_id
+      host_abi: "arm64-v8a", iid: device.install_id, device_id: device.device_id,
+      cdid: uuid()
     };
-    var signed = signPlaybackV5(base, values, utf8Bytes(body), Date.now());
+    var bodyBytes = utf8Bytes(body);
+    var signed = signPlaybackV5(base, values, bodyBytes, Date.now());
     var headers = { "User-Agent": V5_UA, "Accept": "application/json" };
     for (var name in signed.headers) if (Object.prototype.hasOwnProperty.call(signed.headers, name)) headers[name] = signed.headers[name];
     return fetch(signed.url, { method: "POST", headers: headers, body: body, timeoutMs: 25000 }).then(function (response) {
@@ -1539,7 +1643,7 @@ async function detail(id) {
     return { list: [] };
   }
   var appDetail = await fetchAppDetail(sid);
-  var vids = (appDetail.vid_list && appDetail.vid_list.length ? appDetail.vid_list : (sd.vid_list || [])).map(function (value) { return String(value); }).filter(function (value) { return /^\d+$/.test(value); });
+  var vids = (appDetail.vid_list && appDetail.vid_list.length ? appDetail.vid_list : (sd.vid_list || [])).map(function (value) { return String(value); }).filter(validVid);
   for (var vi = 0; vi < vids.length; vi++) vidSeries[vids[vi]] = sid;
   var seasons = await discoverSeasons(sid, sd);
   var lines = [];
@@ -1555,7 +1659,7 @@ async function detail(id) {
       var one = ordered[k];
       var other = one.sd || {};
       var seasonApp = seasonDetails[k] || { vid_list: [] };
-      var evids = (seasonApp.vid_list && seasonApp.vid_list.length ? seasonApp.vid_list : (other.vid_list || [])).map(function (value) { return String(value); }).filter(function (value) { return /^\d+$/.test(value); });
+      var evids = (seasonApp.vid_list && seasonApp.vid_list.length ? seasonApp.vid_list : (other.vid_list || [])).map(function (value) { return String(value); }).filter(validVid);
       for (var si = 0; si < evids.length; si++) vidSeries[evids[si]] = String(other.series_id || sid);
       if (!evids.length) continue;
       var token = evids.join(",");
@@ -1574,6 +1678,14 @@ async function detail(id) {
     var built = episodeLines(vids, names);
     lines = built.lines;
     segments = built.segments;
+  }
+  // 网页端开放的前几集是未加密 MP4，作为不支持 CENC 解密的播放器的兜底线路。
+  var webVids = (sd.vid_list || []).map(function (v) { return String(v); }).filter(validVid);
+  if (webVids.length && lines.indexOf("网页试看") < 0) {
+    var webEps = [];
+    for (var wi = 0; wi < webVids.length; wi++) webEps.push("第" + (wi + 1) + "集$" + webVids[wi]);
+    lines.push("网页试看");
+    segments.push(webEps.join("#"));
   }
   var actors = [];
   var celebs = sd.celebrities || [];
@@ -1603,7 +1715,7 @@ async function detail(id) {
       vod_director: "",
       vod_actor: actors.join(","),
       vod_content: String(sd.series_intro || ""),
-      vod_remarks: vids.length ? "全" + vids.length + "集" : String(sd.episode_right_text || ""),
+      vod_remarks: sd.episode_cnt ? "全" + sd.episode_cnt + "集" : (vids.length ? "全" + vids.length + "集" : String(sd.episode_right_text || "")),
       vod_play_from: lines.join("$$$"),
       vod_play_url: segments.join("$$$"),
       cast: cast
@@ -1614,11 +1726,12 @@ async function detail(id) {
 // 弹幕接口用的设备参数，与 video_detail / video_model 同一套签名。
 function v5Values(device) {
   return {
-    aid: "8662", app_name: "novelread", version_code: "74532", version_name: "7.4.5.32",
-    update_version_code: "74532", manifest_version_code: "74532", os: "android", ssmix: "a",
+    aid: "8662", app_name: "novelread", version_code: V5_VERSION_CODE, version_name: V5_VERSION_NAME,
+    update_version_code: V5_VERSION_CODE, manifest_version_code: V5_VERSION_CODE, os: "android", ssmix: "a",
     channel: "update_64", device_platform: "android", device_type: "25053RT47C",
     device_brand: "Redmi", os_version: "16", os_api: "36", ac: "wifi", language: "zh",
-    host_abi: "arm64-v8a", iid: device.install_id, device_id: device.device_id
+    host_abi: "arm64-v8a", iid: device.install_id, device_id: device.device_id,
+    cdid: uuid()
   };
 }
 
@@ -1866,13 +1979,17 @@ function person(id) {
 async function play(flag, id, flags) {
   var target = String(id || "").replace(/^hongguo:/, "");
   var vid = "";
-  var match = /\/player\/([^/?#]+)\/(\d+)/.exec(target);
+  var match = /\/player\/([^/?#]+)\/([A-Za-z0-9_-]+)/.exec(target);
   if (match) vid = match[2];
+  if (!vid) {
+    var token = target.match(/v\d+_[A-Za-z0-9_-]+/);
+    if (token) vid = token[0];
+  }
   if (!vid) {
     var digits = target.match(/\d{10,}/g);
     if (digits && digits.length) vid = digits[digits.length - 1];
   }
-  if (!/^\d+$/.test(vid)) return { parse: 0, url: "", header: {}, error: "MISSING_EPISODE" };
+  if (!validVid(vid)) return { parse: 0, url: "", header: {}, error: "MISSING_EPISODE" };
   var quality = qualityOfFlag(flag);
   var seriesId = "";
   if (Array.isArray(flags)) {
@@ -1885,11 +2002,38 @@ async function play(flag, id, flags) {
     }
   }
   if (!seriesId) seriesId = vidSeries[vid] || "";
+  var danmakuId = seriesId ? "hongguo:" + seriesId + ":" + vid : "";
+  // 新版 v1_ 形态的 vid 不再走失效的 V5 签名接口，直接用网页降级接口取未加密 MP4。
+  if (!/^\d+$/.test(vid)) {
+    try {
+      var webUrl = await fetchWebFallback(vid);
+      return {
+        parse: 0,
+        url: webUrl,
+        header: { "User-Agent": WEB_UA, "Referer": SITE + "/" },
+        episodeId: vid,
+        danmakuId: danmakuId
+      };
+    } catch (webError) {
+      return { parse: 0, url: "", header: {}, error: webError.message || "NO_STREAM" };
+    }
+  }
   var model;
   try {
     model = await fetchV5Model(vid);
   } catch (error) {
-    return { parse: 0, url: "", header: {}, error: error.message || "NO_STREAM" };
+    try {
+      var fallbackUrl = await fetchWebFallback(vid);
+      return {
+        parse: 0,
+        url: fallbackUrl,
+        header: { "User-Agent": WEB_UA, "Referer": SITE + "/" },
+        episodeId: vid,
+        danmakuId: danmakuId
+      };
+    } catch (ignore) {
+      return { parse: 0, url: "", header: {}, error: error.message || "NO_STREAM" };
+    }
   }
   var variants = collectVariants(model);
   if (!variants.length) return { parse: 0, url: "", header: {}, error: "NO_VARIANTS" };
@@ -1900,7 +2044,7 @@ async function play(flag, id, flags) {
     header: { "User-Agent": MEDIA_UA, "Referer": MEDIA_REFERER },
     decryptionKey: chosen.key || "",
     episodeId: vid,
-    danmakuId: seriesId ? "hongguo:" + seriesId + ":" + vid : ""
+    danmakuId: danmakuId
   };
 }
 
