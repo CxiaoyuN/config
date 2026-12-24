@@ -1,7 +1,7 @@
 var meta = {
   id: "hongguo-xianji",
   name: "红果显季",
-  version: "1.0.1",
+  version: "1.0.2",
   description: "红果短剧：真人剧 / 漫剧 / AI剧，多季按线路展开",
   author: "Aharou",
   type: "video",
@@ -10,7 +10,9 @@ var meta = {
 };
 
 var SITE = "https://hongguoduanju.com";
-var V5_API = "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/";
+var V5_API = "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1/";
+var V5_API_BACKUP = "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/preload/v1/";
+var V5_API_LEGACY = "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/";
 var REGISTER_API = "https://log.snssdk.com/service/2/device_register/";
 var WEB_UA = "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 var MEDIA_UA = "com.phoenix.read/71332";
@@ -1011,11 +1013,8 @@ function fetchDetail(sid) {
 
 var appDetailCache = {};
 
-function fetchAppDetail(sid) {
-  var key = String(sid || "");
-  if (!/^\d{5,}$/.test(key)) return Promise.resolve({ vid_list: [], episode_cnt: 0 });
-  var cached = appDetailCache[key];
-  if (cached && Date.now() - cached.time < 15 * 60 * 1000) return Promise.resolve(cached.data);
+function requestAppDetail(key, freshDevice) {
+  if (freshDevice) deviceCache = null;
   return registerDevice().then(function (device) {
     var values = {
       aid: "8662", app_name: "novelread", version_code: "74532", version_name: "7.4.5.32",
@@ -1039,12 +1038,32 @@ function fetchAppDetail(sid) {
           var v = String(pick(list[i] && list[i].vid, list[i] && list[i].video_id, ""));
           if (v) vids.push(v);
         }
+        if (!vids.length) throw new Error("EMPTY_VIDEOS");
         var out = { vid_list: vids, episode_cnt: Number(vd.episode_cnt || vids.length) || vids.length };
-        if (vids.length) appDetailCache[key] = { data: out, time: Date.now() };
+        appDetailCache[key] = { data: out, time: Date.now() };
         return out;
       });
     });
-  }).catch(function () { return cached ? cached.data : { vid_list: [], episode_cnt: 0 }; });
+  });
+}
+
+function fetchAppDetail(sid) {
+  var key = String(sid || "");
+  if (!/^\d{5,}$/.test(key)) return Promise.resolve({ vid_list: [], episode_cnt: 0 });
+  var cached = appDetailCache[key];
+  if (cached && Date.now() - cached.time < 15 * 60 * 1000) return Promise.resolve(cached.data);
+  var chain = Promise.resolve(null);
+  for (var attempt = 0; attempt < 3; attempt++) {
+    (function (fresh) {
+      chain = chain.then(function (found) {
+        if (found) return found;
+        return requestAppDetail(key, fresh).catch(function () { return null; });
+      });
+    })(attempt > 0);
+  }
+  return chain.then(function (found) {
+    return found || (cached ? cached.data : { vid_list: [], episode_cnt: 0 });
+  });
 }
 
 function fetchCategory(route, cat, page) {
@@ -1135,10 +1154,24 @@ function registerDevice() {
   });
 }
 
-function fetchV5Model(vid) {
-  var key = String(vid);
-  var cached = modelCache[key];
-  if (cached && cached.expire > Date.now()) return Promise.resolve(cached.model);
+function v5ModelBody(key, preload) {
+  var biz = {
+    detail_page_version: 0,
+    device_level: preload ? 2 : 1,
+    disable_digg_stat: false,
+    disable_video_relate_book: true,
+    dr_scene: preload ? "preload" : "player",
+    need_all_video_definition: true,
+    need_mp4_align: false,
+    use_os_player: false,
+    use_server_dns: false,
+    video_platform: 1024
+  };
+  return JSON.stringify({ biz_param: biz, mixed_video_id_map: { "1004": [key] }, video_id: key });
+}
+
+function requestV5Model(key, base, body, freshDevice) {
+  if (freshDevice) deviceCache = null;
   return registerDevice().then(function (device) {
     var values = {
       aid: "8662", app_name: "novelread", version_code: "74532", version_name: "7.4.5.32",
@@ -1147,14 +1180,7 @@ function fetchV5Model(vid) {
       device_brand: "Redmi", os_version: "16", os_api: "36", ac: "wifi", language: "zh",
       host_abi: "arm64-v8a", iid: device.install_id, device_id: device.device_id
     };
-    var biz = {
-      detail_page_version: 0, device_level: 1, disable_digg_stat: false,
-      disable_video_relate_book: true, dr_scene: "player", need_all_video_definition: true,
-      need_mp4_align: false, use_os_player: false, use_server_dns: false, video_platform: 1024
-    };
-    var payload = { biz_param: biz, mixed_video_id_map: { "1004": [key] }, video_id: key };
-    var body = JSON.stringify(payload);
-    var signed = signPlaybackV5(V5_API, values, utf8Bytes(body), Date.now());
+    var signed = signPlaybackV5(base, values, utf8Bytes(body), Date.now());
     var headers = { "User-Agent": V5_UA, "Accept": "application/json" };
     for (var name in signed.headers) if (Object.prototype.hasOwnProperty.call(signed.headers, name)) headers[name] = signed.headers[name];
     return fetch(signed.url, { method: "POST", headers: headers, body: body, timeoutMs: 25000 }).then(function (response) {
@@ -1176,13 +1202,39 @@ function fetchV5Model(vid) {
         var model = entry && entry.video_model ? entry.video_model : data.video_model;
         if (typeof model === "string") model = safeJsonParse(model);
         if (!model) throw new Error("EMPTY_MODEL");
-        var expire = Number(data.expire_time) || 0;
+        var expire = Number((entry || {}).expire_time || data.expire_time) || 0;
         if (expire > 1000000000 && expire < 1000000000000) expire *= 1000;
-        modelCache[key] = { model: model, expire: Math.min(expire || Date.now() + 300000, Date.now() + 300000) };
-        return model;
+        return { model: model, expire: expire };
       });
     });
-  }).catch(function () {
+  });
+}
+
+function fetchV5Model(vid) {
+  var key = String(vid);
+  var cached = modelCache[key];
+  if (cached && cached.expire > Date.now()) return Promise.resolve(cached.model);
+  // 2026-11 起红果播放模型改用 preload 画像；空包时更换匿名设备逐通道回退。
+  var attempts = [
+    { base: V5_API, body: v5ModelBody(key, true), fresh: false },
+    { base: V5_API, body: v5ModelBody(key, true), fresh: true },
+    { base: V5_API_BACKUP, body: v5ModelBody(key, true), fresh: true },
+    { base: V5_API_LEGACY, body: v5ModelBody(key, false), fresh: true }
+  ];
+  var chain = Promise.resolve(null);
+  for (var i = 0; i < attempts.length; i++) {
+    (function (attempt) {
+      chain = chain.then(function (found) {
+        if (found) return found;
+        return requestV5Model(key, attempt.base, attempt.body, attempt.fresh).catch(function () { return null; });
+      });
+    })(attempts[i]);
+  }
+  return chain.then(function (found) {
+    if (found) {
+      modelCache[key] = { model: found.model, expire: Math.min(found.expire || Date.now() + 300000, Date.now() + 300000) };
+      return found.model;
+    }
     if (cached) return cached.model;
     throw new Error("NO_STREAM");
   });
