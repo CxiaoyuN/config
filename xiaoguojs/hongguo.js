@@ -7,7 +7,7 @@
 const meta = {
   id: "hongguo",
   name: "官方免费短剧",
-  version: "1.1.0-dev.26",
+  version: "1.1.0-dev.27",
   description: "官方首发短剧源，包含海量都市爽文、战神回归、现代甜宠等优质短剧",
   author: "社区开发者",
   type: "video",
@@ -296,6 +296,12 @@ function signGorgon(rawQuery, bodyStr, nowMs) {
 }
 
 // 官方 App API 获取短剧详情及分集列表
+function canRotateAppGuest() {
+  return !globalThis.__hongguoAccountActive &&
+    typeof HongguoApp !== 'undefined' &&
+    typeof HongguoApp.resetGuestSession === 'function';
+}
+
 async function fetchAppDetail(seriesId) {
   const id = String(seriesId || '');
   if (!/^\d{10,}$/.test(id)) return null;
@@ -303,7 +309,24 @@ async function fetchAppDetail(seriesId) {
   const cached = detailCache.get(id) || globalThis.__hongguoFeedDetails?.get(id);
   if (cached && Date.now() - cached.updated < 15 * 60 * 1000 &&
       Array.isArray(cached.data?.video_list) && cached.data.video_list.length >= Number(cached.data.episode_cnt || 1)) return cached.data;
-  const data = await HongguoApp.fetchAppDetailRaw(id);
+  let data = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      data = await HongguoApp.fetchAppDetailRaw(id);
+    } catch (error) {
+      if (attempt < 2 && canRotateAppGuest() && error?.code !== 'CANCELLED') {
+        HongguoApp.resetGuestSession();
+        continue;
+      }
+      throw error;
+    }
+    if (data && Array.isArray(data.video_list) && data.video_list.length) break;
+    if (attempt < 2 && canRotateAppGuest()) {
+      HongguoApp.resetGuestSession();
+      continue;
+    }
+    break;
+  }
   if (!data || !Array.isArray(data.video_list) || !data.video_list.length) {
     throw Object.assign(new Error('官方接口暂未返回可用分集，请重试'), { code: 'MISSING_EPISODE' });
   }
@@ -653,9 +676,14 @@ async function person(id) {
   const cached = celebrityCache[cid];
   if (cached && Date.now() - cached.updated < 15 * 60 * 1000) return cached.data;
 
-  const home = await fetchCelebrityJson("reading/user/celebrity/homepage/v1/", {
-    encrypted_celebrity_id: cid
-  });
+  const [home, worksData] = await Promise.all([
+    fetchCelebrityJson("reading/user/celebrity/homepage/v1/", {
+      encrypted_celebrity_id: cid
+    }),
+    fetchCelebrityJson("reading/user/celebrity/works/v1/", {
+      encrypted_celebrity_ids: cid, offset: "0", count: "200", req_scene: "0"
+    }).catch(function () { return {}; })
+  ]);
   const info = home.celebrity_info || {};
   const actor = castFrom({
     celebrity_id: cid,
@@ -666,9 +694,6 @@ async function person(id) {
   if (!actor) return empty;
 
   const related = castRows(info.related_celebrities);
-  const worksData = await fetchCelebrityJson("reading/user/celebrity/works/v1/", {
-    encrypted_celebrity_ids: cid, offset: "0", count: "200", req_scene: "0"
-  });
   const bucket = (worksData.works || {})[cid] || {};
   const works = [];
   const seen = {};
@@ -878,7 +903,10 @@ async function detail(id) {
   let cast = [];
 
   // 1. 优先调用官方 App API 获取权威分集数据与精准 vid
-  const appData = await fetchAppDetail(cleanId);
+  let appData = null;
+  try {
+    appData = await fetchAppDetail(cleanId);
+  } catch (_) {}
   if (appData) {
     title = cleanText(appData.series_title || appData.series_name || appData.title);
     cover = cleanCoverUrl(appData.series_cover || appData.cover || "");
@@ -2478,7 +2506,8 @@ Public License instead of this License.  But first, please read
     }
     let lastCode = 'NO_STREAM';
     let mediaFailure = 'MEDIA_REJECTED';
-    for (let attempt = 0; attempt < 2 && !globalThis.__hongguoCancelled && Date.now() < deadline; attempt++) {
+    let guestRotations = 0;
+    for (let attempt = 0; attempt < 3 && !globalThis.__hongguoCancelled && Date.now() < deadline; attempt++) {
       try {
         const model = await HongguoApp.fetchAppPlayUrl(vid, { deadline, refreshModel: attempt > 0 || Boolean(avoidedUrl), includeFallback: lastCode === 'MEDIA_REJECTED' });
         const variants = model.variants || [model];
@@ -2508,6 +2537,12 @@ Public License instead of this License.  But first, please read
         lastCode = 'MEDIA_REJECTED';
       } catch (error) {
         lastCode = error.code || 'MODEL_FAILED';
+        if (['EMPTY_RESPONSE', 'MISSING_MODEL', 'INVALID_RESPONSE', 'RESPONSE_NOT_UTF8'].includes(lastCode) &&
+            guestRotations < 2 && canRotateAppGuest()) {
+          guestRotations++;
+          try { HongguoApp.resetGuestSession(); } catch (_) {}
+          continue;
+        }
         if (error.routesExhausted || ['BUSINESS_REJECTED', 'SECURITY_BLOCKED', 'MISSING_MODEL', 'EMPTY_RESPONSE', 'RESPONSE_NOT_UTF8', 'HTTP_403', 'HTTP_429'].includes(lastCode)) break;
       }
     }
@@ -2687,12 +2722,13 @@ spider.danmaku = function (id, startMs, durationMs) {
     return result;
   }
 
-  async function paged(key, rawPage, first) {
+  async function paged(key, rawPage, first, force) {
     const page = Math.max(1, number(rawPage));
     let state = states.get(key);
     if (page === 1) {
-      // 首页短时间内复用：避免反复刷新清空分页游标，导致下一页加载异常。
-      if (state && Date.now() - state.updated < 60 * 1000 && state.pages.has(1)) {
+      // 首页短时间内复用：避免后台轮询反复重建分页游标；用户手动刷新带 force 时跳
+      // 过缓存，重新拉首页，避免「点刷新没反应」。
+      if (!force && state && Date.now() - state.updated < 60 * 1000 && state.pages.has(1)) {
         return state.pages.get(1);
       }
       state = { pages: new Map(), cursors: new Map(), updated: Date.now() };
@@ -2734,8 +2770,8 @@ spider.danmaku = function (id, startMs, durationMs) {
 
   let cachedDiscoveryTab = null;
   let cachedDiscoveryTabTime = 0;
-  async function discoveryTab() {
-    if (cachedDiscoveryTab && Date.now() - cachedDiscoveryTabTime < 30 * 60 * 1000) {
+  async function discoveryTab(force) {
+    if (!force && cachedDiscoveryTab && Date.now() - cachedDiscoveryTabTime < 30 * 60 * 1000) {
       return cachedDiscoveryTab;
     }
     const response = await api('/reading/bookapi/bookmall/tab/v', { tab_type: 8, tab_index: 0, offset: 0 });
@@ -2773,8 +2809,9 @@ spider.danmaku = function (id, startMs, durationMs) {
       if (typeof legacyCategory === 'function') return legacyCategory(tid, page, filter, extend);
       throw failure('分类已更新，请重新选择分类', 'INVALID_CATEGORY');
     }
+    const force = Boolean(extend && extend.force);
     return await paged('discover:' + genre, page, async () => {
-      const { cell, choices, sessionId, nextOffset } = await discoveryTab();
+      const { cell, choices, sessionId, nextOffset } = await discoveryTab(force);
       const category = genre === 'all' ? '短剧' : text(choices.find(item => item.selector_item_id === genre).show_name);
       const params = {
         cell_id: text(cell.cell_id_str), tab_type: 8, selected_items: genre,
@@ -2793,7 +2830,7 @@ spider.danmaku = function (id, startMs, durationMs) {
         ...params, unlimited_selector_change_type: 2, change_type: 1, offset: 0, limit: 40
       });
       return { cell: response.data?.cell_view, data: response.data || {}, params, category, minimum };
-    });
+    }, force);
   };
 
   spider.suggestions = async function (word) {
@@ -2861,7 +2898,7 @@ spider.danmaku = function (id, startMs, durationMs) {
     });
   };
 
-  spider.recommendations = async function (genre, page) {
+  spider.recommendations = async function (genre, page, force) {
     const pg = Math.max(1, number(page));
     const key = text(genre);
     // AI 剧用专门的热度榜。
@@ -2882,8 +2919,22 @@ spider.danmaku = function (id, startMs, durationMs) {
       const tab = response.data?.tab_item?.find(item => number(item.tab_type) === tabType);
       if (!tab) throw failure('官方接口未返回此推荐分类，请重试', 'INVALID_RESPONSE');
       const cell = container(tab.cell_data);
-      return { cell, params: { tab_type: tabType } };
-    });
+      if (!cell) throw failure('官方接口未返回剧集列表，请重试', 'INVALID_RESPONSE');
+      // 翻页游标在 tab 上而不是 cell 上：不带上 next_offset / session_id 时
+      // savePage 会认为没有下一页，首页只出接口第一屏的 5 部、刷新也翻不动。
+      const count = videos([cell]).length;
+      const nextOffset = Math.max(number(tab.next_offset), count);
+      return {
+        cell,
+        data: {
+          next_offset: nextOffset,
+          session_id: text(tab.session_id || cell.session_id),
+          has_more: tab.has_more !== false && cell.has_more !== false
+        },
+        params: { tab_type: tabType, tab_index: comic ? 2 : 1 },
+        minimum: 12
+      };
+    }, force === true);
   };
 })();
 
