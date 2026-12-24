@@ -19,10 +19,10 @@
       "quickSearch": 0
     },
     {
-      "key": "js_hongguonei",
-      "name": "官方免费短剧",
+      "key": "js_j4jdy32t-app",
+      "name": "蜘蛛直播",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguojs/hongguo（nei）.js",
+      "api": "https://raw.githubusercontent.com/CxiaoyuN/config/main/xiaoguojs/j4jdy32t-app.js",
       "searchable": 1,
       "filterable": 1,
       "quickSearch": 0
