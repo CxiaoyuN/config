@@ -7,7 +7,7 @@
 const meta = {
   id: "hongguo",
   name: "官方免费短剧",
-  version: "1.1.0-dev.30",
+  version: "1.1.0-dev.31",
   description: "官方首发短剧源，包含海量都市爽文、战神回归、现代甜宠等优质短剧",
   author: "社区开发者",
   type: "video",
@@ -4319,15 +4319,27 @@ function rotl32(value, bits) {
   return bits === 0 ? value >>> 0 : ((value << bits) | (value >>> (32 - bits))) >>> 0;
 }
 
-const mask64 = (1n << 64n) - 1n;
+function hg64Xor(a, b) {
+  return { lo: (a.lo ^ b.lo) >>> 0, hi: (a.hi ^ b.hi) >>> 0 };
+}
+function hg64And(a, b) {
+  return { lo: (a.lo & b.lo) >>> 0, hi: (a.hi & b.hi) >>> 0 };
+}
+function hg64Add(a, b) {
+  const low = a.lo + b.lo;
+  return { lo: low >>> 0, hi: (a.hi + b.hi + (low >= 4294967296 ? 1 : 0)) >>> 0 };
+}
+function hg64Not(a) {
+  return { lo: (~a.lo) >>> 0, hi: (~a.hi) >>> 0 };
+}
 
 function readU64(data, offset) {
-  return BigInt(u32le(data, offset)) | (BigInt(u32le(data, offset + 4)) << 32n);
+  return { lo: u32le(data, offset), hi: u32le(data, offset + 4) };
 }
 
 function writeU64(data, offset, value) {
-  const low = Number(value & 0xffffffffn);
-  const high = Number(value >> 32n);
+  const low = value.lo >>> 0;
+  const high = value.hi >>> 0;
   for (let index = 0; index < 4; index++) {
     data[offset + index] = (low >>> (8 * index)) & 255;
     data[offset + 4 + index] = (high >>> (8 * index)) & 255;
@@ -4336,7 +4348,21 @@ function writeU64(data, offset, value) {
 
 function rotl64(value, bits) {
   const shift = ((bits % 64) + 64) % 64;
-  return shift === 0 ? value : ((value << BigInt(shift)) | (value >> BigInt(64 - shift))) & mask64;
+  let lo = value.lo >>> 0;
+  let hi = value.hi >>> 0;
+  if (shift === 0) return { lo, hi };
+  let left = shift;
+  if (left >= 32) {
+    const swap = lo;
+    lo = hi;
+    hi = swap;
+    left -= 32;
+  }
+  if (left === 0) return { lo, hi };
+  return {
+    lo: ((lo << left) | (hi >>> (32 - left))) >>> 0,
+    hi: ((hi << left) | (lo >>> (32 - left))) >>> 0
+  };
 }
 
 function rotl8(value, bits) {
@@ -4430,9 +4456,11 @@ function argusSetup() {
     rounds.push(readU64(derived, index * 8));
   }
   for (let index = 4; index < 72; index++) {
-    let mixed = rotl64(rounds[index - 1], -3) ^ rounds[index - 3];
-    mixed ^= rotl64(mixed, -1);
-    rounds.push((~rounds[index - 4] & mask64) ^ mixed ^ ((0x3dc94c3a046d678bn >> BigInt((index - 4) % 62)) & 1n) ^ 3n);
+    let mixed = hg64Xor(rotl64(rounds[index - 1], -3), rounds[index - 3]);
+    mixed = hg64Xor(mixed, rotl64(mixed, -1));
+    const bitIndex = (index - 4) % 62;
+    const bit = bitIndex < 32 ? ((0x046d678b >>> bitIndex) & 1) : ((0x3dc94c3a >>> (bitIndex - 32)) & 1);
+    rounds.push(hg64Xor(hg64Xor(hg64Xor(hg64Not(rounds[index - 4]), mixed), { lo: bit, hi: 0 }), { lo: 3, hi: 0 }));
   }
   argusMaterial = { rounds, aesKey: host.md5(sliceBytes(key, 0, 16)), iv: host.md5(sliceBytes(key, 16, 32)) };
   return argusMaterial;
@@ -4445,7 +4473,13 @@ function argusSeal(message) {
     let left = readU64(data, offset);
     let right = readU64(data, offset + 8);
     for (const round of rounds) {
-      const next = left ^ (rotl64(right, 1) & rotl64(right, 8)) ^ rotl64(right, 2) ^ round;
+      const next = hg64Xor(
+        hg64Xor(
+          hg64Xor(left, hg64And(rotl64(right, 1), rotl64(right, 8))),
+          rotl64(right, 2)
+        ),
+        round
+      );
       left = right;
       right = next;
     }
@@ -4531,9 +4565,9 @@ function ladon(aid, timestamp, prefix, suffix) {
   const keys = [];
   for (let index = 0; index < 34; index++) {
     keys.push(left);
-    const mixed = ((rotl64(right, -8) + left) & mask64) ^ BigInt(index);
+    const mixed = hg64Xor(hg64Add(rotl64(right, -8), left), { lo: index, hi: 0 });
     queue.push(mixed);
-    left = mixed ^ rotl64(left, 3);
+    left = hg64Xor(mixed, rotl64(left, 3));
     right = queue.shift();
   }
   const data = pad16(host.utf8Encode(timestamp + "-1611921764-" + suffix));
@@ -4541,8 +4575,8 @@ function ladon(aid, timestamp, prefix, suffix) {
     let blockLeft = readU64(data, offset);
     let blockRight = readU64(data, offset + 8);
     for (const key of keys) {
-      blockRight = key ^ ((blockLeft + rotl64(blockRight, -8)) & mask64);
-      blockLeft = blockRight ^ rotl64(blockLeft, 3);
+      blockRight = hg64Xor(key, hg64Add(blockLeft, rotl64(blockRight, -8)));
+      blockLeft = hg64Xor(blockRight, rotl64(blockLeft, 3));
     }
     writeU64(data, offset, blockLeft);
     writeU64(data, offset + 8, blockRight);
@@ -4907,9 +4941,9 @@ function playbackV5Helios(ts) {
   const keys = [];
   for (let index = 0; index < 34; index++) {
     keys.push(left);
-    const mixed = ((rotl64(right, -8) + left) & mask64) ^ BigInt(index);
+    const mixed = hg64Xor(hg64Add(rotl64(right, -8), left), { lo: index, hi: 0 });
     queue.push(mixed);
-    left = mixed ^ rotl64(left, 3);
+    left = hg64Xor(mixed, rotl64(left, 3));
     right = queue.shift();
   }
   const data = pad16(host.utf8Encode(ts + "-646637794-8662"));
@@ -4917,8 +4951,8 @@ function playbackV5Helios(ts) {
     let a = readU64(data, offset);
     let b = readU64(data, offset + 8);
     for (const key of keys) {
-      b = key ^ ((a + rotl64(b, -8)) & mask64);
-      a = b ^ rotl64(a, 3);
+      b = hg64Xor(key, hg64Add(a, rotl64(b, -8)));
+      a = hg64Xor(b, rotl64(a, 3));
     }
     writeU64(data, offset, a);
     writeU64(data, offset + 8, b);
