@@ -1,6 +1,6 @@
 {
   "name": "魔蚁合集（自建）",
-  "version": "2026-12-16",
+  "version": "2026-12-26",
   "description": "自托管合集：脚本随订阅一起分发，全部指向本仓库 moytv/plugins 下的容器，不依赖任何第三方 manifest 地址。",
   "plugins": [
     {
@@ -519,7 +519,7 @@
     {
       "id": "com.iduanju.hongguo",
       "name": "红果短剧",
-      "version": "2.0.20",
+      "version": "2.0.24",
       "type": "shortdrama",
       "adult": false,
       "description": "红果免费短剧完整版：全维度榜单与筛选、搜索与联想、剧星榜与演员主页、多季切换、官方弹幕、扫码登录与云端同步",
@@ -1410,7 +1410,7 @@
     {
       "id": "com.idj.bundled.bulun",
       "name": "海角乱伦",
-      "version": "1.0.15",
+      "version": "1.0.17",
       "type": "video",
       "adult": true,
       "description": "海角乱伦：MacCMS 成人影片库；首页 /vod/ 60 条（分页重叠，home 只取第 1 页）；分类 /vodtype/{id}/ 20 条/页；详情 /voddetail/{id}/ 单集；播放页 var player_data 的 m3u8，插件取清单绝对化后托管到固定 host 再交给播放器（流 host 高速轮换，白名单追不上）。搜索 /vodsearch/-------------.html?wd=。",
@@ -2094,7 +2094,7 @@
     {
       "id": "com.idj.bundled.tangxin",
       "name": "糖心Vlog",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "type": "video",
       "adult": true,
       "description": "糖心Vlog：成人影片库（1730 部）；列表/分类/搜索走站内搜索索引 /search-index.json（最新在前，标签过滤、客户端分页 24 条/页）；详情 /videos/{16位hex}/，播放取 <video data-src> 的 t.5gcdn.xyz m3u8（AES-128 HLS，带视频页 Referer；封面 hash 与 m3u8 hash 相同可回落拼出）。",
@@ -2715,7 +2715,7 @@
     {
       "id": "com.idj.bundled.hohoj",
       "name": "HoHo",
-      "version": "1.0.12",
+      "version": "1.0.14",
       "type": "video",
       "adult": true,
       "description": "HoHo：免費日本 AV， 無碼 / 有碼 / 中文字幕 / 歐美 4 個分類，關鍵詞搜索與翻頁；詳情頁解析播放器地址（HLS）。",
@@ -3503,6 +3503,204 @@
       "adult": true,
       "description": "黄瓜短剧（hgaihub.com）：最新、原创、短剧、漫剧、排行榜、标签、搜索、详情选集、直连 m3u8 播放",
       "manifest": "plugins/com.iduanju.shortdrama.huangua.idjplugin"
+    },
+    {
+      "id": "com.pojiaai.duanjutv",
+      "name": "短剧TV",
+      "version": "1.0.0",
+      "type": "shortdrama",
+      "adult": false,
+      "description": "短剧聚合站：分类/搜索/详情/播放",
+      "manifest": "plugins/com.pojiaai.duanjutv.idjplugin"
+    },
+    {
+      "id": "com.pojiaai.duanjujui",
+      "name": "短剧剧",
+      "version": "1.0.0",
+      "type": "shortdrama",
+      "adult": false,
+      "description": "短剧聚合站：首页/分类/搜索/详情/播放",
+      "manifest": "plugins/com.pojiaai.duanjujui.idjplugin"
+    },
+    {
+      "id": "com.iduanju.video.kanju",
+      "name": "看剧AI",
+      "version": "1.0.2",
+      "type": "video",
+      "adult": false,
+      "description": "kanju.ai 影视聚合源：推荐/分类/多维筛选/搜索/联想/详情/4K及官方多线路解析播放与分片弹幕。",
+      "manifest": "plugins/com.iduanju.video.kanju.idjplugin"
+    },
+    {
+      "id": "com.iduanju.video.kanju.adult",
+      "name": "看剧AI · 午夜剧场",
+      "version": "1.0.3",
+      "type": "video",
+      "adult": true,
+      "description": "kanju.ai 午夜剧场（伦理区）：动态片单、伦理影片多维筛选（地区/年份/排序/动漫分类）、搜索与历史片单。",
+      "manifest": "plugins/com.iduanju.video.kanju.adult.idjplugin"
+    },
+    {
+      "id": "com.iduanju.manwa",
+      "name": "漫蛙漫画",
+      "version": "1.0.0",
+      "type": "comic",
+      "adult": true,
+      "description": "漫蛙漫画（fuwbm.cc / manwaup.cc 镜像）：最近更新、分类筛选、榜单、搜索、章节阅读。章节图片由 App 原生 AES-128-CBC 解密。",
+      "manifest": "plugins/com.iduanju.manwa.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.mogu",
+      "name": "蘑菇",
+      "version": "1.0.4",
+      "type": "shortdrama",
+      "adult": true,
+      "description": "蘑菇视频：成人长视频站。首页推荐 / 95 个分类 / 搜索 / 详情 / 播放，三条播放线路（默认 / 海外 / 优化）可切换。无需注册登录，接口域名自动发现更新，封面自动解密显示。含成人内容，请确认已满 18 岁。\n标签：成人视频 · 长视频 · 分类齐全 · 免登录 · 多线路",
+      "manifest": "plugins/com.idj.bundled.mogu.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.mtsp-s51",
+      "name": "S51视频",
+      "version": "1.0.8",
+      "type": "video",
+      "adult": true,
+      "description": "S51 视频：成人长视频站。首页推荐 / 41 个分类 / 搜索 / 详情 / 播放。匿名初始化，无需注册登录，封面自动解密显示。注意：匿名账号有免费观看次数限制，金币 / VIP 内容无法播放。含成人内容，请确认已满 18 岁。\n标签：成人视频 · 长视频 · 41 分类 · 免登录",
+      "manifest": "plugins/com.idj.bundled.mtsp-s51.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.av01",
+      "name": "AV01",
+      "version": "1.0.0",
+      "type": "video",
+      "adult": true,
+      "description": "AV01（av01.media）高品质免费 AV 流媒体：最新 / 热门 / 热门标签分类、番号与关键词搜索、中文标题与简介、女优 / 片商 / 标签齐全的详情页，最高 1080p HLS 播放。公开接口直连，无需登录；封面与播放凭证由插件自动向站方 geo/CDN 接口换取。含成人内容，请确认已满 18 岁。\n标签：AV01, 日本AV, 中文标题, 最新, 热门, 1080p, 无需登录",
+      "manifest": "plugins/com.idj.bundled.av01.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.javdb",
+      "name": "JavDB",
+      "version": "1.0.0",
+      "type": "shortdrama",
+      "adult": true,
+      "description": "JavDB 番号库：有码 / 无码 / 欧美 / FC2 / 动漫最新、排行榜（日 / 周 / 月）、按番号或关键词搜索，详情带标签与演员，播放走 JavMenu 多线路 m3u8。最新列表直连 JavDB 官方 App 接口、免登录；搜索 / 排行 / 详情 / 播放走 JavMenu（JavDB 接口这几项需账号登录）。新片可能暂无在线线路。含成人内容，请确认已满 18 岁。\n标签：JavDB、番号、有码、无码、FC2、排行榜、JavMenu、成人",
+      "manifest": "plugins/com.idj.bundled.javdb.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.sgpi",
+      "name": "SGPi 色批派",
+      "version": "1.0.0",
+      "type": "video",
+      "adult": true,
+      "description": "SGPi（色批派）：视频 / AV新闻 / 漫画 / 故事四大页签，与 AVPlay 内结构一致。加密接口直连、免登录；视频类可直接播放（HLS），图文类正文全文在详情简介中展示。含成人内容，请确认已满 18 岁。\n标签：视频、AV新闻、漫画、故事、图文、解说",
+      "manifest": "plugins/com.idj.bundled.sgpi.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.xchina",
+      "name": "XChina",
+      "version": "1.0.0",
+      "type": "video",
+      "adult": true,
+      "description": "XChina（xchina.co）：华语AV / 模特私拍 / 素人自拍 / 其他视频四大系列，与 AVPlay 内结构一致。站点 HTML 直连解析、免登录，支持分类 / 搜索 / 详情 / 播放。注意：该站有 Cloudflare 防护，个别网络会被 403 拦截，需换网络或节点。含成人内容，请确认已满 18 岁。\n标签：华语AV、模特私拍、素人自拍、其他视频",
+      "manifest": "plugins/com.idj.bundled.xchina.idjplugin"
+    },
+    {
+      "id": "com.idj.xxxtik",
+      "name": "XXTik",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "xxxtik：最新上线、本周热门、33 个标签分类、关键词搜索、详情与三线路 HLS 播放。",
+      "manifest": "plugins/com.idj.xxxtik.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.xixizb",
+      "name": "西西直播",
+      "version": "1.0.3",
+      "type": "video",
+      "adult": false,
+      "description": "西西直播（xixizb.com）：体育赛事直播 / 录像聚合。正在直播、今日赛程、即将开赛、录像回放，NBA、CBA、英超、西甲、意甲、德甲、法甲、欧冠等主要联赛；球队 / 联赛搜索。取流走站方 API 直链（/play/lines），绕开网页嵌套播放器。\n\n1.0.0：首版，Zaka 原版改写为 iDuanJu 格式。",
+      "manifest": "plugins/com.idj.ext.xixizb.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.javrate",
+      "name": "鉴黄师",
+      "version": "1.1.0",
+      "type": "video",
+      "adult": true,
+      "description": "鉴黄师（javrate.com）：免费 JAV 在线看，34,705 部影片、3,779 位女优，无登录无付费。最新更新、无码 / 日本 / 国产、中文字幕、无码破解、最多人看、六档女优榜，番号 / 女优搜索。\n\n取流：详情页 v2-player → 播放页签名清单 → 按码率分 720p / 1080p 线路。\n\n1.0.0：首版，移植自海阔视界规则（皇帝影院 v17）。\n\n1.1.0：取流走 Worker 清单重写代理。avking 签名 token 只认地址栏参数，分片是相对地址，播放器解析时 token 必丢（分片无 token=403，有 token=200；Referer 与 Authorization 头都不认）。Worker 把清单里的相对地址改写成带 token 的绝对地址。",
+      "manifest": "plugins/com.idj.bundled.javrate.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.huangguo-avplay",
+      "name": "黄果短剧（AVPlay版）",
+      "version": "1.0.3",
+      "type": "shortdrama",
+      "adult": true,
+      "description": "黄果 AI 短剧：AI短剧 / AI漫剧，首页 / 分类 / 搜索 / 详情 / 选集 / 播放。公开接口直连，无需登录。含成人内容，请确认已满 18 岁。封面为站方 AES 加密图，插件已附 coverTransform 由宿主解密显示（v1.0.3：图片 CDN 已迁至 gwvoos.com，已适配）。",
+      "manifest": "plugins/com.idj.bundled.huangguo-avplay.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.xingseba",
+      "name": "杏色吧",
+      "version": "1.0.0",
+      "type": "video",
+      "adult": true,
+      "description": "\n\n杏色吧（xingseba7.mom）：MacCMS 成人视频站。视频一区/二区/三区/四区共 30 个分类（日韩无码、国产主播、中文字幕、欧美劲爆、AI换脸等），热播榜单、分类浏览、关键词搜索；详情单集高速线路，播放页直给 m3u8。\n\n1.0.0：首版。",
+      "manifest": "plugins/com.idj.bundled.xingseba.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.chengzidj",
+      "name": "橙子短剧",
+      "version": "1.0.0",
+      "type": "video",
+      "adult": true,
+      "description": "橙子短剧（czfxa.com → app.cztvapp.com）：站方 1000+ 部短剧，游客身份即可看，无付费锁定集。\n\n分类：最新更新 / 热门榜 / AI短剧 / AI漫剧 / AI魔改 / 都市 反转 复仇 穿越 甜宠 标签分类；搜索支持剧名与标签。\n\n取流：站内 playback 接口现取 HLS 直链（带时效 token，每次点播现取），分片直连不中转。封面直连可用。\n\n1.0.0：按 iDuanJu 宿主 contract 重写（原版按 TVBox 形状回包，宿主读不到导致主页空白）。",
+      "manifest": "plugins/com.idj.ext.chengzidj.idjplugin"
+    },
+    {
+      "id": "com.idj.ext.relang66",
+      "name": "热浪短剧",
+      "version": "1.0.2",
+      "type": "video",
+      "adult": true,
+      "description": "热浪短剧（relang66.com）：成人 AI 短剧站，游客身份即可用，无付费锁定集。\n\n分类：站方 7 个推荐模块（原创短剧精选 / 热门精选短剧 / 家庭伦理佳作 / 新剧抢先看 / 古装穿越精选 / 都市情感剧场 / 甜宠爱情精选）；搜索支持剧名与标签。\n\n取流：站内 /playlet/play 现取 HLS 直链（带时效 auth_key，每次点播现取），分片 AES-128 加密、播放器按清单 key 自行解密。",
+      "manifest": "plugins/com.idj.ext.relang66.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.xiaohuangya",
+      "name": "小黄鸭",
+      "version": "1.0.1",
+      "type": "video",
+      "adult": true,
+      "description": "\n\n小黄鸭（xhytv955.biz）：MacCMS 成人视频站。17 个分类（国产传媒、自拍偷拍、日韩无码、国产主播、欧美劲爆、成人动漫、中文字幕等），最新视频、分类浏览、关键词搜索；详情与播放都走播放页，播放页直给 m3u8。\n\n1.0.1：修封面与详情不一致 + 分类乱码。",
+      "manifest": "plugins/com.idj.bundled.xiaohuangya.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.nuditok",
+      "name": "NudiTok",
+      "version": "1.0.2",
+      "type": "video",
+      "adult": true,
+      "description": "NudiTok：抖音式成人短视频，竖屏无限流；热门 + 热门标签分类；直链 MP4 播放。",
+      "manifest": "plugins/com.idj.bundled.nuditok.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.yuese",
+      "name": "月色视频",
+      "version": "1.0.2",
+      "type": "video",
+      "adult": true,
+      "description": "月色视频：17 万+部成人视频；最新 + 79 个分类 + 热门标签；AES 加密接口，直链 HLS 播放。",
+      "manifest": "plugins/com.idj.bundled.yuese.idjplugin"
+    },
+    {
+      "id": "com.idj.bundled.chigua51",
+      "name": "51吃瓜",
+      "version": "1.0.7",
+      "type": "video",
+      "adult": true,
+      "description": "51吃瓜：今日吃瓜爆料、黑料内幕图文与视频；站点分类、搜索、图文详情与站内视频播放。",
+      "manifest": "plugins/com.idj.bundled.chigua51.idjplugin"
     }
   ]
 }
